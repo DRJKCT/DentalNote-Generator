@@ -1,0 +1,833 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "minimal-sedation-ontario",
+  "templateVersion": "1.2.0",
+  "name": "Minimal Sedation — Ontario (RCDSO)",
+  "shortCode": "SED",
+  "description": "RCDSO-compliant SOAP & sedation record for minimal sedation in Ontario (Nitrous Oxide/Oxygen OR single-dose Oral Minimal Sedation), including ASA, pre-op BP, HR/SpO2/RR monitoring, LA MRD, Ramsay discharge score, and discharge criteria.",
+  "presets": {
+    "standard": {
+      "label": "Standard Nitrous Oxide Minimal Sedation (RCDSO)",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "asa_status": "asa_1",
+        "modality": "nitrous_oxide",
+        "npo_meal_status": "light_meal_ok",
+        "team_present": "dentist_plus_assistant",
+        "preop_loc": "alert_oriented",
+        "rba_sedation": "standard_sedation_rba",
+        "consent_obtained": "written_verbal_verified",
+        "la_used": "yes",
+        "la_agent": "lido_2_100k",
+        "la_mrd_verified": "within_mrd",
+        "oral_drug": "triazolam",
+        "oral_single_dose_confirmed": "single_dose_only_no_n2o",
+        "escort_verified": "escort_confirmed_present",
+        "ramsey_discharge": "2",
+        "discharge_loc_vitals": "recovered_baseline",
+        "n2o_discharge": "unaccompanied_cleared",
+        "oral_discharge": "discharged_with_escort",
+        "adverse_events": "none"
+      },
+      "groupDefaults": {
+        "intraop_checks": {
+          "spo2": 99,
+          "rr": 16,
+          "loc": "normal_verbal"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Medical history, allergies & meds review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "Reviewed — No changes / NKDA", "noteText": "Medical history, medications, and allergies reviewed; no changes, NKDA, no contraindications to minimal sedation." },
+        { "value": "updated", "label": "Updated / pertinent findings (specify)", "noteText": "Medical history reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Medical history / medication details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Mild asthma (albuterol PRN); no sleep apnea, no CNS depressants, NKDA",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "asa_status",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "ASA Physical Status Classification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "asa_1", "label": "ASA I (Normal healthy patient)", "noteText": "ASA I" },
+        { "value": "asa_2", "label": "ASA II (Mild systemic disease)", "noteText": "ASA II" },
+        { "value": "asa_3", "label": "ASA III (Severe systemic disease — MD clearance/caution)", "noteText": "ASA III" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "patient_weight",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Patient weight (kg/lbs, required for peds / MRD calc)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., 72 kg"
+    },
+    {
+      "kind": "field",
+      "id": "sedation_indication",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Indication & planned dental procedure",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Dental anxiety / gag reflex management for 36 RCT (or 16 DO composite)"
+    },
+    {
+      "kind": "field",
+      "id": "modality",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Minimal sedation modality (RCDSO Ontario)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "nitrous_oxide",
+          "label": "Nitrous Oxide & Oxygen Inhalation Sedation (alone)",
+          "noteText": "Nitrous Oxide / Oxygen inhalation minimal sedation"
+        },
+        {
+          "value": "oral_minimal",
+          "label": "Oral Minimal Sedation (single oral drug, NO concurrent N2O)",
+          "noteText": "Single-dose oral minimal sedation (no concurrent N2O)"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "npo_meal_status",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Pre-op meal / NPO status",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "light_meal_ok", "label": "Light meal / clear fluids verified", "noteText": "Patient reports light meal / clear fluids; no heavy meal within 2 hrs." },
+        { "value": "npo_verified", "label": "NPO verified (specify hours in notes)", "noteText": "NPO status verified prior to administration." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "escort_verified",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Responsible adult escort (mandatory for Oral Sedation)",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" },
+      "options": [
+        {
+          "value": "escort_confirmed_present",
+          "label": "Responsible adult escort verified & present for pickup",
+          "noteText": "Responsible adult escort confirmed available for accompaniment home and post-op supervision."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "escort_name",
+      "section": "S — Pre-Sedation Assessment",
+      "label": "Escort name & relationship",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Jane Doe (spouse) — Cell: 416-555-0199",
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" }
+    },
+    {
+      "kind": "field",
+      "id": "preop_bp",
+      "section": "O — Pre-Op Baseline Vitals",
+      "label": "Pre-op Blood Pressure (mmHg)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 122/78"
+    },
+    {
+      "kind": "field",
+      "id": "preop_hr",
+      "section": "O — Pre-Op Baseline Vitals",
+      "label": "Pre-op Heart Rate (bpm)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 40,
+      "max": 180,
+      "step": 1,
+      "defaultValue": 74
+    },
+    {
+      "kind": "field",
+      "id": "preop_spo2",
+      "section": "O — Pre-Op Baseline Vitals",
+      "label": "Pre-op SpO2 (%)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 70,
+      "max": 100,
+      "step": 1,
+      "defaultValue": 99
+    },
+    {
+      "kind": "field",
+      "id": "preop_rr",
+      "section": "O — Pre-Op Baseline Vitals",
+      "label": "Pre-op Respiration Rate (breaths/min)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "defaultValue": 16
+    },
+    {
+      "kind": "field",
+      "id": "preop_loc",
+      "section": "O — Pre-Op Baseline Vitals",
+      "label": "Pre-op Level of Consciousness",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "alert_oriented", "label": "Alert, oriented x3, airway patent", "noteText": "Alert and oriented x3, maintaining own airway." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "team_present",
+      "section": "O — Staffing & Assessment",
+      "label": "Sedation team / personnel",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "dentist_plus_assistant",
+          "label": "RCDSO-authorized dentist + trained clinical assistant present throughout",
+          "noteText": "RCDSO-authorized dentist and trained dental assistant present continuously throughout procedure and monitoring (patient never left unattended)."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "assessment_summary",
+      "section": "A — Assessment",
+      "label": "Sedation & clinical assessment",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Appropriate candidate for minimal sedation; vital signs within acceptable baseline"
+    },
+    {
+      "kind": "field",
+      "id": "rba_sedation",
+      "section": "P — Consent & RBA",
+      "label": "Minimal Sedation — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_sedation_rba",
+          "label": "Standard minimal sedation RBA discussed",
+          "noteText": "Minimal sedation (N2O/O2 or single-dose oral sedative) vs. local anesthetic alone vs. referral for moderate/deep sedation or GA discussed. Benefits: anxiolysis, reduced gag reflex, and patient comfort. Risks: dizziness, nausea/vomiting, headache, drowsiness/delayed psychomotor recovery, paradoxical agitation, allergic reaction, and rare over-sedation/respiratory depression."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Consent & RBA",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal sedation consent obtained & verified",
+          "noteText": "Written and verbal informed consent for minimal sedation and planned dental treatment obtained and verified with patient."
+        },
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent obtained & verified",
+          "noteText": "Verbal informed consent for minimal sedation and planned dental treatment obtained and verified with patient."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "n2o_start_time",
+      "section": "P — Nitrous Oxide Record",
+      "label": "N2O Start Time (100% O2 baseline -> titration)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 10:05",
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" }
+    },
+    {
+      "kind": "field",
+      "id": "n2o_flow_rate",
+      "section": "P — Nitrous Oxide Record",
+      "label": "Total gas flow rate (L/min)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "defaultValue": 6,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" }
+    },
+    {
+      "kind": "field",
+      "id": "n2o_peak_pct",
+      "section": "P — Nitrous Oxide Record",
+      "label": "Titrated / Peak N2O concentration (%)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "defaultValue": 35,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" }
+    },
+    {
+      "kind": "field",
+      "id": "n2o_duration_min",
+      "section": "P — Nitrous Oxide Record",
+      "label": "N2O duration (minutes)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 5,
+      "max": 180,
+      "step": 5,
+      "defaultValue": 40,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" }
+    },
+    {
+      "kind": "field",
+      "id": "o2_flush_min",
+      "section": "P — Nitrous Oxide Record",
+      "label": "100% Oxygen post-sedation flush (minutes, min 5)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "defaultValue": 5,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" }
+    },
+    {
+      "kind": "field",
+      "id": "n2o_stop_time",
+      "section": "P — Nitrous Oxide Record",
+      "label": "Gas Stop Time (after 100% O2 flush)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 10:50",
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" }
+    },
+    {
+      "kind": "field",
+      "id": "oral_drug",
+      "section": "P — Oral Minimal Sedation Record",
+      "label": "Oral sedative drug (single agent)",
+      "questionType": "searchable_select",
+      "required": true,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" },
+      "options": [
+        { "value": "triazolam", "label": "Triazolam (Halcion)", "noteText": "Triazolam" },
+        { "value": "lorazepam", "label": "Lorazepam (Ativan)", "noteText": "Lorazepam" },
+        { "value": "diazepam", "label": "Diazepam (Valium)", "noteText": "Diazepam" },
+        { "value": "midazolam", "label": "Midazolam (syrup/oral)", "noteText": "Midazolam (PO)" },
+        { "value": "hydroxyzine", "label": "Hydroxyzine (Atarax)", "noteText": "Hydroxyzine" },
+        { "value": "other", "label": "Other oral sedative (specify)", "noteText": "" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "oral_drug_other",
+      "section": "P — Oral Minimal Sedation Record",
+      "label": "Specify oral sedative",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Alprazolam",
+      "visibleWhen": {
+        "and": [
+          { "field": "modality", "op": "equals", "value": "oral_minimal" },
+          { "field": "oral_drug", "op": "equals", "value": "other" }
+        ]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "oral_dose_mg",
+      "section": "P — Oral Minimal Sedation Record",
+      "label": "Dose administered (mg)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 0.25 mg PO (or 1 mg SL)",
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" }
+    },
+    {
+      "kind": "field",
+      "id": "oral_admin_time",
+      "section": "P — Oral Minimal Sedation Record",
+      "label": "Time administered",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 09:30 (observed in clinic)",
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" }
+    },
+    {
+      "kind": "field",
+      "id": "oral_single_dose_confirmed",
+      "section": "P — Oral Minimal Sedation Record",
+      "label": "RCDSO Minimal Sedation rule check",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" },
+      "options": [
+        {
+          "value": "single_dose_only_no_n2o",
+          "label": "Single oral dose only; no redosing and NO N2O combined",
+          "noteText": "Single-dose oral minimal sedation protocol maintained (no supplemental dosing and no concurrent N2O)."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_used",
+      "section": "P — Local Anesthetic (RCDSO Required)",
+      "label": "Local anesthetic administered?",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "yes", "label": "Yes — LA administered", "noteText": "Administered" },
+        { "value": "none", "label": "None administered", "noteText": "None administered." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_agent",
+      "section": "P — Local Anesthetic (RCDSO Required)",
+      "label": "LA agent",
+      "questionType": "searchable_select",
+      "required": true,
+      "visibleWhen": { "field": "la_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "lido_2_100k", "label": "2% Lidocaine w/ 1:100k epi (36mg/carp)", "noteText": "2% Lidocaine w/ 1:100,000 epi" },
+        { "value": "arti_4_100k", "label": "4% Articaine w/ 1:100k epi (72mg/carp)", "noteText": "4% Articaine w/ 1:100,000 epi" },
+        { "value": "arti_4_200k", "label": "4% Articaine w/ 1:200k epi (72mg/carp)", "noteText": "4% Articaine w/ 1:200,000 epi" },
+        { "value": "mepi_3_plain", "label": "3% Mepivacaine plain (54mg/carp)", "noteText": "3% Mepivacaine plain" },
+        { "value": "bupiv_05_200k", "label": "0.5% Bupivacaine w/ 1:200k epi (9mg/carp)", "noteText": "0.5% Bupivacaine w/ 1:200,000 epi" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_carpules",
+      "section": "P — Local Anesthetic (RCDSO Required)",
+      "label": "Number of carpules",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 0.25,
+      "max": 8,
+      "step": 0.5,
+      "defaultValue": 1,
+      "visibleWhen": { "field": "la_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "la_dose_mg",
+      "section": "P — Local Anesthetic (RCDSO Required)",
+      "label": "Total LA dose (mg) & injection time",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 36 mg at 10:12 (IANB)",
+      "visibleWhen": { "field": "la_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "la_mrd_verified",
+      "section": "P — Local Anesthetic (RCDSO Required)",
+      "label": "LA Maximum Recommended Dose (MRD)",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "la_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "within_mrd", "label": "Verified well within patient MRD", "noteText": "Total LA dose verified within patient MRD." }
+      ]
+    },
+    {
+      "kind": "repeatable_group",
+      "id": "intraop_checks",
+      "section": "P — Intra-Op Time-Oriented Monitoring (q15 min)",
+      "label": "Intra-op vital & consciousness checkpoints",
+      "itemLabel": "Checkpoint",
+      "minItems": 1,
+      "maxItems": 12,
+      "fields": [
+        {
+          "id": "check_time",
+          "label": "Time",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., 10:20"
+        },
+        {
+          "id": "hr",
+          "label": "HR (bpm)",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 40,
+          "max": 180,
+          "step": 1,
+          "defaultValue": 72
+        },
+        {
+          "id": "spo2",
+          "label": "SpO2 (%)",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 70,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 99
+        },
+        {
+          "id": "rr",
+          "label": "RR (breaths/min)",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 8,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 16
+        },
+        {
+          "id": "loc",
+          "label": "Level of Consciousness (minimal sedation check)",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "normal_verbal", "label": "Relaxed; responds normally to verbal commands", "noteText": "Relaxed, responds normally to verbal commands, airway patent" },
+            { "value": "drowsy_easy", "label": "Mildly drowsy; responds purposefully to light voice", "noteText": "Mildly drowsy, responds purposefully to voice, airway patent" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "dental_procedure_performed",
+      "section": "P — Procedure & Discharge",
+      "label": "Dental procedure performed",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 36 RCT completed (see linked procedure note)"
+    },
+    {
+      "kind": "field",
+      "id": "adverse_events",
+      "section": "P — Procedure & Discharge",
+      "label": "Adverse events / complications",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "None — tolerated sedation well", "noteText": "None; patient maintained minimal sedation level and tolerated procedure well." },
+        { "value": "minor_managed", "label": "Minor event managed (e.g., nausea/dizziness — specify)", "noteText": "Event noted:" },
+        { "value": "serious_reportable", "label": "Serious event / antagonist used (RCDSO Tier 1/2 reporting)", "noteText": "Adverse event / antagonist intervention (RCDSO reporting protocol initiated):" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "adverse_event_details",
+      "section": "P — Procedure & Discharge",
+      "label": "Event details & management",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Mild transient dizziness resolved w/ 100% O2 and supine positioning",
+      "visibleWhen": { "field": "adverse_events", "op": "notEquals", "value": "none" }
+    },
+    {
+      "kind": "field",
+      "id": "discharge_time",
+      "section": "P — Procedure & Discharge",
+      "label": "Discharge Time",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 10:55"
+    },
+    {
+      "kind": "field",
+      "id": "discharge_hr",
+      "section": "P — Procedure & Discharge",
+      "label": "Discharge HR (bpm)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 40,
+      "max": 180,
+      "step": 1,
+      "defaultValue": 74
+    },
+    {
+      "kind": "field",
+      "id": "discharge_spo2",
+      "section": "P — Procedure & Discharge",
+      "label": "Discharge SpO2 (%)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 70,
+      "max": 100,
+      "step": 1,
+      "defaultValue": 99
+    },
+    {
+      "kind": "field",
+      "id": "discharge_rr",
+      "section": "P — Procedure & Discharge",
+      "label": "Discharge RR (breaths/min)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "defaultValue": 16
+    },
+    {
+      "kind": "field",
+      "id": "ramsey_discharge",
+      "section": "P — Procedure & Discharge",
+      "label": "Ramsay Sedation Score at discharge (1–6)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "1", "label": "1 — Anxious, agitated, or restless", "noteText": "Ramsay Score 1 (Anxious/agitated or restless)" },
+        { "value": "2", "label": "2 — Cooperative, oriented, and tranquil (Target)", "noteText": "Ramsay Score 2 (Cooperative, oriented, and tranquil)" },
+        { "value": "3", "label": "3 — Responds to commands only", "noteText": "Ramsay Score 3 (Responds to commands only — extended recovery/monitoring required)" },
+        { "value": "4", "label": "4 — Brisk response to glabellar tap / loud voice", "noteText": "Ramsay Score 4 (Brisk response to light glabellar tap/loud auditory stimulus — NOT cleared for discharge)" },
+        { "value": "5", "label": "5 — Sluggish response to glabellar tap / loud voice", "noteText": "Ramsay Score 5 (Sluggish response to light glabellar tap/loud auditory stimulus — NOT cleared for discharge)" },
+        { "value": "6", "label": "6 — No response", "noteText": "Ramsay Score 6 (No response — emergency/airway management required)" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "discharge_loc_vitals",
+      "section": "P — Procedure & Discharge",
+      "label": "RCDSO Fitness for Discharge assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "recovered_baseline",
+          "label": "Criteria met — Alert, oriented, stable vitals, steady gait",
+          "noteText": "Fitness for discharge assessed by dentist: level of consciousness, oxygenation, ventilation, and circulation satisfactory; vital signs within baseline; steady gait without nausea or dizziness."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "n2o_discharge",
+      "section": "P — Procedure & Discharge",
+      "label": "Nitrous Oxide discharge status & instructions",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" },
+      "options": [
+        {
+          "value": "unaccompanied_cleared",
+          "label": "Fully recovered after 100% O2 flush — cleared to depart unaccompanied",
+          "noteText": "Patient fully recovered to pre-sedation baseline following >=5 min 100% O2 flush and cleared to depart unaccompanied; standard post-op instructions given."
+        },
+        {
+          "value": "discharged_with_escort",
+          "label": "Discharged accompanied by responsible adult",
+          "noteText": "Patient recovered to baseline and discharged accompanied by responsible adult; post-op instructions given."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "oral_discharge",
+      "section": "P — Procedure & Discharge",
+      "label": "Oral Minimal Sedation discharge & post-op warnings",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" },
+      "options": [
+        {
+          "value": "discharged_with_escort",
+          "label": "Discharged to verified escort + 18–24h no-driving warnings",
+          "noteText": "Patient discharged into care of verified responsible adult escort. Verbal and written post-sedation instructions given to patient and escort: NO driving, operating hazardous machinery, alcohol/CNS depressants, or signing legal documents for at least 18–24 hours; rest and hydrate; call clinic/911 for breathing difficulty or unresponsiveness."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Procedure & Discharge",
+      "label": "Additional notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Automated monitor printout attached to chart"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "ASA Status: {{asa_status}}.", "requireFields": ["asa_status"] },
+              { "text": "Weight: {{patient_weight}}.", "requireFields": ["patient_weight"] },
+              { "text": "Indication / Planned Tx: {{sedation_indication}} ({{modality}}).", "requireFields": ["sedation_indication", "modality"] },
+              { "text": "NPO / Meal Status: {{npo_meal_status}}", "requireFields": ["npo_meal_status"] },
+              {
+                "text": "Escort: {{escort_verified}} ({{escort_name}}).",
+                "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" },
+                "requireFields": ["escort_verified", "escort_name"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Pre-Op Vitals: BP {{preop_bp}} mmHg | HR {{preop_hr}} bpm | SpO2 {{preop_spo2}}% | RR {{preop_rr}}/min.",
+                "requireFields": ["preop_bp", "preop_hr", "preop_spo2", "preop_rr"]
+              },
+              { "text": "Pre-Op LOC: {{preop_loc}}", "requireFields": ["preop_loc"] },
+              { "text": "Personnel: {{team_present}}", "requireFields": ["team_present"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "{{asa_status}} candidate for {{modality}}.", "requireFields": ["asa_status", "modality"] },
+              { "text": "Assessment: {{assessment_summary}}", "requireFields": ["assessment_summary"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "RBA: {{rba_sedation}}", "requireFields": ["rba_sedation"] },
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              {
+                "text": "Nitrous Oxide Log: Start {{n2o_start_time}} (100% O2 baseline) | Flow {{n2o_flow_rate}} L/min | Peak {{n2o_peak_pct}}% N2O x {{n2o_duration_min}} min | 100% O2 Flush x {{o2_flush_min}} min | Stop {{n2o_stop_time}}.",
+                "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" },
+                "requireFields": ["n2o_start_time", "n2o_flow_rate", "n2o_peak_pct", "n2o_duration_min", "o2_flush_min", "n2o_stop_time"]
+              },
+              {
+                "text": "Oral Sedation Drug: {{oral_drug}} {{oral_dose_mg}} administered at {{oral_admin_time}}. {{oral_single_dose_confirmed}}",
+                "visibleWhen": {
+                  "and": [
+                    { "field": "modality", "op": "equals", "value": "oral_minimal" },
+                    { "field": "oral_drug", "op": "notEquals", "value": "other" }
+                  ]
+                },
+                "requireFields": ["oral_drug", "oral_dose_mg", "oral_admin_time", "oral_single_dose_confirmed"]
+              },
+              {
+                "text": "Oral Sedation Drug: {{oral_drug_other}} {{oral_dose_mg}} administered at {{oral_admin_time}}. {{oral_single_dose_confirmed}}",
+                "visibleWhen": {
+                  "and": [
+                    { "field": "modality", "op": "equals", "value": "oral_minimal" },
+                    { "field": "oral_drug", "op": "equals", "value": "other" }
+                  ]
+                },
+                "requireFields": ["oral_drug_other", "oral_dose_mg", "oral_admin_time", "oral_single_dose_confirmed"]
+              },
+              {
+                "text": "Local Anesthetic: {{la_used}}",
+                "visibleWhen": { "field": "la_used", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Local Anesthetic: {{la_agent}} — {{la_carpules}} carpule(s) ({{la_dose_mg}}). {{la_mrd_verified}}",
+                "visibleWhen": { "field": "la_used", "op": "equals", "value": "yes" },
+                "requireFields": ["la_agent", "la_carpules", "la_dose_mg", "la_mrd_verified"]
+              }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "intraop_checks",
+            "lines": [
+              {
+                "text": "Intra-Op Check ({{check_time}}): HR {{hr}} bpm | SpO2 {{spo2}}% | RR {{rr}}/min | LOC: {{loc}}.",
+                "requireFields": ["check_time", "hr", "spo2", "rr", "loc"]
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Dental Tx Performed: {{dental_procedure_performed}}", "requireFields": ["dental_procedure_performed"] },
+              {
+                "text": "Adverse Events: {{adverse_events}}",
+                "visibleWhen": { "field": "adverse_events", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Adverse Events: {{adverse_events}} {{adverse_event_details}}",
+                "visibleWhen": { "field": "adverse_events", "op": "notEquals", "value": "none" },
+                "requireFields": ["adverse_event_details"]
+              },
+              {
+                "text": "Discharge Vitals ({{discharge_time}}): HR {{discharge_hr}} bpm | SpO2 {{discharge_spo2}}% | RR {{discharge_rr}}/min | {{ramsey_discharge}}.",
+                "requireFields": ["discharge_time", "discharge_hr", "discharge_spo2", "discharge_rr", "ramsey_discharge"]
+              },
+              { "text": "Recovery Assessment: {{discharge_loc_vitals}}", "requireFields": ["discharge_loc_vitals"] },
+              {
+                "text": "Discharge & Instructions: {{n2o_discharge}}",
+                "visibleWhen": { "field": "modality", "op": "equals", "value": "nitrous_oxide" },
+                "requireFields": ["n2o_discharge"]
+              },
+              {
+                "text": "Discharge & Instructions: {{oral_discharge}} (Escort: {{escort_name}}).",
+                "visibleWhen": { "field": "modality", "op": "equals", "value": "oral_minimal" },
+                "requireFields": ["oral_discharge", "escort_name"]
+              },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

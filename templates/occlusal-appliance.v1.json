@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "occlusal-appliance",
+  "templateVersion": "1.0.0",
+  "name": "Occlusal Appliance / Nightguard",
+  "shortCode": "NGD",
+  "description": "SOAP note for occlusal nightguards, TMD splints, and sports mouthguards (scan/impression + RBA, delivery + equilibration, or follow-up adjustment).",
+  "presets": {
+    "standard": {
+      "label": "Standard Nightguard Scan / Impression",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "appliance_type": "hard_acrylic_maxillary",
+        "indication": "bruxism_attrition",
+        "visit_stage": "scan_impression",
+        "clinical_findings": "wear_facets_tmj_screened",
+        "impression_protocol": "itero_3d_scan",
+        "rba_appliance": "standard_ng_rba",
+        "consent_obtained": "verbal_verified",
+        "fit_retention": "passive_ideal_fit",
+        "occlusal_adjustment": "bilateral_even_anterior_guidance",
+        "followup_findings": "comfortable_intact",
+        "assessment": "bruxism_tmd_candidate",
+        "post_op": "scan_pending_delivery",
+        "next_visit": "delivery_2wk"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., NKDA; history of nocturnal clenching",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "appliance_type",
+      "section": "S — Subjective",
+      "label": "Appliance type",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "hard_acrylic_maxillary", "label": "Hard acrylic maxillary nightguard (flat-plane)", "noteText": "Hard acrylic maxillary occlusal nightguard" },
+        { "value": "hard_soft_dual", "label": "Hard/soft dual-laminate nightguard", "noteText": "Dual-laminate hard/soft nightguard" },
+        { "value": "mandibular_splint", "label": "Hard acrylic mandibular occlusal splint", "noteText": "Hard acrylic mandibular occlusal splint" },
+        { "value": "anterior_deprogrammer", "label": "Anterior deprogrammer / NTI", "noteText": "Anterior deprogrammer appliance" },
+        { "value": "sports_mouthguard", "label": "Custom athletic sports mouthguard", "noteText": "Custom athletic mouthguard" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "indication",
+      "section": "S — Subjective",
+      "label": "Clinical indication",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "bruxism_attrition", "label": "Nocturnal bruxism / attrition", "noteText": "nocturnal bruxism and occlusal attrition" },
+        { "value": "tmd_myalgia", "label": "TMD / masticatory muscle soreness", "noteText": "TMD / myofascial muscle overload" },
+        { "value": "protect_restorations", "label": "Protection of crowns / implants / veneers", "noteText": "protection of definitive restorations/implants" },
+        { "value": "sports_protection", "label": "Dental trauma protection during sports", "noteText": "athletic trauma protection" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "visit_stage",
+      "section": "S — Subjective",
+      "label": "Appointment stage",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "scan_impression", "label": "1. Digital Scan / Impression for Fabrication", "noteText": "scan/impressions for appliance fabrication" },
+        { "value": "delivery", "label": "2. Appliance Delivery & Occlusal Adjustment", "noteText": "appliance delivery and occlusal equilibration" },
+        { "value": "followup_adjustment", "label": "3. Follow-Up Check / Adjustment", "noteText": "appliance follow-up and adjustment" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "symptom_notes",
+      "section": "S — Subjective",
+      "label": "Symptoms / feedback (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Morning jaw stiffness; tightness on upper left premolars with appliance"
+    },
+    {
+      "kind": "field",
+      "id": "clinical_findings",
+      "section": "O — Objective (Scan / Impression)",
+      "label": "Clinical dentition & TMJ check",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+      "options": [
+        { "value": "wear_facets_tmj_screened", "label": "Wear facets/bruxism confirmed; dentition & restorations stable", "noteText": "Occlusal wear facets noted; dentition and restorations stable with no acute caries/mobility requiring pre-appliance tx." },
+        { "value": "restorative_completed", "label": "Recent crowns/restorations healed & ready for guard", "noteText": "Definitive restorations intact; arches and soft tissues healthy for appliance fabrication." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "impression_protocol",
+      "section": "P — Stage 1: Scan / Impression",
+      "label": "Scan / impression method",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+      "options": [
+        { "value": "itero_3d_scan", "label": "3D intra-oral scan (upper, lower, CR/open bite) -> lab", "noteText": "3D intra-oral scan (maxillary, mandibular, and centric/open occlusal bite) captured, margins/occlusal clearance verified, and sent to lab." },
+        { "value": "alginate_pvs_bite", "label": "Alginate / PVS impressions + wax/PVS bite -> lab", "noteText": "Upper and lower impressions and wax/PVS occlusal bite registration captured and sent to lab." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_appliance",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Occlusal Appliance — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+      "options": [
+        {
+          "value": "standard_ng_rba",
+          "label": "Standard occlusal appliance RBA discussed",
+          "noteText": "Occlusal appliance vs. no appliance vs. physical therapy/adjunctive TMD management discussed. Benefits: protects enamel, crowns, and implants from attrition/fracture and distributes nocturnal occlusal forces. Risks: initial adaptation/salivation changes, mild tooth tightness, temporary morning bite awareness, wear/cracking over time requiring replacement, and ongoing need for nightly wear and cleaning."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+      "options": [
+        { "value": "verbal_verified", "label": "Verbal consent & fee estimate verified", "noteText": "Indications, fee estimate, and above risks, benefits, and alternatives reviewed; verbal consent obtained and verified." },
+        { "value": "written_verbal_verified", "label": "Written + verbal consent obtained & verified", "noteText": "Written and verbal informed consent and fee estimate reviewed and verified with patient." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "fit_retention",
+      "section": "O / P — Stage 2: Delivery",
+      "label": "Appliance seating & retention",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery" },
+      "options": [
+        { "value": "passive_ideal_fit", "label": "Seats completely w/ passive, even retention — no rocking", "noteText": "Appliance tried in: seats completely without rocking, comfortable retention, and no soft tissue impingement." },
+        { "value": "relieved_tight_spot", "label": "Internal undercuts/margins relieved for passive comfort", "noteText": "Appliance tried in: internal tight areas/margins adjusted for passive, comfortable seating without rocking or gingival impingement." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "occlusal_adjustment",
+      "section": "O / P — Stage 2: Delivery",
+      "label": "Occlusal equilibration on appliance",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery" },
+      "options": [
+        {
+          "value": "bilateral_even_anterior_guidance",
+          "label": "Balanced bilateral centric stops + smooth anterior/canine guidance; polished",
+          "noteText": "Occlusion equilibrated w/ articulating paper: simultaneous, even bilateral posterior centric stops and smooth anterior/canine guidance in protrusive and lateral excursions without non-working interferences; adjusted acrylic polished."
+        },
+        {
+          "value": "even_contacts_verified",
+          "label": "Even occlusal contacts verified & polished (mouthguard / NTI)",
+          "noteText": "Even occlusal contacts verified and smooth edges polished."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "delivery_notes",
+      "section": "O / P — Stage 2: Delivery",
+      "label": "Delivery / equilibration notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient demonstrated insertion and removal comfortably",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery" }
+    },
+    {
+      "kind": "field",
+      "id": "followup_findings",
+      "section": "O — Stage 3: Follow-Up",
+      "label": "Appliance condition & fit check",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "followup_adjustment" },
+      "options": [
+        { "value": "comfortable_intact", "label": "Appliance clean & intact; wearing comfortably", "noteText": "Appliance clean, intact, and seating passively; minimal wear marks." },
+        { "value": "high_spot_tightness", "label": "Uneven contact / tight clasp area noted", "noteText": "Localized premature occlusal contact / tight internal retention noted." },
+        { "value": "appliance_wear_fracture", "label": "Heavy wear / crack / fractured acrylic noted", "noteText": "Significant bruxism wear facets / acrylic fracture noted." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "adjustment_performed",
+      "section": "P — Stage 3: Follow-Up",
+      "label": "Adjustment / cleaning performed",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Equilibrated left molar prematurities w/ articulating paper; ultrasonic cleaned and polished",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "followup_adjustment" }
+    },
+    {
+      "kind": "field",
+      "id": "assessment",
+      "section": "A — Assessment",
+      "label": "Assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "bruxism_tmd_candidate", "label": "Bruxism / TMD / restoration protection — appliance indicated", "noteText": "Candidate for occlusal appliance therapy; digital/impression records acceptable for fabrication." },
+        { "value": "appliance_fitted_balanced", "label": "Appliance delivered with passive fit & balanced occlusion", "noteText": "Occlusal appliance delivered with satisfactory retention and balanced occlusion." },
+        { "value": "appliance_adjusted_stable", "label": "Appliance equilibrated / maintained satisfactorily", "noteText": "Occlusal appliance adjusted and functioning satisfactorily." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Instructions & Next Visit",
+      "label": "Instructions given",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "scan_pending_delivery", "label": "Lab turnaround (~2 wks) reviewed", "noteText": "Advised of ~2 week lab turnaround for appliance fabrication." },
+        {
+          "value": "delivery_care",
+          "label": "Nightly wear, cleaning & storage instructions",
+          "noteText": "Reviewed nightly wear instructions, cleaning w/ soft brush and cool water/mild soap (no hot water, bleach, or abrasive toothpaste), storing in ventilated case away from pets, bringing appliance to all future exams/restorative visits, and calling clinic if bite feels uneven or TMJ pain worsens."
+        },
+        {
+          "value": "followup_care",
+          "label": "Reinforced wear & hygiene protocol",
+          "noteText": "Reinforced nightly wear and appliance hygiene; advised to return if soreness or uneven contacts recur."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Instructions & Next Visit",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "delivery_2wk", "label": "2 weeks — Appliance delivery & adjustment", "noteText": "2 weeks for occlusal appliance delivery and equilibration." },
+        { "value": "followup_2_4wk", "label": "2–4 weeks — Follow-up occlusal check", "noteText": "2–4 weeks for appliance follow-up check." },
+        { "value": "recall_bring_ng", "label": "Bring appliance to routine recall / restorative visits", "noteText": "Bring appliance to routine periodic exams and any restorative appointments." },
+        { "value": "prn", "label": "PRN / As needed", "noteText": "PRN." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Instructions & Next Visit",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated procedure well"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              {
+                "text": "CC: Patient presents for {{visit_stage}} — {{appliance_type}} (Indication: {{indication}}).",
+                "requireFields": ["visit_stage", "appliance_type", "indication"]
+              },
+              { "text": "Symptoms / Feedback: {{symptom_notes}}", "requireFields": ["symptom_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Clinical Exam: {{clinical_findings}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+                "requireFields": ["clinical_findings"]
+              },
+              {
+                "text": "Fit & Retention: {{fit_retention}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery" },
+                "requireFields": ["fit_retention"]
+              },
+              {
+                "text": "Follow-Up Exam: {{followup_findings}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "followup_adjustment" },
+                "requireFields": ["followup_findings"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "{{appliance_type}}: {{assessment}}", "requireFields": ["appliance_type", "assessment"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "RBA: {{rba_appliance}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+                "requireFields": ["rba_appliance"]
+              },
+              {
+                "text": "Consent: {{consent_obtained}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+                "requireFields": ["consent_obtained"]
+              },
+              {
+                "text": "Records: {{impression_protocol}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "scan_impression" },
+                "requireFields": ["impression_protocol"]
+              },
+              {
+                "text": "Occlusion / Adjustment: {{occlusal_adjustment}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery" },
+                "requireFields": ["occlusal_adjustment"]
+              },
+              {
+                "text": "Delivery Notes: {{delivery_notes}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery" },
+                "requireFields": ["delivery_notes"]
+              },
+              {
+                "text": "Adjustment / Care: {{adjustment_performed}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "followup_adjustment" },
+                "requireFields": ["adjustment_performed"]
+              },
+              { "text": "Instructions: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

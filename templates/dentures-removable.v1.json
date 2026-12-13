@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dentures-removable",
+  "templateVersion": "1.0.0",
+  "name": "Complete / Partial Dentures",
+  "shortCode": "DEN",
+  "description": "SOAP note for complete dentures, RPDs, immediate dentures, and overdentures across all stages (prelim/final impressions, bite/VDO, wax try-in, delivery, and adjustments/relines).",
+  "presets": {
+    "standard": {
+      "label": "Standard Denture Prelim / Stage Protocol",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "prosthesis_type": "complete_upper_lower",
+        "arch_treated": "both_arches",
+        "visit_stage": "prelim_impressions",
+        "tissue_ridge_status": "healthy_adequate",
+        "prelim_material": "alginate_stock",
+        "rba_denture": "standard_denture_rba",
+        "consent_obtained": "written_verbal_verified",
+        "final_imp_protocol": "custom_tray_border_pvs",
+        "bite_vdo_details": "wax_rims_vdo_cr",
+        "tryin_verification": "approved_ideal",
+        "delivery_fit_check": "pip_adjusted_bilateral_occl",
+        "delivery_patient_approval": "approved_comfortable",
+        "adj_reline_tx": "pip_pressure_relief",
+        "assessment_status": "edentulous_progressing",
+        "post_op": "stage_in_progress",
+        "next_visit": "final_imp_1_2wk"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., NKDA; dry mouth secondary to blood pressure medication",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "prosthesis_type",
+      "section": "S — Subjective",
+      "label": "Prosthesis type",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "complete_upper_lower", "label": "Complete Dentures (Upper & Lower)", "noteText": "Complete Dentures (U/L)" },
+        { "value": "complete_single", "label": "Single Complete Denture", "noteText": "Single Complete Denture" },
+        { "value": "rpd_cast_metal", "label": "Cast-frame Removable Partial Denture (RPD)", "noteText": "Cast-frame RPD" },
+        { "value": "rpd_acrylic_valplast", "label": "Acrylic / Flexible RPD", "noteText": "Acrylic / Flexible RPD" },
+        { "value": "immediate_denture", "label": "Immediate Complete / Partial Denture", "noteText": "Immediate Denture" },
+        { "value": "implant_overdenture", "label": "Implant-Retained Overdenture", "noteText": "Implant-Retained Overdenture" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "arch_treated",
+      "section": "S — Subjective",
+      "label": "Arch(es)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "both_arches", "label": "Maxillary & Mandibular", "noteText": "Maxillary & Mandibular" },
+        { "value": "maxillary", "label": "Maxillary only", "noteText": "Maxillary" },
+        { "value": "mandibular", "label": "Mandibular only", "noteText": "Mandibular" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "visit_stage",
+      "section": "S — Subjective",
+      "label": "Appointment stage",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "prelim_impressions", "label": "1. Preliminary Impressions / Prosthodontic Workup", "noteText": "preliminary impressions / prosthodontic workup" },
+        { "value": "final_impressions", "label": "2. Final Impressions (+/- RPD Rest Preps)", "noteText": "border molding and final impressions" },
+        { "value": "jaw_relation_bite", "label": "3. Jaw Relation / Bite Registration, VDO & Shade", "noteText": "jaw relation records, VDO, and shade/mold selection" },
+        { "value": "wax_tryin", "label": "4. Wax Try-In", "noteText": "wax try-in evaluation" },
+        { "value": "delivery_insert", "label": "5. Denture Delivery / Insertion", "noteText": "definitive prosthesis delivery" },
+        { "value": "adjustment_reline", "label": "6. Post-Delivery Adjustment / Reline / Repair", "noteText": "post-delivery adjustment / reline" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "patient_concerns",
+      "section": "S — Subjective",
+      "label": "Patient concerns / feedback (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Sore spot lower left lingual flange; desires natural bright shade"
+    },
+    {
+      "kind": "field",
+      "id": "tissue_ridge_status",
+      "section": "O — Objective",
+      "label": "Ridge, mucosa & abutment status",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "healthy_adequate",
+          "label": "Mucosa & ridges healthy; abutments stable",
+          "noteText": "Edentulous ridge/mucosa healthy, firm, without lesions; remaining abutment teeth stable."
+        },
+        {
+          "value": "flabby_resorbed",
+          "label": "Resorbed ridge / mobile crestal tissue noted",
+          "noteText": "Moderate-to-advanced ridge resorption / mobile crestal tissue noted."
+        },
+        {
+          "value": "sore_spot_ulcer",
+          "label": "Localized pressure erythema / ulceration (specify)",
+          "noteText": "Localized mucosal pressure spot:"
+        },
+        {
+          "value": "abutment_prepped",
+          "label": "RPD abutment rest seats & guide planes prepped (specify)",
+          "noteText": "RPD abutment teeth evaluated and prepped:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tissue_details",
+      "section": "O — Objective",
+      "label": "Mucosa / abutment details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 3mm hyperemic sore spot left mandibular mylohyoid ridge",
+      "visibleWhen": { "field": "tissue_ridge_status", "op": "in", "value": ["sore_spot_ulcer", "abutment_prepped"] }
+    },
+    {
+      "kind": "field",
+      "id": "prelim_material",
+      "section": "P — Stage 1: Preliminary Impressions",
+      "label": "Preliminary impression / scan method",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "prelim_impressions" },
+      "options": [
+        { "value": "alginate_stock", "label": "Alginate impressions in stock trays -> custom trays Rx", "noteText": "Alginate preliminary impressions captured in stock trays; poured/sent to lab for custom trays and wax rims." },
+        { "value": "itero_digital_scan", "label": "3D digital intra-oral scan -> lab", "noteText": "3D intra-oral scan captured and submitted to lab for prosthesis design/custom trays." },
+        { "value": "alginate_plus_custom_rx", "label": "Alginate preliminary -> immediate fabrication / wax try-in", "noteText": "Alginate impressions and opposing/bite captured and sent to lab." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_denture",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Removable Prosthesis — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "prelim_impressions" },
+      "options": [
+        {
+          "value": "standard_denture_rba",
+          "label": "Standard complete/partial denture RBA discussed",
+          "noteText": "Removable complete/partial denture vs. implant-retained overdenture/fixed prosthesis vs. no replacement discussed. Benefits: restoration of mastication, phonetics, facial support, and esthetics. Risks: adaptation period (speech, salivation, gagging), sore spots requiring adjustments, progressive ridge resorption requiring future relines, acrylic/clasp wear or fracture, and increased caries/periodontal load on RPD abutment teeth."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "prelim_impressions" },
+      "options": [
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal consent obtained & verified",
+          "noteText": "Written and verbal informed consent, estimates, and above risks/benefits/alternatives reviewed and verified with patient."
+        },
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent obtained & verified",
+          "noteText": "Treatment options, estimates, and above risks/benefits/alternatives reviewed; verbal consent verified."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "final_imp_protocol",
+      "section": "P — Stage 2: Final Impressions",
+      "label": "Final impression protocol",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "final_impressions" },
+      "options": [
+        { "value": "custom_tray_border_pvs", "label": "Custom tray + border molding + PVS wash", "noteText": "Custom trays adjusted, border-molded w/ heavy-body PVS/compound, and final wash impressions captured w/ light/medium-body PVS; peripheral extensions and tissue detail verified and sent to lab." },
+        { "value": "custom_tray_zoe_polyether", "label": "Custom tray + border molding + Polyether/ZOE", "noteText": "Custom trays border-molded and final impressions captured w/ polyether/ZOE; sent to lab." },
+        { "value": "rpd_rest_preps_pvs", "label": "RPD rest seats/guide planes prepped + PVS final impression", "noteText": "Rest seats and guide planes prepared on abutment teeth; final PVS impression, opposing, and bite captured and sent to lab for cast framework." },
+        { "value": "digital_scan_rpd", "label": "3D digital scan for RPD framework / denture", "noteText": "3D digital scan of arches and occlusal bite captured and submitted to lab." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "abutment_teeth_fdi",
+      "section": "P — Stage 2: Final Impressions",
+      "label": "Abutment teeth / framework notes (FDI, optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., 14 DO, 24 MO rest seats; lingual bar major connector",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "final_impressions" }
+    },
+    {
+      "kind": "field",
+      "id": "bite_vdo_details",
+      "section": "P — Stage 3: Jaw Relation & Shade",
+      "label": "Jaw relation & VDO protocol",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "jaw_relation_bite" },
+      "options": [
+        { "value": "wax_rims_vdo_cr", "label": "Wax rims adjusted (lip support, occlusal plane, VDO, CR)", "noteText": "Occlusal wax rims adjusted for labial support, incisal display, occlusal plane (Fox plane), vertical dimension of occlusion (VDO), and centric relation (CR); midline, high smile line, and canine lines scribed; PVS bite registration captured and sent to lab." },
+        { "value": "digital_bite_vdo", "label": "RPD / Partial bite registration + VDO verified", "noteText": "Centric relation/MI bite registration captured w/ wax rims/PVS and VDO verified; sent to lab." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tooth_shade_mold",
+      "section": "P — Stage 3: Jaw Relation & Shade",
+      "label": "Tooth shade & mold selection",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Vita A2 / 1M2; Tapered-square mold",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "jaw_relation_bite" }
+    },
+    {
+      "kind": "field",
+      "id": "tryin_verification",
+      "section": "P — Stage 4: Wax Try-In",
+      "label": "Wax try-in evaluation",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "wax_tryin" },
+      "options": [
+        { "value": "approved_ideal", "label": "VDO, CR, phonetics, esthetics & shade verified — Patient approved", "noteText": "Wax setup tried in: VDO, centric relation, bilateral occlusion, phonetics ('F', 'V', 'S' sounds), midline, lip support, and shade verified. Patient inspected in mirror and approved esthetics; sent to lab for processing." },
+        { "value": "minor_reset_requested", "label": "Minor tooth/shade adjustment requested -> process", "noteText": "Wax setup evaluated; minor positional/esthetic changes marked and prescribed to lab prior to final processing." },
+        { "value": "reset_needed_retry", "label": "Reset / new bite record needed — schedule 2nd try-in", "noteText": "Occlusal/esthetic discrepancy noted; new CR bite registration taken and returned to lab for second wax try-in." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tryin_notes",
+      "section": "P — Stage 4: Wax Try-In",
+      "label": "Try-in / lab prescription notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient loves A2 shade; asked to soften canine prominence slightly",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "wax_tryin" }
+    },
+    {
+      "kind": "field",
+      "id": "delivery_fit_check",
+      "section": "P — Stage 5: Delivery",
+      "label": "Delivery fit, borders & occlusion",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery_insert" },
+      "options": [
+        {
+          "value": "pip_adjusted_bilateral_occl",
+          "label": "PIP checked & relieved; borders & bilateral occlusion adjusted/polished",
+          "noteText": "Intaglio checked w/ Pressure Indicating Paste (PIP) and pressure spots/flanges relieved; RPD clasps/seating verified (if applicable); bilateral balanced occlusion checked and adjusted; adjusted acrylic polished."
+        },
+        {
+          "value": "locator_attachments_picked_up",
+          "label": "Overdenture attachments picked up / verified; PIP & occlusion checked",
+          "noteText": "Overdenture housing/attachments picked up chairside (or verified) w/ passive seating; PIP pressure spots relieved and occlusion balanced and polished."
+        },
+        {
+          "value": "immediate_delivery_post_ext",
+          "label": "Immediate denture seated post-extraction; tissue relief & occlusion checked",
+          "noteText": "Immediate denture inserted immediately following extractions; major undercuts/pressure areas relieved and occlusion verified."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "delivery_patient_approval",
+      "section": "P — Stage 5: Delivery",
+      "label": "Patient comfort & approval",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery_insert" },
+      "options": [
+        {
+          "value": "approved_comfortable",
+          "label": "Patient comfortable; approved fit, esthetics & insertion/removal",
+          "noteText": "Patient demonstrated insertion/removal comfortably and approved fit and esthetics."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "adj_reline_tx",
+      "section": "P — Stage 6: Adjustment / Reline",
+      "label": "Adjustment / reline procedure",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "adjustment_reline" },
+      "options": [
+        { "value": "pip_pressure_relief", "label": "PIP pressure spot relief & polish", "noteText": "Intaglio/flange evaluated w/ PIP; overextended/high-pressure areas relieved and polished smoothly." },
+        { "value": "occlusal_equilibration", "label": "Occlusal equilibration & polish", "noteText": "Occlusion checked w/ articulating paper; premature contacts equilibrated and polished." },
+        { "value": "chairside_soft_reline", "label": "Chairside soft tissue conditioner / reline", "noteText": "Intaglio cleaned/roughened and chairside soft tissue conditioner/reline placed; borders molded and excess trimmed." },
+        { "value": "hard_lab_reline_imp", "label": "Final impression for laboratory hard reline", "noteText": "Denture relieved slightly and PVS wash reline impression captured in centric occlusion; sent to lab for hard reline." },
+        { "value": "clasp_adjust_repair", "label": "RPD clasp adjustment / acrylic repair", "noteText": "RPD clasp retention adjusted / acrylic repaired and polished; fit and occlusion verified." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "adj_details",
+      "section": "P — Stage 6: Adjustment / Reline",
+      "label": "Specific adjustment / reline details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Relieved 2mm along lower left mylohyoid flange; re-evaluated comfortable",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "adjustment_reline" }
+    },
+    {
+      "kind": "field",
+      "id": "assessment_status",
+      "section": "A — Assessment",
+      "label": "Prosthodontic assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "edentulous_progressing", "label": "Progressing satisfactorily through denture fabrication", "noteText": "Edentulous/partially edentulous arch(es) progressing satisfactorily through prosthesis fabrication." },
+        { "value": "ready_for_next_stage", "label": "Records acceptable — ready for next fabrication stage", "noteText": "Prosthodontic records accurate and approved for next stage." },
+        { "value": "delivered_functioning", "label": "Prosthesis delivered with acceptable fit, retention & occlusion", "noteText": "Definitive prosthesis delivered with satisfactory fit, retention, esthetics, and occlusion." },
+        { "value": "sore_spot_resolved", "label": "Pressure spot / retention issue addressed", "noteText": "Localized prosthesis irritation/fit issue addressed satisfactorily." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Instructions & Next Visit",
+      "label": "Instructions given",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "stage_in_progress", "label": "Fabrication stage timeline reviewed", "noteText": "Reviewed expected lab turnaround and next fabrication appointment." },
+        {
+          "value": "delivery_instructions",
+          "label": "Standard denture delivery, hygiene & adaptation instructions",
+          "noteText": "Reviewed adaptation expectations (temporary speech/salivation changes, cutting food into small pieces and chewing bilaterally), daily denture hygiene (brush w/ soft denture brush and non-abrasive cleanser over towel/water, soak overnight, remove nightly to rest tissues, avoid hot water/bleach), and advised to call clinic for sore spots rather than self-adjusting."
+        },
+        {
+          "value": "immediate_denture_instructions",
+          "label": "Immediate denture 24-hr instructions",
+          "noteText": "Reviewed immediate denture instructions: keep denture in continuously for first 24 hours until post-op visit (do NOT remove tonight), soft diet, ice pack PRN, expect swelling/soreness, and future relines required as extraction sites heal and remodel."
+        },
+        {
+          "value": "adjustment_instructions",
+          "label": "Post-adjustment care instructions",
+          "noteText": "Advised to monitor adjusted area over 48–72 hours, rinse w/ warm salt water PRN, keep dentures out overnight, and return if soreness persists."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Instructions & Next Visit",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "final_imp_1_2wk", "label": "1–2 weeks — Final impressions", "noteText": "1–2 weeks for border molding and final impressions." },
+        { "value": "bite_reg_1_2wk", "label": "1–2 weeks — Jaw relation / bite registration & shade", "noteText": "1–2 weeks for jaw relation / VDO / shade records." },
+        { "value": "wax_tryin_1_2wk", "label": "1–2 weeks — Wax try-in", "noteText": "1–2 weeks for wax try-in evaluation." },
+        { "value": "delivery_1_2wk", "label": "1–2 weeks — Definitive denture delivery", "noteText": "1–2 weeks for definitive prosthesis delivery." },
+        { "value": "post_op_24h_immediate", "label": "24 hours — Post-op check (immediate denture)", "noteText": "24 hours for immediate denture removal, irrigation, and pressure check." },
+        { "value": "post_delivery_1wk", "label": "1 week — Post-delivery check / adjustment PRN", "noteText": "1 week for post-delivery check / adjustment PRN." },
+        { "value": "prn_adjust_annual", "label": "PRN adjustments & annual tissue/fit exam", "noteText": "PRN for adjustments; annual exam for tissue health and prosthesis fit." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Instructions & Next Visit",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated appointment well"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              {
+                "text": "CC: Patient presents for {{visit_stage}} — {{prosthesis_type}} ({{arch_treated}}).",
+                "requireFields": ["visit_stage", "prosthesis_type", "arch_treated"]
+              },
+              { "text": "Concerns / Feedback: {{patient_concerns}}", "requireFields": ["patient_concerns"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Oral Exam: {{tissue_ridge_status}}",
+                "visibleWhen": { "field": "tissue_ridge_status", "op": "in", "value": ["healthy_adequate", "flabby_resorbed"] },
+                "requireFields": ["tissue_ridge_status"]
+              },
+              {
+                "text": "Oral Exam: {{tissue_ridge_status}} {{tissue_details}}",
+                "visibleWhen": { "field": "tissue_ridge_status", "op": "in", "value": ["sore_spot_ulcer", "abutment_prepped"] },
+                "requireFields": ["tissue_details"]
+              },
+              {
+                "text": "Try-In Evaluation: {{tryin_verification}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "wax_tryin" },
+                "requireFields": ["tryin_verification"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "{{arch_treated}} {{prosthesis_type}}: {{assessment_status}}",
+                "requireFields": ["arch_treated", "prosthesis_type", "assessment_status"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "RBA: {{rba_denture}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "prelim_impressions" },
+                "requireFields": ["rba_denture"]
+              },
+              {
+                "text": "Consent: {{consent_obtained}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "prelim_impressions" },
+                "requireFields": ["consent_obtained"]
+              },
+              {
+                "text": "Tx Today: {{prelim_material}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "prelim_impressions" },
+                "requireFields": ["prelim_material"]
+              },
+              {
+                "text": "Tx Today: {{final_imp_protocol}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "final_impressions" },
+                "requireFields": ["final_imp_protocol"]
+              },
+              {
+                "text": "Abutment / Framework Details: {{abutment_teeth_fdi}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "final_impressions" },
+                "requireFields": ["abutment_teeth_fdi"]
+              },
+              {
+                "text": "Tx Today: {{bite_vdo_details}} Shade/Mold: {{tooth_shade_mold}}.",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "jaw_relation_bite" },
+                "requireFields": ["bite_vdo_details", "tooth_shade_mold"]
+              },
+              {
+                "text": "Try-In Notes: {{tryin_notes}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "wax_tryin" },
+                "requireFields": ["tryin_notes"]
+              },
+              {
+                "text": "Delivery: {{delivery_fit_check}} {{delivery_patient_approval}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "delivery_insert" },
+                "requireFields": ["delivery_fit_check", "delivery_patient_approval"]
+              },
+              {
+                "text": "Tx Today: {{adj_reline_tx}} Details: {{adj_details}}.",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "adjustment_reline" },
+                "requireFields": ["adj_reline_tx", "adj_details"]
+              },
+              { "text": "Instructions: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

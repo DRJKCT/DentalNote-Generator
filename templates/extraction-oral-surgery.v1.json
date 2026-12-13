@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "extraction-oral-surgery",
+  "templateVersion": "1.0.0",
+  "name": "Extractions / Oral Surgery",
+  "shortCode": "EXT",
+  "description": "SOAP note for simple or surgical dental extractions, socket preservation, suturing, and post-operative management (FDI, single or multi-tooth).",
+  "presets": {
+    "standard": {
+      "label": "Standard Simple Extraction",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "indication": "scheduled_ext",
+        "radiographs_reviewed": "pa_reviewed",
+        "consent_obtained": "written_verbal_verified",
+        "anesthesia_used": "yes",
+        "topical_anesthetic": "benzocaine_20",
+        "la_agent": "lido_2_100k",
+        "hemostasis_achieved": "gauze_achieved",
+        "procedure_verification": "intraoral_and_radiographic",
+        "rx_given": "none",
+        "post_op": "standard_extraction",
+        "next_visit": "prn"
+      },
+      "groupDefaults": {
+        "teeth": {
+          "diagnosis": "non_restorable_caries",
+          "extraction_type": "simple_nonsurgical",
+          "technique_details": "elevated_forceps",
+          "socket_inspection": "intact_curetted_irrigated",
+          "graft_membrane": "none",
+          "sutures": "none"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history & medications review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes (no anticoagulants/antiresorptives)", "noteText": "Reviewed, no changes; allergies and medications verified." },
+        { "value": "updated", "label": "Updated / pertinent meds (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history / medication details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Apixaban 5mg BID (MD cleared); NKDA; BP 128/80",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "indication",
+      "section": "S — Subjective",
+      "label": "Chief complaint / reason for visit",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "scheduled_ext", "label": "Scheduled extraction(s)", "noteText": "Patient presents for scheduled extraction(s)." },
+        { "value": "symptomatic_infection", "label": "Acute pain / swelling / infection (specify)", "noteText": "Patient presents with acute symptoms:" },
+        { "value": "fractured_tooth", "label": "Fractured / non-restorable tooth", "noteText": "Patient presents for extraction of fractured / non-restorable tooth." },
+        { "value": "third_molar", "label": "Impacted / symptomatic third molar(s)", "noteText": "Patient presents for extraction of third molar(s)." },
+        { "value": "ortho_ext", "label": "Orthodontic / pre-prosthetic extraction", "noteText": "Patient presents for planned orthodontic / pre-prosthetic extraction." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "indication_notes",
+      "section": "S — Subjective",
+      "label": "Symptom details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Throbbing pain and localized buccal swelling x 3 days",
+      "visibleWhen": { "field": "indication", "op": "equals", "value": "symptomatic_infection" }
+    },
+    {
+      "kind": "field",
+      "id": "radiographs_reviewed",
+      "section": "O — Objective",
+      "label": "Pre-op radiographs reviewed",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "pa_reviewed", "label": "Existing PA reviewed", "noteText": "Pre-operative periapical radiograph reviewed." },
+        { "value": "pa_taken_today", "label": "PA exposed & reviewed today", "noteText": "Pre-operative periapical radiograph exposed and reviewed." },
+        { "value": "pan_reviewed", "label": "Panoramic radiograph reviewed", "noteText": "Panoramic radiograph reviewed." },
+        { "value": "cbct_reviewed", "label": "CBCT reviewed", "noteText": "Pre-operative CBCT scan reviewed." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "radiograph_findings",
+      "section": "O — Objective",
+      "label": "Radiographic anatomy / findings (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Roots convergent; clear of IAN canal / maxillary sinus floor"
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Consent & Anesthesia",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal consent obtained & verified",
+          "noteText": "Written and verbal informed consent obtained and verified with patient; risks (bleeding, swelling, pain, infection, dry socket, damage to adjacent teeth/restorations, root tip fracture, sinus communication, and nerve paresthesia), benefits, and alternatives discussed."
+        },
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent obtained & verified",
+          "noteText": "Verbal informed consent obtained and verified with patient; surgical risks, benefits, and alternatives discussed."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "anesthesia_used",
+      "section": "P — Consent & Anesthesia",
+      "label": "Local anesthetic administered?",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "yes", "label": "Yes — LA administered", "noteText": "Administered" },
+        { "value": "none", "label": "None", "noteText": "None administered." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "topical_anesthetic",
+      "section": "P — Consent & Anesthesia",
+      "label": "Topical anesthetic",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "benzocaine_20", "label": "20% Benzocaine", "noteText": "Topical 20% Benzocaine." },
+        { "value": "none", "label": "None", "noteText": "No topical." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_agent",
+      "section": "P — Consent & Anesthesia",
+      "label": "Anesthetic agent",
+      "questionType": "searchable_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "lido_2_100k", "label": "2% Lidocaine w/ 1:100k epi", "noteText": "2% Lidocaine w/ 1:100,000 epi" },
+        { "value": "arti_4_100k", "label": "4% Articaine w/ 1:100k epi", "noteText": "4% Articaine w/ 1:100,000 epi" },
+        { "value": "arti_4_200k", "label": "4% Articaine w/ 1:200k epi", "noteText": "4% Articaine w/ 1:200,000 epi" },
+        { "value": "mepi_3_plain", "label": "3% Mepivacaine plain", "noteText": "3% Mepivacaine plain" },
+        { "value": "mepi_2_levo", "label": "2% Mepivacaine w/ 1:20k levo", "noteText": "2% Mepivacaine w/ 1:20,000 levonordefrin" },
+        { "value": "bupiv_05_200k", "label": "0.5% Bupivacaine w/ 1:200k epi", "noteText": "0.5% Bupivacaine w/ 1:200,000 epi" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_carpules",
+      "section": "P — Consent & Anesthesia",
+      "label": "Number of carpules",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 0.25,
+      "max": 8,
+      "step": 0.5,
+      "defaultValue": 1,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "la_technique",
+      "section": "P — Consent & Anesthesia",
+      "label": "Injection technique",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "infiltration", "label": "Buccal infiltration", "noteText": "Buccal infiltration" },
+        { "value": "palatal", "label": "Palatal / Nasopalatine / Greater Palatine", "noteText": "Palatal infiltration" },
+        { "value": "ianb", "label": "IANB", "noteText": "IANB" },
+        { "value": "long_buccal", "label": "Long buccal", "noteText": "Long buccal" },
+        { "value": "psa", "label": "PSA", "noteText": "PSA" },
+        { "value": "mental_incisive", "label": "Mental / Incisive", "noteText": "Mental/Incisive" },
+        { "value": "gow_gates", "label": "Gow-Gates", "noteText": "Gow-Gates" },
+        { "value": "pdl", "label": "PDL / Intraligamentary", "noteText": "PDL" }
+      ]
+    },
+    {
+      "kind": "repeatable_group",
+      "id": "teeth",
+      "section": "O / A / P — Extracted Teeth",
+      "label": "Extractions performed",
+      "itemLabel": "Tooth",
+      "minItems": 1,
+      "maxItems": 32,
+      "fields": [
+        {
+          "id": "tooth_fdi",
+          "label": "Tooth number (FDI)",
+          "questionType": "fdi_tooth",
+          "required": true,
+          "placeholder": "e.g., 16, 38, 75"
+        },
+        {
+          "id": "diagnosis",
+          "label": "Diagnosis (Assessment)",
+          "questionType": "searchable_select",
+          "required": true,
+          "options": [
+            { "value": "non_restorable_caries", "label": "Non-restorable caries", "noteText": "Non-restorable carious lesion" },
+            { "value": "hopeless_perio", "label": "Hopeless periodontal prognosis", "noteText": "Hopeless periodontal prognosis" },
+            { "value": "vertical_root_fx", "label": "Vertical root / structural fracture", "noteText": "Vertical root / non-restorable fracture" },
+            { "value": "failed_endo_parl", "label": "Failed RCT / periapical pathology", "noteText": "Failed endodontic therapy / periapical pathology" },
+            { "value": "impacted_3rd", "label": "Impacted / symptomatic 3rd molar", "noteText": "Impacted / symptomatic third molar" },
+            { "value": "ortho_indicated", "label": "Orthodontic / pre-prosthetic indication", "noteText": "Orthodontic / pre-prosthetic extraction indicated" },
+            { "value": "retained_primary", "label": "Over-retained primary tooth", "noteText": "Over-retained primary tooth" }
+          ]
+        },
+        {
+          "id": "extraction_type",
+          "label": "Extraction classification",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "simple_nonsurgical", "label": "Simple / non-surgical extraction", "noteText": "Simple non-surgical extraction" },
+            { "value": "surgical_flap_bone", "label": "Surgical extraction (flap + bone / sectioning)", "noteText": "Surgical extraction w/ flap & ostectomy/sectioning" },
+            { "value": "sectioned_no_flap", "label": "Surgical sectioning (atraumatic, no flap)", "noteText": "Surgical sectioning (no flap)" },
+            { "value": "residual_root", "label": "Removal of residual root(s)", "noteText": "Residual root extraction" }
+          ]
+        },
+        {
+          "id": "technique_details",
+          "label": "Surgical / delivery technique",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "elevated_forceps",
+              "label": "Elevated & delivered intact w/ forceps",
+              "noteText": "Gingival cuff released; tooth mobilized w/ elevator/periotome and delivered intact w/ forceps."
+            },
+            {
+              "value": "flap_trough_section",
+              "label": "Mucoperiosteal flap, bone trough, sectioned & delivered intact",
+              "noteText": "Full-thickness mucoperiosteal flap reflected, buccal bone troughing and tooth sectioning performed w/ surgical handpiece and sterile saline irrigation; roots elevated and delivered intact."
+            },
+            {
+              "value": "sectioned_elevated",
+              "label": "Sectioned w/ surgical handpiece & delivered intact",
+              "noteText": "Tooth sectioned w/ surgical handpiece and sterile saline irrigation; roots elevated and delivered intact."
+            },
+            {
+              "value": "retained_root_tip",
+              "label": "Apical root tip (<3mm) left in situ",
+              "noteText": "Apical root tip (<3mm) fractured near vital structure; risk/benefit weighed and left in situ; patient informed and to be monitored."
+            }
+          ]
+        },
+        {
+          "id": "socket_inspection",
+          "label": "Socket management & inspection",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "intact_curetted_irrigated",
+              "label": "Curetted, irrigated w/ sterile saline; plates intact",
+              "noteText": "Socket curetted, sharp bony margins smoothed, and irrigated w/ sterile saline; cortical plates intact; no oroantral communication."
+            },
+            {
+              "value": "granulation_removed",
+              "label": "Granulation tissue curetted; irrigated w/ sterile saline",
+              "noteText": "Periapical granulation tissue/lesion curetted, sharp bony edges smoothed, and irrigated w/ sterile saline; cortical plates intact."
+            },
+            {
+              "value": "sinus_precautions_noted",
+              "label": "Irrigated; sinus proximity / small exposure noted",
+              "noteText": "Socket inspected and irrigated gently; sinus floor proximity/exposure noted — sinus precautions and closure performed."
+            }
+          ]
+        },
+        {
+          "id": "graft_membrane",
+          "label": "Socket graft / hemostatic agent",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "none", "label": "None placed", "noteText": "" },
+            { "value": "ridge_preservation_allograft", "label": "Ridge preservation bone graft (allograft) + membrane/plug", "noteText": "Socket preservation bone graft (allograft) and resorbable collagen membrane/plug placed." },
+            { "value": "collagen_plug", "label": "Collagen plug / Gelfoam", "noteText": "Hemostatic collagen plug / Gelfoam placed in socket." },
+            { "value": "prf", "label": "PRF (Platelet-Rich Fibrin)", "noteText": "Autologous PRF membrane placed in socket." }
+          ]
+        },
+        {
+          "id": "sutures",
+          "label": "Sutures",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "none", "label": "None required", "noteText": "None required." },
+            { "value": "chromic_gut", "label": "4-0 Chromic gut (resorbable)", "noteText": "4-0 Chromic gut (resorbable)" },
+            { "value": "pga_vicryl", "label": "4-0 PGA / Vicryl (resorbable)", "noteText": "4-0 PGA / Vicryl (resorbable)" },
+            { "value": "silk_ptfe", "label": "3-0 / 4-0 Silk or PTFE (non-resorbable)", "noteText": "Non-resorbable Silk/PTFE (remove in 7–10 days)" }
+          ]
+        },
+        {
+          "id": "suture_count",
+          "label": "Number of sutures",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "defaultValue": 2,
+          "visibleWhen": { "field": "sutures", "op": "notEquals", "value": "none" }
+        },
+        {
+          "id": "tooth_notes",
+          "label": "Additional tooth notes (optional)",
+          "questionType": "text",
+          "required": false,
+          "placeholder": "e.g., 2 roots verified intact; minimal bleeding"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "hemostasis_achieved",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Hemostasis",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "gauze_achieved", "label": "Hemostasis achieved w/ sterile gauze pressure", "noteText": "Hemostasis achieved w/ moistened sterile gauze pressure prior to discharge." },
+        { "value": "hemostatic_agent_achieved", "label": "Hemostasis achieved w/ local measures + sutures + gauze", "noteText": "Hemostasis achieved w/ local hemostatic measures, sutures, and gauze pressure prior to discharge." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "procedure_verification",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Procedure verification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "intraoral_and_radiographic", "label": "Verified tooth/site intra-orally and radiographically", "noteText": "Verified correct tooth/site and complete root removal intra-orally and radiographically." },
+        { "value": "intraoral_only", "label": "Verified tooth/site intra-orally", "noteText": "Verified correct tooth/site and intact root apex intra-orally." },
+        { "value": "not_recorded", "label": "Omit verification line", "noteText": "" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rx_given",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Prescriptions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "None — OTC analgesics recommended PRN", "noteText": "No Rx provided; OTC analgesics recommended PRN." },
+        { "value": "analgesics_only", "label": "Analgesics prescribed (specify)", "noteText": "Analgesic Rx:" },
+        { "value": "antibiotic_and_analgesic", "label": "Antibiotic and/or analgesic prescribed (specify)", "noteText": "Rx provided:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rx_details",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Prescription details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Ibuprofen 600mg q6h PRN (#20); Amoxicillin 500mg TID x 7d (#21)",
+      "visibleWhen": {
+        "field": "rx_given",
+        "op": "in",
+        "value": ["analgesics_only", "antibiotic_and_analgesic"]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Post-op instructions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_extraction",
+          "label": "Standard extraction post-op instructions",
+          "noteText": "Verbal and written post-op instructions reviewed (gauze pressure x 30–45 min, no spitting/straws/smoking/vigorous rinsing x 24h, soft diet, gentle warm salt water rinses starting tomorrow, ice pack PRN, dry socket/infection/bleeding warnings)."
+        },
+        {
+          "value": "sinus_precautions",
+          "label": "Standard extraction + sinus precautions",
+          "noteText": "Standard extraction and sinus precautions reviewed (no nose blowing, sneeze w/ mouth open, no straws or smoking x 2 weeks); advised to call clinic for worsening pain, swelling, or fever."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "prn", "label": "PRN / Call if any concerns", "noteText": "PRN; call clinic if concerns arise." },
+        { "value": "post_op_1wk", "label": "Post-op check / suture removal in 7–10 days", "noteText": "Post-op check / suture removal in 7–10 days." },
+        { "value": "graft_implant_eval", "label": "Healing / implant or prosthetic evaluation (3–4 mos)", "noteText": "Healing check / implant or prosthetic evaluation in 3–4 months." },
+        { "value": "continue_tx_plan", "label": "Continue treatment plan", "noteText": "Continue treatment plan." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Hemostasis, Rx & Post-Op",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated surgery well; discharged in stable condition"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              {
+                "text": "CC / Reason: {{indication}}",
+                "visibleWhen": { "field": "indication", "op": "notEquals", "value": "symptomatic_infection" },
+                "requireFields": ["indication"]
+              },
+              {
+                "text": "CC / Reason: {{indication}} {{indication_notes}}",
+                "visibleWhen": { "field": "indication", "op": "equals", "value": "symptomatic_infection" },
+                "requireFields": ["indication_notes"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Radiographs: {{radiographs_reviewed}}", "requireFields": ["radiographs_reviewed"] },
+              { "text": "Radiographic Findings: {{radiograph_findings}}", "requireFields": ["radiograph_findings"] }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "teeth",
+            "lines": [
+              {
+                "text": "Tooth {{tooth_fdi}}: Clinically and radiographically confirmed indicated for {{extraction_type}}.",
+                "requireFields": ["tooth_fdi", "extraction_type"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "repeat",
+            "repeatOn": "teeth",
+            "lines": [
+              {
+                "text": "Tooth {{tooth_fdi}}: {{diagnosis}}.",
+                "requireFields": ["tooth_fdi", "diagnosis"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              {
+                "text": "Anesthesia: {{anesthesia_used}}",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Anesthesia: {{topical_anesthetic}} {{la_agent}} — {{la_carpules}} carpule(s) via {{la_technique | join:\", \"}}.",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+                "requireFields": ["topical_anesthetic", "la_agent", "la_carpules", "la_technique"]
+              }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "teeth",
+            "itemHeader": "Tx — Tooth {{tooth_fdi}} ({{extraction_type}}):",
+            "lines": [
+              { "text": "- Delivery: {{technique_details}}", "requireFields": ["technique_details"] },
+              { "text": "- Socket: {{socket_inspection}}", "requireFields": ["socket_inspection"] },
+              {
+                "text": "- Graft / Hemostatic: {{graft_membrane}}",
+                "visibleWhen": { "field": "graft_membrane", "op": "notEquals", "value": "none" },
+                "requireFields": ["graft_membrane"]
+              },
+              {
+                "text": "- Sutures: {{sutures}}",
+                "visibleWhen": { "field": "sutures", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "- Sutures: {{sutures}} x {{suture_count}}.",
+                "visibleWhen": { "field": "sutures", "op": "notEquals", "value": "none" },
+                "requireFields": ["sutures", "suture_count"]
+              },
+              { "text": "- Note: {{tooth_notes}}", "requireFields": ["tooth_notes"] }
+            ]
+          },
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Hemostasis: {{hemostasis_achieved}}", "requireFields": ["hemostasis_achieved"] },
+              {
+                "text": "Verification: {{procedure_verification}}",
+                "visibleWhen": { "field": "procedure_verification", "op": "notEquals", "value": "not_recorded" },
+                "requireFields": ["procedure_verification"]
+              },
+              {
+                "text": "Rx: {{rx_given}}",
+                "visibleWhen": { "field": "rx_given", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Rx: {{rx_given}} {{rx_details}}",
+                "visibleWhen": { "field": "rx_given", "op": "in", "value": ["analgesics_only", "antibiotic_and_analgesic"] },
+                "requireFields": ["rx_details"]
+              },
+              { "text": "Post-Op: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

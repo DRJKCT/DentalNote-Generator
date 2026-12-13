@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "crown-delivery",
+  "templateVersion": "1.0.0",
+  "name": "Crown / Indirect Delivery",
+  "shortCode": "CRD",
+  "description": "SOAP note for try-in, verification, and definitive cementation/bonding of crowns, onlays, veneers, bridges, or implant crowns.",
+  "presets": {
+    "standard": {
+      "label": "Standard Crown Delivery (RMGIC / Resin)",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "cc_status": "asymptomatic_temp_intact",
+        "consent_obtained": "verbal_verified",
+        "anesthesia_used": "none",
+        "procedure_verification": "intraoral_and_radiographic",
+        "post_op": "standard_delivery",
+        "next_visit": "recall"
+      },
+      "groupDefaults": {
+        "teeth": {
+          "restoration_type": "full_crown",
+          "material_delivered": "monolithic_zirconia",
+          "fit_contacts": "verified_ideal",
+          "isolation": "cotton_rolls",
+          "internal_prep": "sandblasted_clean",
+          "cement_protocol": "rmgic_relyx_luting",
+          "occlusion_finish": "verified_adjusted_polished"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., No changes; NKDA",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "cc_status",
+      "section": "S — Subjective",
+      "label": "Chief complaint / provisional status",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "asymptomatic_temp_intact",
+          "label": "Scheduled delivery — Asymptomatic, temp intact",
+          "noteText": "Patient presents for definitive indirect restoration delivery; provisional intact and tooth asymptomatic."
+        },
+        {
+          "value": "temp_came_off",
+          "label": "Provisional loosened / came off (asymptomatic)",
+          "noteText": "Patient presents for definitive delivery; reports provisional loosened prior to visit, tooth asymptomatic."
+        },
+        {
+          "value": "mild_sensitivity",
+          "label": "Interval symptoms / sensitivity (specify)",
+          "noteText": "Patient presents for delivery and reports:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "cc_details",
+      "section": "S — Subjective",
+      "label": "Interval symptom details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Mild cold sensitivity on provisional x 3 days, improving",
+      "visibleWhen": { "field": "cc_status", "op": "equals", "value": "mild_sensitivity" }
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Consent & Anesthesia",
+      "label": "Patient approval & consent",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "verbal_verified",
+          "label": "Patient approved shade/esthetics; consent verified",
+          "noteText": "Patient inspected and approved shade, contour, and esthetics prior to final cementation; risks/benefits reviewed and consent verified."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "anesthesia_used",
+      "section": "P — Consent & Anesthesia",
+      "label": "Local anesthetic administered?",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "No LA needed", "noteText": "None required." },
+        { "value": "yes", "label": "Yes — LA administered", "noteText": "Administered" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "topical_anesthetic",
+      "section": "P — Consent & Anesthesia",
+      "label": "Topical anesthetic",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "benzocaine_20", "label": "20% Benzocaine", "noteText": "Topical 20% Benzocaine." },
+        { "value": "none", "label": "None", "noteText": "No topical." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_agent",
+      "section": "P — Consent & Anesthesia",
+      "label": "Anesthetic agent",
+      "questionType": "searchable_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "lido_2_100k", "label": "2% Lidocaine w/ 1:100k epi", "noteText": "2% Lidocaine w/ 1:100,000 epi" },
+        { "value": "arti_4_100k", "label": "4% Articaine w/ 1:100k epi", "noteText": "4% Articaine w/ 1:100,000 epi" },
+        { "value": "mepi_3_plain", "label": "3% Mepivacaine plain", "noteText": "3% Mepivacaine plain" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_carpules",
+      "section": "P — Consent & Anesthesia",
+      "label": "Number of carpules",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 0.25,
+      "max": 6,
+      "step": 0.5,
+      "defaultValue": 1,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "la_technique",
+      "section": "P — Consent & Anesthesia",
+      "label": "Injection technique",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "infiltration", "label": "Infiltration", "noteText": "Infiltration" },
+        { "value": "ianb", "label": "IANB", "noteText": "IANB" },
+        { "value": "pdl", "label": "PDL / Intraligamentary", "noteText": "PDL" },
+        { "value": "palatal", "label": "Palatal / Nasopalatine", "noteText": "Palatal infiltration" }
+      ]
+    },
+    {
+      "kind": "repeatable_group",
+      "id": "teeth",
+      "section": "O / A / P — Delivery Procedures",
+      "label": "Delivered restorations",
+      "itemLabel": "Tooth",
+      "minItems": 1,
+      "maxItems": 16,
+      "fields": [
+        {
+          "id": "tooth_fdi",
+          "label": "Tooth / site number (FDI)",
+          "questionType": "fdi_tooth",
+          "required": true,
+          "placeholder": "e.g., 16, 36"
+        },
+        {
+          "id": "restoration_type",
+          "label": "Restoration type",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "full_crown", "label": "Full-coverage crown", "noteText": "Full-coverage crown" },
+            { "value": "onlay_overlay", "label": "Onlay / Overlay", "noteText": "Onlay/Overlay" },
+            { "value": "inlay", "label": "Inlay", "noteText": "Inlay" },
+            { "value": "veneer", "label": "Veneer", "noteText": "Veneer" },
+            { "value": "fixed_bridge", "label": "Fixed dental bridge", "noteText": "Fixed dental bridge" },
+            { "value": "implant_crown", "label": "Implant crown", "noteText": "Implant crown" }
+          ]
+        },
+        {
+          "id": "material_delivered",
+          "label": "Material",
+          "questionType": "searchable_select",
+          "required": true,
+          "options": [
+            { "value": "monolithic_zirconia", "label": "Monolithic zirconia", "noteText": "Monolithic zirconia" },
+            { "value": "layered_zirconia", "label": "Layered zirconia", "noteText": "Layered zirconia" },
+            { "value": "emax_lithium_disilicate", "label": "Lithium disilicate (e.max)", "noteText": "Lithium disilicate (e.max)" },
+            { "value": "pfm", "label": "Porcelain-fused-to-metal (PFM)", "noteText": "PFM" },
+            { "value": "full_gold", "label": "Full cast gold", "noteText": "Full cast gold" }
+          ]
+        },
+        {
+          "id": "fit_contacts",
+          "label": "Try-in, fit & contacts",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "verified_ideal",
+              "label": "Passive seat; contacts, margins & shade verified",
+              "noteText": "Provisional removed and prep cleaned. Interproximal contacts, marginal integrity, seating, and shade verified clinically and radiographically prior to cementation."
+            },
+            {
+              "value": "contacts_adjusted",
+              "label": "Contacts adjusted/polished; fit & margins verified",
+              "noteText": "Provisional removed and prep cleaned. Interproximal contacts adjusted and polished for passive seating; marginal integrity and shade verified clinically and radiographically."
+            },
+            {
+              "value": "implant_torque_verified",
+              "label": "Implant crown seated, torqued & access sealed",
+              "noteText": "Healing abutment/provisional removed; implant crown seated, fit and margins verified radiographically, abutment screw torqued to manufacturer spec, and screw access sealed w/ PTFE + composite."
+            }
+          ]
+        },
+        {
+          "id": "isolation",
+          "label": "Isolation",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "cotton_rolls", "label": "Cotton rolls + dry angles + HVE", "noteText": "Cotton rolls, dry angles, and HVE" },
+            { "value": "rubber_dam", "label": "Rubber dam", "noteText": "Rubber dam" },
+            { "value": "isolite", "label": "Isolite / DryShield", "noteText": "Isolite / DryShield" }
+          ]
+        },
+        {
+          "id": "internal_prep",
+          "label": "Surface & intaglio conditioning",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "sandblasted_clean",
+              "label": "Intaglio cleaned (Ivoclean/air-abraded); tooth cleaned",
+              "noteText": "Intaglio cleaned (Ivoclean/air-abraded) and air-dried; tooth cleaned w/ pumice/CHX."
+            },
+            {
+              "value": "hf_silane",
+              "label": "HF acid etch + silane; tooth etched & bonded",
+              "noteText": "Intaglio HF etched, rinsed, dried, and silanated; tooth etched and bonded."
+            },
+            {
+              "value": "alcohol_dried",
+              "label": "Alcohol wipe + air-dried; tooth cleaned",
+              "noteText": "Intaglio cleaned w/ alcohol and air-dried; tooth cleaned and dried."
+            },
+            {
+              "value": "screw_retained",
+              "label": "Screw-retained (no cementation conditioning)",
+              "noteText": "Screw-retained restoration; abutment and internal connection cleaned prior to torque."
+            }
+          ]
+        },
+        {
+          "id": "cement_protocol",
+          "label": "Cement / retention protocol",
+          "questionType": "searchable_select",
+          "required": true,
+          "options": [
+            { "value": "rmgic_relyx_luting", "label": "RMGIC (RelyX Luting Plus / Fuji Plus)", "noteText": "RMGIC cement (RelyX Luting Plus / Fuji Plus)" },
+            { "value": "self_adhesive_resin", "label": "Self-adhesive resin (RelyX Unicem 2 / SpeedCEM)", "noteText": "Self-adhesive resin cement (RelyX Unicem 2 / SpeedCEM)" },
+            { "value": "adhesive_resin_bond", "label": "Adhesive resin + bond/MDP (RelyX Ultimate / Panavia V5)", "noteText": "Adhesive resin cement w/ universal bond & MDP/silane" },
+            { "value": "temp_cement_trial", "label": "Trial cementation (Temp-Bond)", "noteText": "Trial cementation w/ Temp-Bond" },
+            { "value": "screw_retained_none", "label": "Screw-retained (no cement)", "noteText": "Screw-retained (no cement)" }
+          ]
+        },
+        {
+          "id": "occlusion_finish",
+          "label": "Cleanup, occlusion & polishing",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            {
+              "value": "verified_adjusted_polished",
+              "label": "Excess cement removed; occlusion adjusted & polished",
+              "noteText": "Excess cement removed completely from margins and sulcus (floss + explorer); occlusion checked/adjusted in centric and excursions; adjusted porcelain polished."
+            },
+            {
+              "value": "ideal_no_adj",
+              "label": "Excess cement removed; occlusion ideal (no adj)",
+              "noteText": "Excess cement removed completely from margins and sulcus (floss + explorer); occlusion verified ideal without adjustment."
+            }
+          ]
+        },
+        {
+          "id": "tooth_notes",
+          "label": "Additional tooth notes (optional)",
+          "questionType": "text",
+          "required": false,
+          "placeholder": "e.g., Torque 35 Ncm verified; patient happy with esthetics"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "procedure_verification",
+      "section": "P — Verification & Post-Op",
+      "label": "Final seating verification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "intraoral_and_radiographic", "label": "Verified intra-orally and radiographically", "noteText": "Final marginal seating and absence of subgingival cement verified intra-orally and radiographically." },
+        { "value": "intraoral_only", "label": "Verified intra-orally only", "noteText": "Final marginal seating verified intra-orally." },
+        { "value": "not_recorded", "label": "Omit verification line", "noteText": "" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Verification & Post-Op",
+      "label": "Post-op instructions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_delivery",
+          "label": "Standard crown delivery instructions",
+          "noteText": "Advised to avoid hard/chewy foods for 1–2 hours (or until numbness resolves if LA used), maintain regular brushing and flossing, and call clinic if occlusion feels high or sensitivity persists."
+        },
+        {
+          "value": "implant_delivery",
+          "label": "Implant crown hygiene & care instructions",
+          "noteText": "Implant oral hygiene instructions reviewed (flossing/interdental aids/water flosser); advised to notify clinic if crown feels loose or occlusion feels high."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Verification & Post-Op",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "recall", "label": "Recall / Hygiene", "noteText": "Recall / hygiene." },
+        { "value": "continue_tx_plan", "label": "Continue treatment plan", "noteText": "Continue treatment plan." },
+        { "value": "occlusal_check", "label": "Occlusal / tissue follow-up", "noteText": "Occlusal / tissue follow-up." },
+        { "value": "prn", "label": "PRN / As needed", "noteText": "PRN." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Verification & Post-Op",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated procedure well"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              {
+                "text": "CC: {{cc_status}}",
+                "visibleWhen": { "field": "cc_status", "op": "notEquals", "value": "mild_sensitivity" },
+                "requireFields": ["cc_status"]
+              },
+              {
+                "text": "CC: {{cc_status}} {{cc_details}}",
+                "visibleWhen": { "field": "cc_status", "op": "equals", "value": "mild_sensitivity" },
+                "requireFields": ["cc_details"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "repeat",
+            "repeatOn": "teeth",
+            "lines": [
+              {
+                "text": "Tooth {{tooth_fdi}} ({{material_delivered}} {{restoration_type}}): {{fit_contacts}}",
+                "requireFields": ["tooth_fdi", "material_delivered", "restoration_type", "fit_contacts"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "repeat",
+            "repeatOn": "teeth",
+            "lines": [
+              {
+                "text": "Tooth {{tooth_fdi}}: Definitive {{material_delivered}} {{restoration_type}} acceptable for final delivery.",
+                "requireFields": ["tooth_fdi", "material_delivered", "restoration_type"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              {
+                "text": "Anesthesia: {{anesthesia_used}}",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Anesthesia: {{topical_anesthetic}} {{la_agent}} — {{la_carpules}} carpule(s) via {{la_technique | join:\", \"}}.",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+                "requireFields": ["topical_anesthetic", "la_agent", "la_carpules", "la_technique"]
+              }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "teeth",
+            "itemHeader": "Tx — Tooth {{tooth_fdi}} ({{restoration_type}}):",
+            "lines": [
+              { "text": "- Isolation: {{isolation}}.", "requireFields": ["isolation"] },
+              { "text": "- Conditioning: {{internal_prep}}", "requireFields": ["internal_prep"] },
+              { "text": "- Cement / Retention: {{cement_protocol}}.", "requireFields": ["cement_protocol"] },
+              { "text": "- Finishing & Occlusion: {{occlusion_finish}}", "requireFields": ["occlusion_finish"] },
+              { "text": "- Note: {{tooth_notes}}", "requireFields": ["tooth_notes"] }
+            ]
+          },
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Verification: {{procedure_verification}}",
+                "visibleWhen": { "field": "procedure_verification", "op": "notEquals", "value": "not_recorded" },
+                "requireFields": ["procedure_verification"]
+              },
+              { "text": "Post-Op: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

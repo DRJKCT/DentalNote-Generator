@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "implant-placement",
+  "templateVersion": "1.0.0",
+  "name": "Dental Implant Placement",
+  "shortCode": "IMP",
+  "description": "SOAP note for surgical dental implant placement, guided/freehand osteotomy, bone grafting/sinus augmentation, primary stability (Ncm), closure, and post-op care (FDI, single or multi-site).",
+  "presets": {
+    "standard": {
+      "label": "Standard Guided / 1-Stage Implant",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "indication": "scheduled_implant",
+        "imaging_reviewed": "cbct_pa_reviewed",
+        "surgical_guide": "3d_printed_guide",
+        "consent_obtained": "written_verbal_verified",
+        "pre_med_prophylaxis": "amox_2g",
+        "anesthesia_used": "yes",
+        "topical_anesthetic": "benzocaine_20",
+        "la_agent": "arti_4_100k",
+        "post_op_radiograph": "pa_verified",
+        "rx_given": "antibiotic_analgesic_chx",
+        "post_op": "standard_implant",
+        "next_visit": "suture_removal_1_2wk"
+      },
+      "groupDefaults": {
+        "implants": {
+          "placement_timing": "healed_ridge",
+          "flap_design": "full_thickness_flap",
+          "implant_system": "straumann_blt",
+          "insertion_torque_ncm": 35,
+          "bone_graft_sinus": "none",
+          "closure_stage": "one_stage_healing_abutment",
+          "sutures": "ptfe_4_0",
+          "suture_count": 3
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history & surgical clearance",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "Reviewed — No changes / Cleared for implant surgery", "noteText": "Reviewed, no changes; NKDA, no uncontrolled systemic contraindications, antiresorptives, or anticoagulants." },
+        { "value": "updated", "label": "Updated / pertinent meds or clearance (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history / clearance details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Controlled Type 2 DM (HbA1c 6.4%); non-smoker; NKDA",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "indication",
+      "section": "S — Subjective",
+      "label": "Reason for visit",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "scheduled_implant", "label": "Scheduled dental implant placement (healed site)", "noteText": "Patient presents for scheduled dental implant placement." },
+        { "value": "immediate_implant", "label": "Extraction + immediate implant placement", "noteText": "Patient presents for tooth extraction and immediate implant placement." },
+        { "value": "staged_post_graft", "label": "Staged implant placement (post-bone graft)", "noteText": "Patient presents for staged dental implant placement following ridge/sinus augmentation." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "cc_notes",
+      "section": "S — Subjective",
+      "label": "Additional subjective notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient asymptomatic; pre-op instructions followed"
+    },
+    {
+      "kind": "field",
+      "id": "imaging_reviewed",
+      "section": "O — Pre-Op Imaging & Guide",
+      "label": "Pre-op 3D / radiographic imaging reviewed",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "cbct_pa_reviewed", "label": "CBCT + PA reviewed", "noteText": "Pre-operative CBCT and periapical radiographs reviewed for bone volume and vital anatomy." },
+        { "value": "cbct_pan_reviewed", "label": "CBCT + Panoramic reviewed", "noteText": "Pre-operative CBCT and panoramic radiograph reviewed for bone volume and vital anatomy." },
+        { "value": "cbct_taken_today", "label": "CBCT exposed & reviewed today", "noteText": "CBCT scan exposed and reviewed today for surgical planning." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "bone_anatomy_notes",
+      "section": "O — Pre-Op Imaging & Guide",
+      "label": "Bone quality / anatomical clearance notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., D2 bone quality; >2mm safety margin above IAN canal / maxillary sinus floor"
+    },
+    {
+      "kind": "field",
+      "id": "surgical_guide",
+      "section": "O — Pre-Op Imaging & Guide",
+      "label": "Surgical guide protocol",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "3d_printed_guide", "label": "3D-printed tooth/mucosa-supported surgical guide", "noteText": "Fully/partially guided 3D-printed surgical stent seated and fit verified via inspection windows." },
+        { "value": "pilot_guide", "label": "Pilot drill surgical guide", "noteText": "3D-printed pilot surgical guide seated and verified." },
+        { "value": "freehand", "label": "Freehand osteotomy", "noteText": "Freehand surgical protocol w/ guide pins and radiographic alignment checks." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal implant consent obtained & verified",
+          "noteText": "Written and verbal informed consent obtained and verified with patient; surgical risks (bleeding, swelling, pain, infection, nerve injury/paresthesia, sinus perforation, damage to adjacent roots/teeth, failure to osseointegrate, and peri-implantitis), restorative timelines, benefits, and alternatives (bridge, RPD, no replacement) discussed."
+        },
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent verified (prior written consent on file)",
+          "noteText": "Implant surgical risks, benefits, alternatives, and prosthetic timeline reviewed; verbal consent verified."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "pre_med_prophylaxis",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Pre-op antimicrobial prophylaxis",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "amox_2g", "label": "2g Amoxicillin PO 1 hr pre-op + 0.12% CHX rinse", "noteText": "2g Amoxicillin PO administered 1 hr pre-op + 0.12% chlorhexidine pre-procedural rinse." },
+        { "value": "clinda_azithro", "label": "Penicillin-allergic antibiotic prophylaxis + 0.12% CHX rinse", "noteText": "Pre-op antibiotic prophylaxis (penicillin-allergic protocol) + 0.12% chlorhexidine pre-procedural rinse." },
+        { "value": "chx_rinse_only", "label": "0.12% CHX pre-procedural rinse only", "noteText": "0.12% chlorhexidine pre-procedural rinse administered." },
+        { "value": "none", "label": "None", "noteText": "No pre-op medication administered." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "anesthesia_used",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Local anesthetic administered?",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "yes", "label": "Yes — LA administered", "noteText": "Administered" },
+        { "value": "none", "label": "None", "noteText": "None." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "topical_anesthetic",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Topical anesthetic",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "benzocaine_20", "label": "20% Benzocaine", "noteText": "Topical 20% Benzocaine." },
+        { "value": "none", "label": "None", "noteText": "No topical." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_agent",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Anesthetic agent",
+      "questionType": "searchable_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "arti_4_100k", "label": "4% Articaine w/ 1:100k epi", "noteText": "4% Articaine w/ 1:100,000 epi" },
+        { "value": "lido_2_100k", "label": "2% Lidocaine w/ 1:100k epi", "noteText": "2% Lidocaine w/ 1:100,000 epi" },
+        { "value": "arti_4_200k", "label": "4% Articaine w/ 1:200k epi", "noteText": "4% Articaine w/ 1:200,000 epi" },
+        { "value": "mepi_3_plain", "label": "3% Mepivacaine plain", "noteText": "3% Mepivacaine plain" },
+        { "value": "bupiv_05_200k", "label": "0.5% Bupivacaine w/ 1:200k epi", "noteText": "0.5% Bupivacaine w/ 1:200,000 epi" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_carpules",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Number of carpules",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 0.25,
+      "max": 8,
+      "step": 0.5,
+      "defaultValue": 2,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "la_technique",
+      "section": "P — Consent, Pre-Med & Anesthesia",
+      "label": "Injection technique",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "infiltration", "label": "Buccal / Labial infiltration", "noteText": "Buccal infiltration" },
+        { "value": "lingual_palatal", "label": "Lingual / Palatal infiltration", "noteText": "Lingual/Palatal infiltration" },
+        { "value": "ianb", "label": "IANB (supraperiosteal / gentle)", "noteText": "IANB" },
+        { "value": "mental_incisive", "label": "Mental / Incisive", "noteText": "Mental/Incisive" },
+        { "value": "psa", "label": "PSA", "noteText": "PSA" }
+      ]
+    },
+    {
+      "kind": "repeatable_group",
+      "id": "implants",
+      "section": "O / A / P — Implant Sites",
+      "label": "Implants placed",
+      "itemLabel": "Implant",
+      "minItems": 1,
+      "maxItems": 8,
+      "fields": [
+        {
+          "id": "site_fdi",
+          "label": "Implant site (FDI)",
+          "questionType": "fdi_tooth",
+          "required": true,
+          "placeholder": "e.g., 36, 14, 21"
+        },
+        {
+          "id": "placement_timing",
+          "label": "Site status",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "healed_ridge", "label": "Healed edentulous ridge", "noteText": "Healed edentulous ridge" },
+            { "value": "immediate_post_ext", "label": "Immediate placement post-extraction", "noteText": "Immediate post-extraction socket (atraumatic extraction & curettage completed)" }
+          ]
+        },
+        {
+          "id": "flap_design",
+          "label": "Flap & surgical approach",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "full_thickness_flap", "label": "Crestal incision + full-thickness flap", "noteText": "Crestal incision and full-thickness mucoperiosteal flap reflected" },
+            { "value": "minimally_invasive_flap", "label": "Mini-flap / envelope flap", "noteText": "Conservative envelope flap reflected" },
+            { "value": "flapless_punch", "label": "Flapless / tissue punch", "noteText": "Flapless tissue-punch approach" }
+          ]
+        },
+        {
+          "id": "implant_system",
+          "label": "Implant system / brand",
+          "questionType": "searchable_select",
+          "required": true,
+          "options": [
+            { "value": "straumann_blt", "label": "Straumann BLT (Bone Level Tapered)", "noteText": "Straumann BLT" },
+            { "value": "straumann_blx", "label": "Straumann BLX", "noteText": "Straumann BLX" },
+            { "value": "nobel_parallel", "label": "Nobel Biocare NobelParallel CC", "noteText": "NobelParallel CC" },
+            { "value": "nobel_active", "label": "Nobel Biocare NobelActive", "noteText": "NobelActive" },
+            { "value": "zimmer_tsv", "label": "ZimVie / Zimmer Tapered Screw-Vent", "noteText": "Zimmer TSV" },
+            { "value": "biohorizons", "label": "BioHorizons Tapered", "noteText": "BioHorizons Tapered" },
+            { "value": "hiossen_osstem", "label": "Hiossen / Osstem TSIII", "noteText": "Hiossen/Osstem TSIII" },
+            { "value": "megagen_anyridge", "label": "MegaGen AnyRidge", "noteText": "MegaGen AnyRidge" },
+            { "value": "other", "label": "Other system (specify)", "noteText": "" }
+          ]
+        },
+        {
+          "id": "implant_system_other",
+          "label": "Specify implant system",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., Astra Tech EV / Neodent GM",
+          "visibleWhen": { "field": "implant_system", "op": "equals", "value": "other" }
+        },
+        {
+          "id": "implant_diameter_mm",
+          "label": "Implant diameter (mm)",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., 4.1"
+        },
+        {
+          "id": "implant_length_mm",
+          "label": "Implant length (mm)",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., 10.0"
+        },
+        {
+          "id": "insertion_torque_ncm",
+          "label": "Primary stability / insertion torque (Ncm)",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 5,
+          "max": 80,
+          "step": 5,
+          "defaultValue": 35
+        },
+        {
+          "id": "bone_graft_sinus",
+          "label": "Bone grafting / sinus elevation",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "none", "label": "None required", "noteText": "None required." },
+            { "value": "contour_allograft_membrane", "label": "Contour GBR (bone graft + membrane)", "noteText": "Contour bone graft + resorbable membrane placed." },
+            { "value": "jumping_gap_graft", "label": "Jumping gap bone graft (immediate)", "noteText": "Buccal jumping gap grafted w/ particulate bone." },
+            { "value": "internal_sinus_lift", "label": "Internal / crestal sinus lift (osteotome/hydraulic)", "noteText": "Crestal sinus floor elevation performed w/ bone graft; Valsalva negative (Schneiderian membrane intact)." },
+            { "value": "lateral_sinus_lift", "label": "Lateral window sinus augmentation", "noteText": "Lateral window sinus elevation w/ bone graft + collagen membrane." }
+          ]
+        },
+        {
+          "id": "graft_details",
+          "label": "Graft / membrane material details (optional)",
+          "questionType": "text",
+          "required": false,
+          "placeholder": "e.g., 0.5cc mineralized allograft + Bio-Gide collagen membrane",
+          "visibleWhen": { "field": "bone_graft_sinus", "op": "notEquals", "value": "none" }
+        },
+        {
+          "id": "closure_stage",
+          "label": "Implant closure / stage",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "one_stage_healing_abutment", "label": "1-Stage: Healing abutment placed", "noteText": "One-stage protocol: healing abutment placed and hand-torqued." },
+            { "value": "two_stage_cover_screw", "label": "2-Stage: Cover screw placed (submerged)", "noteText": "Two-stage protocol: cover screw placed for submerged primary closure." },
+            { "value": "immediate_provisional", "label": "Immediate non-functional provisional placed", "noteText": "Immediate screw-retained provisional crown placed out of centric and excursive occlusion." }
+          ]
+        },
+        {
+          "id": "healing_abutment_specs",
+          "label": "Healing abutment dimensions (optional)",
+          "questionType": "text",
+          "required": false,
+          "placeholder": "e.g., 5.0mm diameter x 4mm cuff height",
+          "visibleWhen": { "field": "closure_stage", "op": "equals", "value": "one_stage_healing_abutment" }
+        },
+        {
+          "id": "sutures",
+          "label": "Sutures",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "ptfe_4_0", "label": "4-0 PTFE (non-resorbable)", "noteText": "4-0 PTFE (non-resorbable)" },
+            { "value": "vicryl_pga_4_0", "label": "4-0 Vicryl / PGA (resorbable)", "noteText": "4-0 Vicryl/PGA (resorbable)" },
+            { "value": "chromic_gut_4_0", "label": "4-0 Chromic gut (resorbable)", "noteText": "4-0 Chromic gut (resorbable)" },
+            { "value": "monocryl_4_0", "label": "4-0 Monocryl", "noteText": "4-0 Monocryl" },
+            { "value": "none", "label": "None required", "noteText": "None required." }
+          ]
+        },
+        {
+          "id": "suture_count",
+          "label": "Number of sutures",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 1,
+          "max": 16,
+          "step": 1,
+          "defaultValue": 3,
+          "visibleWhen": { "field": "sutures", "op": "notEquals", "value": "none" }
+        },
+        {
+          "id": "site_notes",
+          "label": "Site / lot / serial notes (optional)",
+          "questionType": "text",
+          "required": false,
+          "placeholder": "e.g., Lot #AB12345; ISQ 74; good keratinized tissue"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op_radiograph",
+      "section": "P — Verification, Rx & Post-Op",
+      "label": "Post-op radiographic verification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "pa_verified",
+          "label": "Post-op PA exposed & reviewed",
+          "noteText": "Post-operative PA radiograph exposed and reviewed: implant positioned satisfactorily in ideal angulation/depth with clear margin from adjacent roots and vital structures; healing abutment/cover screw seated flush."
+        },
+        {
+          "value": "pan_verified",
+          "label": "Post-op Panoramic / CBCT reviewed",
+          "noteText": "Post-operative panoramic/CBCT radiograph exposed and reviewed: implant position and clearance verified."
+        },
+        {
+          "value": "omit",
+          "label": "Omit radiograph verification line",
+          "noteText": ""
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rx_given",
+      "section": "P — Verification, Rx & Post-Op",
+      "label": "Post-op prescriptions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "antibiotic_analgesic_chx", "label": "Antibiotic + Analgesic + 0.12% CHX rinse", "noteText": "Rx provided:" },
+        { "value": "analgesic_chx", "label": "Analgesic + 0.12% CHX rinse (no post-op ABx)", "noteText": "Rx provided:" },
+        { "value": "none_otc", "label": "OTC analgesics PRN only", "noteText": "OTC ibuprofen/acetaminophen recommended PRN." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rx_details",
+      "section": "P — Verification, Rx & Post-Op",
+      "label": "Prescription details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Amoxicillin 500mg TID x 7d (#21); Ibuprofen 600mg q6h PRN (#20); 0.12% CHX rinse BID x 14d",
+      "visibleWhen": { "field": "rx_given", "op": "in", "value": ["antibiotic_analgesic_chx", "analgesic_chx"] }
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Verification, Rx & Post-Op",
+      "label": "Post-op instructions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_implant",
+          "label": "Standard implant surgery post-op instructions",
+          "noteText": "Hemostasis achieved w/ sterile gauze. Verbal & written post-op instructions reviewed: soft diet, avoid chewing directly on implant site, gentle hygiene/CHX rinse (no vigorous spitting/straws/smoking x 48–72h), ice pack PRN, and warning signs (increasing swelling, fever, persistent bleeding, or numbness)."
+        },
+        {
+          "value": "implant_plus_sinus",
+          "label": "Implant + sinus precautions",
+          "noteText": "Hemostasis achieved. Standard implant post-op + sinus precautions reviewed (no nose blowing, sneeze w/ mouth open, no straws or smoking x 2 weeks); advised to report worsening pain, swelling, or fever."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Verification, Rx & Post-Op",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "suture_removal_1_2wk", "label": "1–2 weeks — Post-op check & suture removal", "noteText": "1–2 weeks for post-op healing check and suture removal." },
+        { "value": "healing_check_2wk", "label": "2 weeks — Post-op healing check", "noteText": "2 weeks for post-op healing check." },
+        { "value": "uncovery_integration_3_4mo", "label": "3–4 months — Integration check / uncovery / scan", "noteText": "3–4 months for osseointegration evaluation / Stage 2 uncovery / crown scan." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Verification, Rx & Post-Op",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated surgery well; discharged in stable condition"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "CC: {{indication}}", "requireFields": ["indication"] },
+              { "text": "Note: {{cc_notes}}", "requireFields": ["cc_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Pre-Op Imaging: {{imaging_reviewed}}", "requireFields": ["imaging_reviewed"] },
+              { "text": "Anatomy / Bone: {{bone_anatomy_notes}}", "requireFields": ["bone_anatomy_notes"] },
+              { "text": "Surgical Guide: {{surgical_guide}}", "requireFields": ["surgical_guide"] }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "implants",
+            "lines": [
+              {
+                "text": "Site {{site_fdi}}: {{placement_timing}}; {{flap_design}}.",
+                "requireFields": ["site_fdi", "placement_timing", "flap_design"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "repeat",
+            "repeatOn": "implants",
+            "lines": [
+              {
+                "text": "Site {{site_fdi}}: Edentulous site / implant placement indicated; primary stability achieved at {{insertion_torque_ncm}} Ncm.",
+                "requireFields": ["site_fdi", "insertion_torque_ncm"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              { "text": "Prophylaxis: {{pre_med_prophylaxis}}", "requireFields": ["pre_med_prophylaxis"] },
+              {
+                "text": "Anesthesia: {{anesthesia_used}}",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Anesthesia: {{topical_anesthetic}} {{la_agent}} — {{la_carpules}} carpule(s) via {{la_technique | join:\", \"}}.",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+                "requireFields": ["topical_anesthetic", "la_agent", "la_carpules", "la_technique"]
+              }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "implants",
+            "itemHeader": "Surgery — Site {{site_fdi}}:",
+            "lines": [
+              {
+                "text": "- Implant: {{implant_system}} ({{implant_diameter_mm}}mm x {{implant_length_mm}}mm); osteotomy prepared w/ copious sterile saline irrigation; torqued to {{insertion_torque_ncm}} Ncm.",
+                "visibleWhen": { "field": "implant_system", "op": "notEquals", "value": "other" },
+                "requireFields": ["implant_system", "implant_diameter_mm", "implant_length_mm", "insertion_torque_ncm"]
+              },
+              {
+                "text": "- Implant: {{implant_system_other}} ({{implant_diameter_mm}}mm x {{implant_length_mm}}mm); osteotomy prepared w/ copious sterile saline irrigation; torqued to {{insertion_torque_ncm}} Ncm.",
+                "visibleWhen": { "field": "implant_system", "op": "equals", "value": "other" },
+                "requireFields": ["implant_system_other", "implant_diameter_mm", "implant_length_mm", "insertion_torque_ncm"]
+              },
+              {
+                "text": "- Graft / Sinus: {{bone_graft_sinus}}",
+                "visibleWhen": { "field": "bone_graft_sinus", "op": "notEquals", "value": "none" },
+                "requireFields": ["bone_graft_sinus"]
+              },
+              {
+                "text": "- Graft Material: {{graft_details}}",
+                "visibleWhen": { "field": "bone_graft_sinus", "op": "notEquals", "value": "none" },
+                "requireFields": ["graft_details"]
+              },
+              { "text": "- Closure: {{closure_stage}}", "requireFields": ["closure_stage"] },
+              {
+                "text": "- Healing Abutment: {{healing_abutment_specs}}",
+                "visibleWhen": { "field": "closure_stage", "op": "equals", "value": "one_stage_healing_abutment" },
+                "requireFields": ["healing_abutment_specs"]
+              },
+              {
+                "text": "- Sutures: {{sutures}}",
+                "visibleWhen": { "field": "sutures", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "- Sutures: {{sutures}} x {{suture_count}}.",
+                "visibleWhen": { "field": "sutures", "op": "notEquals", "value": "none" },
+                "requireFields": ["sutures", "suture_count"]
+              },
+              { "text": "- Note: {{site_notes}}", "requireFields": ["site_notes"] }
+            ]
+          },
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Verification: {{post_op_radiograph}}",
+                "visibleWhen": { "field": "post_op_radiograph", "op": "notEquals", "value": "omit" },
+                "requireFields": ["post_op_radiograph"]
+              },
+              {
+                "text": "Rx: {{rx_given}}",
+                "visibleWhen": { "field": "rx_given", "op": "equals", "value": "none_otc" }
+              },
+              {
+                "text": "Rx: {{rx_given}} {{rx_details}}",
+                "visibleWhen": { "field": "rx_given", "op": "in", "value": ["antibiotic_analgesic_chx", "analgesic_chx"] },
+                "requireFields": ["rx_details"]
+              },
+              { "text": "Post-Op: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

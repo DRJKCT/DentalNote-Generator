@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "emergency-exam",
+  "templateVersion": "1.2.0",
+  "name": "Limited / Emergency Exam",
+  "shortCode": "EMG",
+  "description": "SOAP note for specific-site pain, swelling, fractured tooth, or acute dental emergency with full clinical findings entry and RBA flowchart.",
+  "presets": {
+    "standard": {
+      "label": "Standard Acute Exam",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "bite_test": "not_done",
+        "mobility_test": "not_done",
+        "consent_obtained": "verbal_verified",
+        "rba_rct": "standard_rct_rba",
+        "rba_ext": "standard_ext_rba",
+        "rba_rest": "standard_rest_rba",
+        "rba_rx": "standard_rx_rba",
+        "rba_referral": "standard_ref_rba",
+        "procedure_verification": "intraoral_and_radiographic",
+        "post_op": "standard_emergency"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., NKDA; controlled HTN on Lisinopril",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "chief_complaint",
+      "section": "S — Subjective",
+      "label": "Chief complaint",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "toothache", "label": "Pain / toothache", "noteText": "Patient presents with pain localized to" },
+        { "value": "swelling", "label": "Swelling / abscess", "noteText": "Patient presents with swelling/infection associated with" },
+        { "value": "broken_tooth", "label": "Broken tooth / lost filling or crown", "noteText": "Patient presents with fractured tooth/lost restoration at" },
+        { "value": "trauma", "label": "Dental / soft tissue trauma", "noteText": "Patient presents following trauma involving" },
+        { "value": "pericoronitis_wisdom", "label": "Wisdom tooth / gum soreness", "noteText": "Patient presents with localized gingival/pericoronal pain at" },
+        { "value": "post_op_issue", "label": "Post-op complication (pain/bleeding/dry socket)", "noteText": "Patient presents with post-operative concern involving" },
+        { "value": "other", "label": "Other concern", "noteText": "Patient presents with chief complaint involving" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "site_fdi",
+      "section": "S — Subjective",
+      "label": "Area / Tooth (FDI or region)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Tooth 46 or Lower right posterior"
+    },
+    {
+      "kind": "field",
+      "id": "symptom_history",
+      "section": "S — Subjective",
+      "label": "Onset, duration, and triggers",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Spontaneous throbbing x 3 days, worse on biting and hot"
+    },
+    {
+      "kind": "field",
+      "id": "clinical_findings",
+      "section": "O — Objective",
+      "label": "Clinical findings (check all that apply)",
+      "questionType": "multi_select",
+      "required": false,
+      "options": [
+        { "value": "caries", "label": "Caries / recurrent caries", "noteText": "carious lesion" },
+        { "value": "fracture", "label": "Tooth / cusp fracture", "noteText": "tooth/cusp fracture" },
+        { "value": "crack_line", "label": "Visible crack / craze line", "noteText": "visible crack line" },
+        { "value": "lost_defective_rest", "label": "Lost / defective restoration or crown", "noteText": "lost/defective restoration" },
+        { "value": "exposed_pulp", "label": "Pulp exposure", "noteText": "pulpal exposure" },
+        { "value": "io_swelling", "label": "Intra-oral swelling / fluctuance", "noteText": "intra-oral vestibular swelling" },
+        { "value": "eo_swelling", "label": "Extra-oral facial swelling", "noteText": "extra-oral facial swelling" },
+        { "value": "sinus_tract", "label": "Sinus tract / parulis", "noteText": "draining sinus tract" },
+        { "value": "purulence", "label": "Purulent exudate / suppuration", "noteText": "purulent exudate" },
+        { "value": "pericoronitis", "label": "Operculum / pericoronal inflammation", "noteText": "pericoronal inflammation/operculum" },
+        { "value": "deep_pocket", "label": "Localized deep periodontal pocket", "noteText": "localized deep periodontal probing" },
+        { "value": "soft_tissue_lesion", "label": "Soft tissue ulcer / laceration / trauma", "noteText": "localized soft tissue ulcer/trauma" },
+        { "value": "trismus_lymph", "label": "Trismus / lymphadenopathy", "noteText": "trismus/palpable lymphadenopathy" },
+        { "value": "no_swelling", "label": "No intra/extra-oral swelling", "noteText": "no intra-oral or extra-oral swelling" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "clinical_findings_notes",
+      "section": "O — Objective",
+      "label": "Clinical findings details (free text)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., 8mm isolated DL probing; exposed dentin/necrotic debris in socket; afebrile, airway patent, no trismus"
+    },
+    {
+      "kind": "field",
+      "id": "percussion",
+      "section": "O — Objective",
+      "label": "Percussion test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "pos", "label": "Positive (+)", "noteText": "Percussion (+)" },
+        { "value": "neg", "label": "Negative (-)", "noteText": "Percussion (-)" },
+        { "value": "tender", "label": "Mildly tender", "noteText": "Mildly tender to percussion" },
+        { "value": "not_done", "label": "Not tested", "noteText": "Percussion: N/A" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "palpation",
+      "section": "O — Objective",
+      "label": "Palpation test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "neg", "label": "Negative (-)", "noteText": "Palpation (-)" },
+        { "value": "pos", "label": "Positive (+)", "noteText": "Palpation (+)" },
+        { "value": "not_done", "label": "Not tested", "noteText": "Palpation: N/A" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "cold_test",
+      "section": "O — Objective",
+      "label": "Cold / pulp sensibility test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "normal", "label": "Normal response", "noteText": "Cold: normal non-lingering response" },
+        { "value": "heightened_brief", "label": "Heightened / non-lingering", "noteText": "Cold: heightened non-lingering response" },
+        { "value": "lingering", "label": "Exaggerated / lingering", "noteText": "Cold: exaggerated lingering response" },
+        { "value": "no_response", "label": "No response", "noteText": "Cold: no response" },
+        { "value": "not_done", "label": "Not tested / previously RCT", "noteText": "Cold: not applicable" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "bite_test",
+      "section": "O — Objective",
+      "label": "Bite / Tooth Slooth test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "not_done", "label": "Not tested / omit", "noteText": "" },
+        { "value": "neg", "label": "Negative (-)", "noteText": "Bite/Tooth Slooth (-)" },
+        { "value": "pos_pressure", "label": "Positive on biting pressure", "noteText": "Bite/Tooth Slooth (+) on biting pressure" },
+        { "value": "pos_release", "label": "Positive sharp pain on release", "noteText": "Bite/Tooth Slooth (+) sharp pain on release" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "mobility_test",
+      "section": "O — Objective",
+      "label": "Mobility",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "not_done", "label": "Physiologic / omit", "noteText": "" },
+        { "value": "grade_1", "label": "Grade I", "noteText": "Grade I mobility" },
+        { "value": "grade_2", "label": "Grade II", "noteText": "Grade II mobility" },
+        { "value": "grade_3", "label": "Grade III", "noteText": "Grade III mobility" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "radiographs",
+      "section": "O — Objective",
+      "label": "Radiographs",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "pa_taken", "label": "PA taken & reviewed", "noteText": "Periapical radiograph exposed and reviewed:" },
+        { "value": "bw_pa_taken", "label": "BW + PA taken & reviewed", "noteText": "Bitewing and periapical radiographs exposed and reviewed:" },
+        { "value": "pan_taken", "label": "Panoramic taken & reviewed", "noteText": "Panoramic radiograph exposed and reviewed:" },
+        { "value": "existing_reviewed", "label": "Existing radiographs reviewed", "noteText": "Existing radiographs reviewed:" },
+        { "value": "none_indicated", "label": "None indicated today", "noteText": "No radiographs indicated today." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "radiograph_findings",
+      "section": "O — Objective",
+      "label": "Radiographic findings",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Deep distal caries into pulp horn; PARL noted at distal root",
+      "visibleWhen": { "field": "radiographs", "op": "notEquals", "value": "none_indicated" }
+    },
+    {
+      "kind": "field",
+      "id": "pulpal_dx",
+      "section": "A — Assessment",
+      "label": "Pulpal diagnosis",
+      "questionType": "searchable_select",
+      "required": true,
+      "options": [
+        { "value": "normal_pulp", "label": "Normal pulp", "noteText": "Normal pulp" },
+        { "value": "rev_pulpitis", "label": "Reversible pulpitis", "noteText": "Reversible pulpitis" },
+        { "value": "symp_irrev", "label": "Symptomatic irreversible pulpitis", "noteText": "Symptomatic irreversible pulpitis" },
+        { "value": "asymp_irrev", "label": "Asymptomatic irreversible pulpitis", "noteText": "Asymptomatic irreversible pulpitis" },
+        { "value": "necrosis", "label": "Pulpal necrosis", "noteText": "Pulpal necrosis" },
+        { "value": "prev_initiated", "label": "Previously initiated therapy", "noteText": "Previously initiated endodontic therapy" },
+        { "value": "prev_treated", "label": "Previously treated (RCT)", "noteText": "Previously treated tooth" },
+        { "value": "not_applicable", "label": "N/A — Non-pulpal / soft tissue etiology", "noteText": "Non-pulpal etiology" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "periapical_dx",
+      "section": "A — Assessment",
+      "label": "Periapical / Periodontal / Other diagnosis",
+      "questionType": "searchable_select",
+      "required": true,
+      "options": [
+        { "value": "normal_apical", "label": "Normal apical tissues", "noteText": "Normal apical tissues" },
+        { "value": "sap", "label": "Symptomatic apical periodontitis", "noteText": "Symptomatic apical periodontitis" },
+        { "value": "aap", "label": "Asymptomatic apical periodontitis", "noteText": "Asymptomatic apical periodontitis" },
+        { "value": "aaa", "label": "Acute apical abscess", "noteText": "Acute apical abscess" },
+        { "value": "caa", "label": "Chronic apical abscess", "noteText": "Chronic apical abscess" },
+        { "value": "cracked_tooth", "label": "Cracked tooth / incomplete fracture", "noteText": "Cracked tooth syndrome / incomplete cusp fracture" },
+        { "value": "periodontal_abscess", "label": "Periodontal abscess", "noteText": "Localized periodontal abscess" },
+        { "value": "pericoronitis", "label": "Pericoronitis", "noteText": "Acute/subacute pericoronitis" },
+        { "value": "alveolar_osteitis", "label": "Alveolar osteitis (dry socket)", "noteText": "Alveolar osteitis (dry socket)" },
+        { "value": "soft_tissue_trauma", "label": "Soft tissue / mucosal lesion or trauma", "noteText": "Localized soft tissue trauma/ulceration" },
+        { "value": "non_restorable", "label": "Non-restorable / vertical root fracture suspected", "noteText": "Non-restorable / guarded structural prognosis" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "dx_notes",
+      "section": "A — Assessment",
+      "label": "Additional assessment / diagnosis notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Restorability guarded pending caries excavation; suspected VRF"
+    },
+    {
+      "kind": "field",
+      "id": "plan_actions",
+      "section": "P — Plan",
+      "label": "Treatment / Plan today",
+      "questionType": "multi_select",
+      "required": true,
+      "options": [
+        { "value": "palliative", "label": "Palliative / occlusal adjustment / temp / I&D / dressing", "noteText": "Palliative care / localized stabilization performed" },
+        { "value": "scheduled_rest", "label": "Scheduled for restoration / crown", "noteText": "Scheduled for definitive restoration" },
+        { "value": "scheduled_rct", "label": "Scheduled for RCT", "noteText": "Scheduled for endodontic therapy" },
+        { "value": "scheduled_ext", "label": "Scheduled for extraction", "noteText": "Scheduled for extraction" },
+        { "value": "rx", "label": "Prescription provided", "noteText": "Prescription provided" },
+        { "value": "referral", "label": "Specialist referral sent", "noteText": "Referral sent to specialist" },
+        { "value": "monitor", "label": "Monitor / no active tx today", "noteText": "Monitor symptoms; no active procedure performed today" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tx_today_details",
+      "section": "P — Plan",
+      "label": "Treatment performed today details (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Irrigated socket w/ saline and placed Alveogyl dressing; smoothed sharp enamel"
+    },
+    {
+      "kind": "field",
+      "id": "rx_details",
+      "section": "P — Plan",
+      "label": "Prescription details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Amoxicillin 500mg TID x 7d (#21), Ibuprofen 600mg q6h PRN",
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["rx"] }
+    },
+    {
+      "kind": "field",
+      "id": "referral_details",
+      "section": "P — Plan",
+      "label": "Specialist referral details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Referred to Endodontist for Tooth 46 RCT",
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["referral"] }
+    },
+    {
+      "kind": "field",
+      "id": "rba_rct",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Endodontic (RCT) — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["scheduled_rct"] },
+      "options": [
+        {
+          "value": "standard_rct_rba",
+          "label": "Standard RCT risks, benefits & alternatives discussed",
+          "noteText": "RCT vs. extraction vs. no treatment discussed. Benefits: resolution of pain/infection and retention of natural tooth. Risks: post-op flare-up/pain, separated instrument, perforation, missed/calcified canal, persistent infection requiring retreatment/apicoectomy/extraction, and need for timely definitive crown/cuspal coverage."
+        },
+        {
+          "value": "guarded_rct_rba",
+          "label": "Guarded prognosis RCT risks, benefits & alternatives discussed",
+          "noteText": "RCT vs. extraction vs. no treatment discussed with guarded structural/endodontic prognosis (deep caries/crack/large PARL). Patient informed tooth may still require extraction if deemed non-restorable or if pathology persists."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_ext",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Extraction — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["scheduled_ext"] },
+      "options": [
+        {
+          "value": "standard_ext_rba",
+          "label": "Standard extraction risks, benefits & alternatives discussed",
+          "noteText": "Extraction vs. tooth-saving options (if restorable) vs. no treatment discussed, along with replacement options (implant, bridge, removable partial denture, or leaving edentulous space). Benefits: definitive removal of pain/infection source. Risks: bleeding, swelling, bruising, pain, infection, dry socket, damage to adjacent teeth/restorations, retained root tip, sinus communication (maxillary posterior), and transient/permanent nerve paresthesia (mandibular posterior)."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_rest",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Restorative / Palliative — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["palliative", "scheduled_rest"] },
+      "options": [
+        {
+          "value": "standard_rest_rba",
+          "label": "Standard restorative/palliative risks, benefits & alternatives discussed",
+          "noteText": "Restoration/palliative stabilization vs. indirect crown vs. RCT/extraction vs. no treatment discussed. Benefits: stabilization of tooth/symptoms. Risks: post-op thermal/biting sensitivity, restoration debonding or fracture, and potential need for RCT or full-coverage crown if pulpal symptoms persist or worsen."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_rx",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Medication (Rx) — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["rx"] },
+      "options": [
+        {
+          "value": "standard_rx_rba",
+          "label": "Medication risks, side effects & stewardship reviewed",
+          "noteText": "Medication indications, dosing, and potential risks (GI upset, allergic reaction, drug interactions, drowsiness) reviewed. Advised that antibiotics/analgesics are adjunctive and do not replace definitive dental treatment."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_referral",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Specialist referral — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["referral"] },
+      "options": [
+        {
+          "value": "standard_ref_rba",
+          "label": "Referral rationale & risks of delay discussed",
+          "noteText": "Benefits of specialist evaluation/management, alternative options, and risks of delaying definitive care (worsening pain, spreading infection, or tooth loss) discussed; patient advised to schedule promptly."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Consent & Instructions",
+      "label": "Informed consent verification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent obtained & verified with patient",
+          "noteText": "Findings, diagnosis, and above treatment options, risks, benefits, and alternatives reviewed; patient questions answered and verbal consent obtained."
+        },
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal consent obtained & verified with patient",
+          "noteText": "Findings, diagnosis, and above treatment options, risks, benefits, and alternatives reviewed; written and verbal informed consent obtained and verified with patient."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "procedure_verification",
+      "section": "P — Consent & Instructions",
+      "label": "Verification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "intraoral_and_radiographic", "label": "Verified intra-orally and radiographically", "noteText": "Verified procedure/site intra-orally and radiographically." },
+        { "value": "omit", "label": "Omit verification line", "noteText": "" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Consent & Instructions",
+      "label": "Post-op & warning instructions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_emergency",
+          "label": "Standard infection/pain red-flag warnings given",
+          "noteText": "Advised to call clinic or seek urgent medical/ER care for worsening swelling, fever, dysphagia, or breathing difficulty."
+        }
+      ]
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "CC: {{chief_complaint}} {{site_fdi}}.", "requireFields": ["chief_complaint", "site_fdi"] },
+              { "text": "HPI: {{symptom_history}}", "requireFields": ["symptom_history"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Clinical: {{clinical_findings | join:\", \"}}.", "requireFields": ["clinical_findings"] },
+              { "text": "Clinical Details: {{clinical_findings_notes}}", "requireFields": ["clinical_findings_notes"] },
+              { "text": "Tests: {{percussion}}; {{palpation}}; {{cold_test}}.", "requireFields": ["percussion", "palpation", "cold_test"] },
+              {
+                "text": "Bite Test: {{bite_test}}.",
+                "visibleWhen": { "field": "bite_test", "op": "notEquals", "value": "not_done" },
+                "requireFields": ["bite_test"]
+              },
+              {
+                "text": "Mobility: {{mobility_test}}.",
+                "visibleWhen": { "field": "mobility_test", "op": "notEquals", "value": "not_done" },
+                "requireFields": ["mobility_test"]
+              },
+              {
+                "text": "Radiographs: {{radiographs}}",
+                "visibleWhen": { "field": "radiographs", "op": "equals", "value": "none_indicated" }
+              },
+              {
+                "text": "Radiographs: {{radiographs}} {{radiograph_findings}}",
+                "visibleWhen": { "field": "radiographs", "op": "notEquals", "value": "none_indicated" },
+                "requireFields": ["radiographs", "radiograph_findings"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "{{site_fdi}}: {{pulpal_dx}}; {{periapical_dx}}.", "requireFields": ["site_fdi", "pulpal_dx", "periapical_dx"] },
+              { "text": "Assessment Notes: {{dx_notes}}", "requireFields": ["dx_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Plan / Tx: {{plan_actions | join:\"; \"}}.", "requireFields": ["plan_actions"] },
+              { "text": "Tx Today Details: {{tx_today_details}}", "requireFields": ["tx_today_details"] },
+              {
+                "text": "Rx: {{rx_details}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["rx"] },
+                "requireFields": ["rx_details"]
+              },
+              {
+                "text": "Referral: {{referral_details}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["referral"] },
+                "requireFields": ["referral_details"]
+              },
+              {
+                "text": "RBA (Endodontics): {{rba_rct}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["scheduled_rct"] },
+                "requireFields": ["rba_rct"]
+              },
+              {
+                "text": "RBA (Extraction): {{rba_ext}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["scheduled_ext"] },
+                "requireFields": ["rba_ext"]
+              },
+              {
+                "text": "RBA (Restorative / Palliative): {{rba_rest}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["palliative", "scheduled_rest"] },
+                "requireFields": ["rba_rest"]
+              },
+              {
+                "text": "RBA (Medication): {{rba_rx}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["rx"] },
+                "requireFields": ["rba_rx"]
+              },
+              {
+                "text": "RBA (Referral): {{rba_referral}}",
+                "visibleWhen": { "field": "plan_actions", "op": "containsAny", "value": ["referral"] },
+                "requireFields": ["rba_referral"]
+              },
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              {
+                "text": "Verification: {{procedure_verification}}",
+                "visibleWhen": { "field": "procedure_verification", "op": "equals", "value": "intraoral_and_radiographic" }
+              },
+              { "text": "Instructions: {{post_op}}", "requireFields": ["post_op"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

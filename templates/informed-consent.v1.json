@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "informed-consent",
+  "templateVersion": "1.0.0",
+  "name": "General Informed Consent & RBA",
+  "shortCode": "CON",
+  "description": "Standalone informed consent record with procedure-specific risks, benefits, alternatives, non-treatment risks, and fee/timeline verification.",
+  "presets": {
+    "standard": {
+      "label": "Standard Written + Verbal Consent",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "consent_giver": "capable_patient",
+        "rba_direct_restoration": "standard_rest_rba",
+        "rba_crown_indirect": "standard_crown_rba",
+        "rba_extraction_os": "standard_ext_rba",
+        "rba_root_canal": "standard_rct_rba",
+        "rba_implant_surgery": "standard_implant_rba",
+        "rba_implant_crown": "standard_imp_crown_rba",
+        "rba_dentures": "standard_denture_rba",
+        "rba_occlusal_appliance": "standard_ng_rba",
+        "rba_invisalign": "standard_invisalign_rba",
+        "rba_minimal_sedation": "standard_sedation_rba",
+        "rba_periodontal_tx": "standard_perio_rba",
+        "no_tx_risks_reviewed": "reviewed",
+        "fees_timeline": "reviewed_accepted",
+        "consent_format": "written_and_verbal"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "site_fdi",
+      "section": "Consent — Scope",
+      "label": "Tooth / site(s) / arch(es) (FDI)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Tooth 36, Sites 14 & 16, or Full Arch U/L"
+    },
+    {
+      "kind": "field",
+      "id": "procedures_consented",
+      "section": "Consent — Scope",
+      "label": "Procedure(s) covered by consent",
+      "questionType": "multi_select",
+      "required": true,
+      "options": [
+        { "value": "direct_restoration", "label": "Direct Restoration (Composite / Amalgam / GIC / Veneer / NCCL)", "noteText": "Direct restoration" },
+        { "value": "crown_indirect", "label": "Crown / Onlay / Veneer / Fixed Bridge", "noteText": "Crown / indirect restoration" },
+        { "value": "extraction_os", "label": "Extraction / Oral Surgery", "noteText": "Extraction / oral surgery" },
+        { "value": "root_canal", "label": "Root Canal Therapy / Retreatment", "noteText": "Root canal therapy" },
+        { "value": "implant_surgery", "label": "Dental Implant Placement (+/- Bone Graft / Sinus Lift)", "noteText": "Dental implant surgery" },
+        { "value": "implant_crown", "label": "Implant Crown / Prosthesis", "noteText": "Implant crown restoration" },
+        { "value": "dentures", "label": "Complete / Partial Dentures", "noteText": "Complete / partial denture" },
+        { "value": "occlusal_appliance", "label": "Occlusal Appliance / Nightguard", "noteText": "Occlusal appliance / nightguard" },
+        { "value": "invisalign", "label": "Invisalign / Clear Aligner Therapy", "noteText": "Invisalign clear aligner therapy" },
+        { "value": "minimal_sedation", "label": "Minimal Sedation (N2O or Oral Minimal Sedation)", "noteText": "Minimal sedation" },
+        { "value": "periodontal_tx", "label": "Periodontal Therapy (SRP / Perio Surgery)", "noteText": "Periodontal therapy" },
+        { "value": "other_procedure", "label": "Other procedure (specify)", "noteText": "Other procedure" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "other_procedure_details",
+      "section": "Consent — Scope",
+      "label": "Specify other procedure",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Crown lengthening / Frenectomy / Biopsy",
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["other_procedure"] }
+    },
+    {
+      "kind": "field",
+      "id": "consent_giver",
+      "section": "Consent — Capacity & Party",
+      "label": "Consenting party",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "capable_patient",
+          "label": "Capable adult patient",
+          "noteText": "Capable adult patient — demonstrated understanding of diagnosis, proposed treatment, risks, benefits, and alternatives."
+        },
+        {
+          "value": "substitute_decision_maker",
+          "label": "Substitute Decision-Maker (SDM) / Parent / Legal Guardian",
+          "noteText": "Substitute Decision-Maker / Parent / Legal Guardian:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "sdm_name",
+      "section": "Consent — Capacity & Party",
+      "label": "SDM / Parent / Guardian name & relationship",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Jane Smith (Mother / Legal Guardian)",
+      "visibleWhen": { "field": "consent_giver", "op": "equals", "value": "substitute_decision_maker" }
+    },
+    {
+      "kind": "field",
+      "id": "rba_direct_restoration",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Direct Restoration — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["direct_restoration"] },
+      "options": [
+        {
+          "value": "standard_rest_rba",
+          "label": "Standard direct restoration RBA",
+          "noteText": "Direct restoration (composite/amalgam/GIC) vs. indirect onlay/crown vs. no treatment. Benefits: caries/defect removal, restored form/function/esthetics, preventing pulpal progression. Risks: post-op thermal/biting sensitivity, restoration wear/staining/debonding/fracture, recurrent caries, local anesthetic complications, and possible need for RCT or crown if symptoms arise."
+        },
+        {
+          "value": "deep_rest_rba",
+          "label": "Deep caries / guarded pulpal prognosis RBA",
+          "noteText": "Direct restoration vs. indirect crown vs. RCT/extraction with guarded pulpal prognosis due to deep caries/structural compromise. Benefits: attempt to preserve tooth vitality and function. Risks: pulp exposure during excavation, post-op irreversible pulpitis/necrosis requiring RCT or extraction, sensitivity, and restoration failure."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_crown_indirect",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Crown / Indirect Restoration — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["crown_indirect"] },
+      "options": [
+        {
+          "value": "standard_crown_rba",
+          "label": "Standard crown / indirect RBA",
+          "noteText": "Full/partial-coverage indirect restoration vs. large direct filling vs. extraction/no treatment. Benefits: cuspal reinforcement against catastrophic fracture, improved marginal seal, occlusal stability, and esthetics. Risks: irreversible tooth reduction, post-op thermal/biting sensitivity, ~5–10% risk of pulpal irritation requiring RCT on vital teeth, provisional loosening/fracture, porcelain chipping/debonding, shade variance, and recurrent margin caries."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_extraction_os",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Extraction / Oral Surgery — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["extraction_os"] },
+      "options": [
+        {
+          "value": "standard_ext_rba",
+          "label": "Standard extraction / surgical RBA",
+          "noteText": "Extraction vs. tooth-saving treatment (RCT/restoration if restorable) vs. no treatment, plus replacement options (implant, bridge, removable denture, or leaving edentulous space). Benefits: definitive removal of pain, infection, or non-restorable/impacted tooth. Risks: bleeding, swelling, bruising, pain, infection, dry socket (alveolar osteitis), trismus, damage to adjacent teeth/restorations/bone, retained root tip (<3mm if near vital structure), oroantral/sinus communication (maxillary), and transient/permanent IAN or lingual nerve paresthesia (mandibular)."
+        },
+        {
+          "value": "third_molar_surgical_rba",
+          "label": "Impacted 3rd molar / surgical flap & bone RBA",
+          "noteText": "Surgical extraction (flap, ostectomy, tooth sectioning) vs. monitoring vs. coronectomy (if indicated) vs. specialist referral. Benefits: prevention/resolution of pericoronitis, caries/resorption of adjacent 2nd molar, and cyst/pathology risk. Risks: post-op pain, swelling, bruising, trismus, bleeding, infection, dry socket, damage to adjacent 2nd molar/restorations, retained root fragment, sinus exposure (upper), jaw fracture (rare), and transient/permanent IAN or lingual nerve paresthesia (lower)."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_root_canal",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Root Canal Therapy — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["root_canal"] },
+      "options": [
+        {
+          "value": "standard_rct_rba",
+          "label": "Standard RCT RBA",
+          "noteText": "Nonsurgical root canal therapy vs. extraction (with/without replacement) vs. no treatment. Benefits: elimination of pulpal/periapical pain and infection and preservation of the natural tooth. Risks: post-op flare-up/pain/swelling, instrument separation, root perforation, missed or calcified/blocked canals, sealer extrusion, persistent or recurrent infection requiring retreatment/apicoectomy/extraction, and risk of tooth/root fracture if definitive crown/cuspal coverage is delayed."
+        },
+        {
+          "value": "guarded_rct_rba",
+          "label": "Retreatment / Guarded prognosis RCT RBA",
+          "noteText": "Endodontic therapy/retreatment vs. extraction vs. apical surgery with guarded prognosis (calcification, crack line, deep caries, or large PARL). Benefits: attempt to retain natural tooth. Risks: inability to negotiate canal or remove existing filling material, perforation, file separation, persistent pathology, vertical root fracture, and eventual extraction if non-restorable or unhealed."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_implant_surgery",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Dental Implant Surgery — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["implant_surgery"] },
+      "options": [
+        {
+          "value": "standard_implant_rba",
+          "label": "Standard implant + graft / sinus lift RBA",
+          "noteText": "Dental implant (+/- bone graft / sinus floor elevation) vs. fixed bridge vs. removable partial denture vs. no replacement. Benefits: preservation of alveolar bone, independent tooth replacement without prepping adjacent teeth, and fixed chewing function. Risks: surgical bleeding, swelling, pain, infection, damage to adjacent teeth/roots, transient/permanent nerve paresthesia, sinus membrane tear/sinusitis (maxillary), graft exposure/resorption, failure to osseointegrate (~2–5%), peri-implantitis, and future prosthetic maintenance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_implant_crown",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Implant Crown / Prosthesis — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["implant_crown"] },
+      "options": [
+        {
+          "value": "standard_imp_crown_rba",
+          "label": "Standard implant crown RBA",
+          "noteText": "Screw-retained vs. cement-retained implant crown vs. leaving healing abutment / RPD. Benefits: restoration of esthetics and masticatory function. Risks: porcelain chipping/fracture, abutment screw loosening/fracture, food impaction at emergence contours, soft tissue recession/esthetic compromise, and peri-implant mucositis/peri-implantitis without strict hygiene and maintenance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_dentures",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Complete / Partial Dentures — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["dentures"] },
+      "options": [
+        {
+          "value": "standard_denture_rba",
+          "label": "Standard complete / partial denture RBA",
+          "noteText": "Removable complete/partial denture vs. implant-retained overdenture/fixed prosthesis vs. no replacement. Benefits: restoration of chewing function, phonetics, facial support, and esthetics. Risks: adaptation period (speech changes, salivation, gagging), mucosal sore spots requiring adjustments, progressive bone resorption requiring future relines/remakes, acrylic/clasp fracture, and increased caries/periodontal load on RPD abutment teeth."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_occlusal_appliance",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Occlusal Appliance / Nightguard — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["occlusal_appliance"] },
+      "options": [
+        {
+          "value": "standard_ng_rba",
+          "label": "Standard occlusal appliance RBA",
+          "noteText": "Custom occlusal nightguard/splint vs. no appliance vs. adjunctive TMD therapy. Benefits: protection of teeth, crowns, and implants against attrition/fracture and reduction of nocturnal occlusal overload. Risks: initial adaptation/salivation changes, mild tooth tightness, temporary morning bite awareness, wear/cracking over time requiring replacement, and ongoing nightly wear/cleaning requirement."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_invisalign",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Invisalign / Clear Aligners — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["invisalign"] },
+      "options": [
+        {
+          "value": "standard_invisalign_rba",
+          "label": "Standard Invisalign RBA",
+          "noteText": "Invisalign clear aligner therapy vs. fixed braces vs. restorative camouflage vs. no treatment. Benefits: improved dental alignment, bite balance, cleansability, and esthetics. Risks: root resorption, enamel decalcification/caries if hygiene is inadequate, gingival recession/black triangles, tooth soreness, IPR sensitivity, attachment debonding, need for refinement stages, orthodontic relapse without lifelong retainers, and strict 20–22 hrs/day wear compliance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_minimal_sedation",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Minimal Sedation (Ontario / RCDSO) — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["minimal_sedation"] },
+      "options": [
+        {
+          "value": "standard_sedation_rba",
+          "label": "Standard minimal sedation RBA",
+          "noteText": "Minimal sedation (N2O/O2 inhalation or single-dose oral minimal sedative) vs. local anesthetic alone vs. referral for moderate/deep sedation or GA. Benefits: anxiolysis, reduced gag reflex, and improved procedural comfort. Risks: dizziness, nausea/vomiting, headache, drowsiness/delayed psychomotor recovery, paradoxical excitation, allergic reaction, rare over-sedation/respiratory depression, and mandatory escort + 18–24h no-driving restriction for oral sedation."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_periodontal_tx",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Periodontal Therapy — RBA",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["periodontal_tx"] },
+      "options": [
+        {
+          "value": "standard_perio_rba",
+          "label": "Standard periodontal therapy RBA",
+          "noteText": "Non-surgical periodontal therapy (SRP/maintenance) vs. surgical periodontal intervention vs. no treatment. Benefits: reduction of bacterial load, gingival inflammation, pocket depths, and progression of bone/tooth loss. Risks: transient thermal sensitivity, gingival recession/exposed root surfaces (longer-looking teeth/food traps), soreness/bleeding, and requirement for strict home care and 3–4 month maintenance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_other",
+      "section": "Consent — Risks, Benefits & Alternatives",
+      "label": "Other procedure — Risks, benefits & alternatives",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Benefits, risks (bleeding, swelling, pain, infection, sensitivity), and alternatives discussed",
+      "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["other_procedure"] }
+    },
+    {
+      "kind": "field",
+      "id": "no_tx_risks_reviewed",
+      "section": "Consent — Verification",
+      "label": "Consequences of declining / delaying treatment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "reviewed",
+          "label": "Consequences of no treatment / delay reviewed",
+          "noteText": "Consequences of declining or delaying recommended treatment (progression of caries/periodontal bone loss, worsening pain, acute infection/abscess, structural fracture, or tooth loss) reviewed."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "fees_timeline",
+      "section": "Consent — Verification",
+      "label": "Fees, insurance & timeline disclosure",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "reviewed_accepted",
+          "label": "Estimated fees, insurance disclaimer & timeline reviewed",
+          "noteText": "Estimated treatment fees, insurance coverage disclaimer (patient responsible for any uncovered balance), and expected timeline/visits reviewed and accepted."
+        },
+        {
+          "value": "written_estimate_pending",
+          "label": "Written estimate provided — patient considering options",
+          "noteText": "Written fee estimate and timeline provided; patient given opportunity to ask questions and consider options prior to scheduling."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_format",
+      "section": "Consent — Verification",
+      "label": "Consent format & confirmation",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "written_and_verbal",
+          "label": "Written consent signed + verbal consent verified",
+          "noteText": "All patient questions answered. Written informed consent form reviewed, signed, and saved to chart; verbal consent verified and patient voluntarily consents to proceed."
+        },
+        {
+          "value": "verbal_only",
+          "label": "Verbal consent verified (all questions answered)",
+          "noteText": "All patient questions answered; patient verbally confirmed understanding and voluntarily consents to proceed."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_notes",
+      "section": "Consent — Verification",
+      "label": "Additional consent notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient declined crown at this time and elected direct core/filling with guarded fracture warning"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "informed_consent",
+        "title": "Informed Consent & RBA:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Site / Scope: {{site_fdi}} — {{procedures_consented | join:\", \"}}.",
+                "requireFields": ["site_fdi", "procedures_consented"]
+              },
+              {
+                "text": "Other Procedure: {{other_procedure_details}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["other_procedure"] },
+                "requireFields": ["other_procedure_details"]
+              },
+              {
+                "text": "Consenting Party: {{consent_giver}}",
+                "visibleWhen": { "field": "consent_giver", "op": "equals", "value": "capable_patient" }
+              },
+              {
+                "text": "Consenting Party: {{consent_giver}} {{sdm_name}}",
+                "visibleWhen": { "field": "consent_giver", "op": "equals", "value": "substitute_decision_maker" },
+                "requireFields": ["sdm_name"]
+              },
+              {
+                "text": "RBA (Direct Restoration): {{rba_direct_restoration}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["direct_restoration"] },
+                "requireFields": ["rba_direct_restoration"]
+              },
+              {
+                "text": "RBA (Crown / Indirect): {{rba_crown_indirect}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["crown_indirect"] },
+                "requireFields": ["rba_crown_indirect"]
+              },
+              {
+                "text": "RBA (Extraction / Oral Surgery): {{rba_extraction_os}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["extraction_os"] },
+                "requireFields": ["rba_extraction_os"]
+              },
+              {
+                "text": "RBA (Root Canal Therapy): {{rba_root_canal}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["root_canal"] },
+                "requireFields": ["rba_root_canal"]
+              },
+              {
+                "text": "RBA (Implant Surgery): {{rba_implant_surgery}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["implant_surgery"] },
+                "requireFields": ["rba_implant_surgery"]
+              },
+              {
+                "text": "RBA (Implant Crown): {{rba_implant_crown}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["implant_crown"] },
+                "requireFields": ["rba_implant_crown"]
+              },
+              {
+                "text": "RBA (Dentures): {{rba_dentures}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["dentures"] },
+                "requireFields": ["rba_dentures"]
+              },
+              {
+                "text": "RBA (Occlusal Appliance): {{rba_occlusal_appliance}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["occlusal_appliance"] },
+                "requireFields": ["rba_occlusal_appliance"]
+              },
+              {
+                "text": "RBA (Invisalign): {{rba_invisalign}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["invisalign"] },
+                "requireFields": ["rba_invisalign"]
+              },
+              {
+                "text": "RBA (Minimal Sedation): {{rba_minimal_sedation}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["minimal_sedation"] },
+                "requireFields": ["rba_minimal_sedation"]
+              },
+              {
+                "text": "RBA (Periodontal Tx): {{rba_periodontal_tx}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["periodontal_tx"] },
+                "requireFields": ["rba_periodontal_tx"]
+              },
+              {
+                "text": "RBA (Other): {{rba_other}}",
+                "visibleWhen": { "field": "procedures_consented", "op": "containsAny", "value": ["other_procedure"] },
+                "requireFields": ["rba_other"]
+              },
+              { "text": "No-Tx Risks: {{no_tx_risks_reviewed}}", "requireFields": ["no_tx_risks_reviewed"] },
+              { "text": "Fees & Timeline: {{fees_timeline}}", "requireFields": ["fees_timeline"] },
+              { "text": "Verification: {{consent_format}}", "requireFields": ["consent_format"] },
+              { "text": "Note: {{consent_notes}}", "requireFields": ["consent_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

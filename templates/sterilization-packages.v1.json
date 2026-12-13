@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sterilization-packages",
+  "templateVersion": "1.0.0",
+  "name": "Sterilization Packages Log",
+  "shortCode": "STE",
+  "description": "Log sterilized instrument packages and kits used (item, sterilization date, and load number) with unlimited additional entries.",
+  "steps": [
+    {
+      "kind": "repeatable_group",
+      "id": "packages",
+      "section": "Sterilization Packages",
+      "label": "Sterilization packages used",
+      "itemLabel": "Package",
+      "minItems": 1,
+      "maxItems": 25,
+      "fields": [
+        {
+          "id": "package_item",
+          "label": "Instrument / Package",
+          "questionType": "searchable_select",
+          "required": true,
+          "options": [
+            { "value": "basic_kit", "label": "Basic kit", "noteText": "Basic kit" },
+            { "value": "restorative_kit", "label": "Restorative kit", "noteText": "Restorative kit" },
+            { "value": "extraction_kit", "label": "Extraction kit", "noteText": "Extraction kit" },
+            { "value": "endo_kit", "label": "Endo kit", "noteText": "Endo kit" },
+            { "value": "handpieces", "label": "Handpieces", "noteText": "Handpieces" },
+            { "value": "bur_block", "label": "Bur block", "noteText": "Bur block" },
+            { "value": "endo_block", "label": "Endo block", "noteText": "Endo block" },
+            { "value": "bite_block", "label": "Bite block", "noteText": "Bite block" },
+            { "value": "tooth_slooth", "label": "Tooth Slooth (bite stick)", "noteText": "Tooth Slooth (bite stick)" },
+            { "value": "rinns", "label": "Rinns", "noteText": "Rinns" },
+            { "value": "cord_packer", "label": "Cord packer", "noteText": "Cord packer" },
+            { "value": "other", "label": "Other / additional item (specify)", "noteText": "" }
+          ]
+        },
+        {
+          "id": "package_item_other",
+          "label": "Specify additional package / instrument",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., Crown & bridge kit, rubber dam clamp forceps, suture scissors",
+          "visibleWhen": { "field": "package_item", "op": "equals", "value": "other" }
+        },
+        {
+          "id": "sterilization_date",
+          "label": "Sterilization date",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., 2026-12-10"
+        },
+        {
+          "id": "load_number",
+          "label": "Load #",
+          "questionType": "text",
+          "required": true,
+          "placeholder": "e.g., Load 2"
+        }
+      ]
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "sterilization",
+        "title": "Sterilization Packages (All indicators verified and passed):",
+        "blocks": [
+          {
+            "kind": "repeat",
+            "repeatOn": "packages",
+            "lines": [
+              {
+                "text": "- {{package_item}} | Date: {{sterilization_date}} | Load: {{load_number}}",
+                "visibleWhen": { "field": "package_item", "op": "notEquals", "value": "other" },
+                "requireFields": ["package_item", "sterilization_date", "load_number"]
+              },
+              {
+                "text": "- {{package_item_other}} | Date: {{sterilization_date}} | Load: {{load_number}}",
+                "visibleWhen": { "field": "package_item", "op": "equals", "value": "other" },
+                "requireFields": ["package_item_other", "sterilization_date", "load_number"]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

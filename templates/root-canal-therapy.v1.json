@@ -1,0 +1,809 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "root-canal-therapy",
+  "templateVersion": "1.1.0",
+  "name": "Root Canal Therapy",
+  "shortCode": "RCT",
+  "description": "SOAP note for nonsurgical root canal therapy using Dentsply K-files, WaveOne Gold rotary, WaveOne Gold GP master cones, Kerr Sealapex sealer, and Dentsply backfill.",
+  "presets": {
+    "standard": {
+      "label": "Standard Single-Visit RCT (WaveOne Gold + Sealapex)",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "indication": "scheduled_rct",
+        "visit_stage": "single_visit_complete",
+        "isolation": "rubber_dam",
+        "prognosis": "favorable",
+        "consent_obtained": "written_verbal_verified",
+        "anesthesia_used": "yes",
+        "topical_anesthetic": "benzocaine_20",
+        "la_agent": "lido_2_100k",
+        "wl_determination": "eals_and_pa",
+        "instrumentation_protocol": "dentsply_kfiles_wog",
+        "irrigation_protocol": "naocl_edta",
+        "activation_method": "ultrasonic_endoactivator",
+        "intracanal_medicament": "caoh_paste",
+        "obturation_technique": "wog_cone_dentsply_backfill",
+        "sealer_type": "kerr_sealapex",
+        "coronal_seal": "temp_cavit_irm",
+        "radiographs_taken": "pre_wl_mc_final",
+        "procedure_verification": "intraoral_and_radiographic",
+        "rx_given": "none_otc",
+        "post_op": "standard_rct",
+        "next_visit": "crown_buildup"
+      },
+      "groupDefaults": {
+        "canals": {
+          "reference_point": "occlusal_incisal",
+          "working_length_mm": 21,
+          "master_apical_file": "wog_primary",
+          "master_cone_fit": "tug_back_verified"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., NKDA; controlled HTN",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "tooth_fdi",
+      "section": "S — Subjective",
+      "label": "Tooth number (FDI)",
+      "questionType": "fdi_tooth",
+      "required": true,
+      "placeholder": "e.g., 16, 36, 11"
+    },
+    {
+      "kind": "field",
+      "id": "indication",
+      "section": "S — Subjective",
+      "label": "Chief complaint / reason for visit",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "scheduled_rct", "label": "Scheduled root canal therapy", "noteText": "Patient presents for scheduled endodontic therapy on" },
+        { "value": "acute_pain_emergency", "label": "Acute pain / emergency RCT", "noteText": "Patient presents with acute pain/swelling requiring endodontic therapy on" },
+        { "value": "visit2_completion", "label": "Return for RCT completion (Visit 2)", "noteText": "Patient returns for endodontic obturation completion on" },
+        { "value": "retreatment_needed", "label": "Endodontic retreatment", "noteText": "Patient presents for endodontic retreatment on" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "symptom_notes",
+      "section": "S — Subjective",
+      "label": "Symptom / interval history (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Spontaneous throbbing x 2 days; asymptomatic since Visit 1 pulpectomy"
+    },
+    {
+      "kind": "field",
+      "id": "percussion",
+      "section": "O — Objective",
+      "label": "Percussion test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "pos", "label": "Positive (+)", "noteText": "Percussion (+)" },
+        { "value": "neg", "label": "Negative (-)", "noteText": "Percussion (-)" },
+        { "value": "tender", "label": "Mildly tender", "noteText": "Mildly tender to percussion" },
+        { "value": "not_done", "label": "Not tested (already diagnosed / Visit 2)", "noteText": "Percussion: N/A" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "palpation",
+      "section": "O — Objective",
+      "label": "Palpation test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "neg", "label": "Negative (-)", "noteText": "Palpation (-)" },
+        { "value": "pos", "label": "Positive (+)", "noteText": "Palpation (+)" },
+        { "value": "not_done", "label": "Not tested", "noteText": "Palpation: N/A" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "cold_test",
+      "section": "O — Objective",
+      "label": "Cold / pulp sensibility test",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "lingering", "label": "Exaggerated / lingering", "noteText": "Cold: exaggerated lingering response" },
+        { "value": "no_response", "label": "No response", "noteText": "Cold: no response" },
+        { "value": "normal", "label": "Normal response", "noteText": "Cold: normal non-lingering response" },
+        { "value": "not_done", "label": "Not tested / previously initiated or RCT", "noteText": "Cold: N/A" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "isolation",
+      "section": "O — Objective",
+      "label": "Isolation",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "rubber_dam", "label": "Rubber dam + gingival barrier", "noteText": "Single-tooth rubber dam isolation w/ OpalDam/caulking barrier" },
+        { "value": "rubber_dam_split", "label": "Split-dam rubber dam isolation", "noteText": "Split rubber dam isolation w/ OpalDam barrier" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "caries_access_findings",
+      "section": "O — Objective",
+      "label": "Access & chamber clinical findings",
+      "questionType": "multi_select",
+      "required": true,
+      "options": [
+        { "value": "caries_removed", "label": "Caries & defective restorations removed", "noteText": "all caries and defective restorations removed prior to access" },
+        { "value": "pre_endo_buildup", "label": "Pre-endo composite buildup placed", "noteText": "pre-endo composite wall placed for rubber dam seal" },
+        { "value": "vital_bleeding_pulp", "label": "Vital hyperemic/bleeding pulp", "noteText": "vital bleeding pulp tissue noted upon access" },
+        { "value": "necrotic_purulent", "label": "Necrotic pulp / exudate", "noteText": "necrotic pulp tissue / exudate noted" },
+        { "value": "calcified_orifices", "label": "Calcified chamber / constricted orifices", "noteText": "calcified chamber/constricted canal orifices negotiated" },
+        { "value": "no_crack_vrf", "label": "No crack / VRF observed", "noteText": "no vertical root fracture or furcal perforation observed" },
+        { "value": "crack_noted", "label": "Internal crack line noted (guarded)", "noteText": "internal crack line observed (patient informed of guarded prognosis)" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "access_notes",
+      "section": "O — Objective",
+      "label": "Additional clinical / access notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Temp intact at Visit 2; no exudate or odor; 4 canals located under magnification"
+    },
+    {
+      "kind": "field",
+      "id": "pulpal_dx",
+      "section": "A — Assessment",
+      "label": "Pulpal diagnosis",
+      "questionType": "searchable_select",
+      "required": true,
+      "options": [
+        { "value": "symp_irrev", "label": "Symptomatic irreversible pulpitis", "noteText": "Symptomatic irreversible pulpitis" },
+        { "value": "asymp_irrev", "label": "Asymptomatic irreversible pulpitis", "noteText": "Asymptomatic irreversible pulpitis" },
+        { "value": "necrosis", "label": "Pulpal necrosis", "noteText": "Pulpal necrosis" },
+        { "value": "prev_initiated", "label": "Previously initiated therapy", "noteText": "Previously initiated endodontic therapy" },
+        { "value": "prev_treated", "label": "Previously treated (retreatment)", "noteText": "Previously treated tooth" },
+        { "value": "normal_prostho", "label": "Normal pulp (prosthodontic/restorative indication)", "noteText": "Normal pulp (restorative indication)" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "periapical_dx",
+      "section": "A — Assessment",
+      "label": "Periapical diagnosis",
+      "questionType": "searchable_select",
+      "required": true,
+      "options": [
+        { "value": "normal_apical", "label": "Normal apical tissues", "noteText": "Normal apical tissues" },
+        { "value": "sap", "label": "Symptomatic apical periodontitis", "noteText": "Symptomatic apical periodontitis" },
+        { "value": "aap", "label": "Asymptomatic apical periodontitis", "noteText": "Asymptomatic apical periodontitis" },
+        { "value": "aaa", "label": "Acute apical abscess", "noteText": "Acute apical abscess" },
+        { "value": "caa", "label": "Chronic apical abscess", "noteText": "Chronic apical abscess" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "prognosis",
+      "section": "A — Assessment",
+      "label": "Endodontic & restorative prognosis",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "favorable", "label": "Favorable (pending timely coronal seal/crown)", "noteText": "Favorable prognosis pending timely definitive restoration/cuspal coverage." },
+        { "value": "guarded_restorative", "label": "Guarded structurally (deep caries / crack)", "noteText": "Guarded structural prognosis due to remaining tooth structure/crack." },
+        { "value": "guarded_endo", "label": "Guarded endodontically (calcification / large PARL)", "noteText": "Guarded endodontic prognosis (calcification/periapical lesion)." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Consent & Anesthesia",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal RCT consent obtained & verified",
+          "noteText": "Written and verbal informed consent obtained and verified with patient; risks (post-op flare-up/pain, separated instrument, perforation, missed/calcified canal, persistent infection requiring retreatment/apicoectomy/extraction, and need for definitive crown), benefits, and alternatives (extraction, no tx) discussed."
+        },
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent verified (Visit 2 / prior written consent on file)",
+          "noteText": "Endodontic risks, benefits, alternatives, and need for definitive crown reviewed; verbal consent verified with patient."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "anesthesia_used",
+      "section": "P — Consent & Anesthesia",
+      "label": "Local anesthetic administered?",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "yes", "label": "Yes — LA administered", "noteText": "Administered" },
+        { "value": "none", "label": "None (necrotic / Visit 2)", "noteText": "None required." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "topical_anesthetic",
+      "section": "P — Consent & Anesthesia",
+      "label": "Topical anesthetic",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "benzocaine_20", "label": "20% Benzocaine", "noteText": "Topical 20% Benzocaine." },
+        { "value": "none", "label": "None", "noteText": "No topical." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_agent",
+      "section": "P — Consent & Anesthesia",
+      "label": "Anesthetic agent",
+      "questionType": "searchable_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "lido_2_100k", "label": "2% Lidocaine w/ 1:100k epi", "noteText": "2% Lidocaine w/ 1:100,000 epi" },
+        { "value": "arti_4_100k", "label": "4% Articaine w/ 1:100k epi", "noteText": "4% Articaine w/ 1:100,000 epi" },
+        { "value": "arti_4_200k", "label": "4% Articaine w/ 1:200k epi", "noteText": "4% Articaine w/ 1:200,000 epi" },
+        { "value": "mepi_3_plain", "label": "3% Mepivacaine plain", "noteText": "3% Mepivacaine plain" },
+        { "value": "bupiv_05_200k", "label": "0.5% Bupivacaine w/ 1:200k epi", "noteText": "0.5% Bupivacaine w/ 1:200,000 epi" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_carpules",
+      "section": "P — Consent & Anesthesia",
+      "label": "Number of carpules",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": 0.25,
+      "max": 8,
+      "step": 0.5,
+      "defaultValue": 1,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "la_technique",
+      "section": "P — Consent & Anesthesia",
+      "label": "Injection technique",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+      "options": [
+        { "value": "infiltration", "label": "Buccal infiltration", "noteText": "Buccal infiltration" },
+        { "value": "ianb", "label": "IANB", "noteText": "IANB" },
+        { "value": "gow_gates", "label": "Gow-Gates", "noteText": "Gow-Gates" },
+        { "value": "psa", "label": "PSA", "noteText": "PSA" },
+        { "value": "palatal", "label": "Palatal infiltration", "noteText": "Palatal infiltration" },
+        { "value": "pdl", "label": "PDL / Intraligamentary", "noteText": "PDL" },
+        { "value": "intrapulpal", "label": "Intrapulpal", "noteText": "Intrapulpal" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "visit_stage",
+      "section": "P — Endodontic Procedure",
+      "label": "Appointment phase / procedure type",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "single_visit_complete", "label": "Single-visit RCT (Complete)", "noteText": "Single-visit nonsurgical root canal therapy completed." },
+        { "value": "pulpectomy_init", "label": "Visit 1 — Pulpectomy / Instrumentation & Ca(OH)2", "noteText": "Endodontic instrumentation and intracanal medication placed (Visit 1)." },
+        { "value": "rct_completion", "label": "Visit 2 — Final Irrigation & Obturation", "noteText": "Nonsurgical root canal therapy obturation completed (Visit 2)." },
+        { "value": "retreatment", "label": "Endodontic retreatment", "noteText": "Nonsurgical endodontic retreatment." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "retreatment_notes",
+      "section": "P — Endodontic Procedure",
+      "label": "Retreatment material removal notes",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Existing gutta-percha removed w/ rotary files and heat/solvent; MB2 located",
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "retreatment" }
+    },
+    {
+      "kind": "field",
+      "id": "wl_determination",
+      "section": "P — Endodontic Procedure",
+      "label": "Working length determination",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "eals_and_pa", "label": "Electronic apex locator + PA radiograph", "noteText": "Electronic apex locator and periapical radiograph" },
+        { "value": "eals_only", "label": "Electronic apex locator", "noteText": "Electronic apex locator" },
+        { "value": "pa_only", "label": "Periapical radiograph", "noteText": "Periapical radiograph" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "instrumentation_protocol",
+      "section": "P — Endodontic Procedure",
+      "label": "Instrumentation / file system",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "dentsply_kfiles_wog",
+          "label": "Dentsply K-files (glide path) + WaveOne Gold rotary",
+          "noteText": "Patency and reproducible glide path established w/ standard Dentsply stainless steel K-files; canals shaped w/ Dentsply WaveOne Gold reciprocating rotary files to working length."
+        },
+        {
+          "value": "dentsply_kfiles_only",
+          "label": "Dentsply K-files only (step-back / manual)",
+          "noteText": "Canals negotiated, gauged, and instrumented manually w/ Dentsply stainless steel K-files to working length."
+        }
+      ]
+    },
+    {
+      "kind": "repeatable_group",
+      "id": "canals",
+      "section": "P — Canals Instrumented / Obturated",
+      "label": "Canals",
+      "itemLabel": "Canal",
+      "minItems": 1,
+      "maxItems": 6,
+      "fields": [
+        {
+          "id": "canal_name",
+          "label": "Canal",
+          "questionType": "searchable_select",
+          "required": true,
+          "options": [
+            { "value": "Single", "label": "Single", "noteText": "Single" },
+            { "value": "MB", "label": "MB (Mesiobuccal)", "noteText": "MB" },
+            { "value": "MB2", "label": "MB2", "noteText": "MB2" },
+            { "value": "ML", "label": "ML (Mesiolingual)", "noteText": "ML" },
+            { "value": "DB", "label": "DB (Distobuccal)", "noteText": "DB" },
+            { "value": "DL", "label": "DL (Distolingual)", "noteText": "DL" },
+            { "value": "D", "label": "D (Distal)", "noteText": "D" },
+            { "value": "P", "label": "P (Palatal)", "noteText": "P" },
+            { "value": "B", "label": "B (Buccal)", "noteText": "B" },
+            { "value": "L", "label": "L (Lingual)", "noteText": "L" },
+            { "value": "M", "label": "M (Mesial)", "noteText": "M" }
+          ]
+        },
+        {
+          "id": "reference_point",
+          "label": "Reference point",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "occlusal_incisal", "label": "Occlusal / Incisal edge", "noteText": "occlusal/incisal edge" },
+            { "value": "mb_cusp", "label": "MB cusp", "noteText": "MB cusp" },
+            { "value": "db_cusp", "label": "DB cusp", "noteText": "DB cusp" },
+            { "value": "ml_cusp", "label": "ML cusp", "noteText": "ML cusp" },
+            { "value": "dl_cusp", "label": "DL cusp", "noteText": "DL cusp" },
+            { "value": "buccal_cusp", "label": "Buccal cusp", "noteText": "buccal cusp" },
+            { "value": "palatal_lingual", "label": "Palatal / Lingual cusp", "noteText": "palatal/lingual cusp" },
+            { "value": "crown_margin", "label": "Crown / restoration margin", "noteText": "coronal margin" }
+          ]
+        },
+        {
+          "id": "working_length_mm",
+          "label": "Working length (mm)",
+          "questionType": "number_stepper",
+          "required": true,
+          "min": 10,
+          "max": 32,
+          "step": 0.5,
+          "defaultValue": 21
+        },
+        {
+          "id": "master_apical_file",
+          "label": "Final shaping file (WaveOne Gold / K-file)",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "wog_small", "label": "WaveOne Gold Small (Yellow 20/.07v)", "noteText": "WaveOne Gold Small (20/.07v)" },
+            { "value": "wog_primary", "label": "WaveOne Gold Primary (Red 25/.07v)", "noteText": "WaveOne Gold Primary (25/.07v)" },
+            { "value": "wog_medium", "label": "WaveOne Gold Medium (Green 35/.06v)", "noteText": "WaveOne Gold Medium (35/.06v)" },
+            { "value": "wog_large", "label": "WaveOne Gold Large (White 45/.05v)", "noteText": "WaveOne Gold Large (45/.05v)" },
+            { "value": "k_files_only", "label": "Dentsply K-files only (specify in notes)", "noteText": "Dentsply K-files (see canal notes)" }
+          ]
+        },
+        {
+          "id": "master_cone_fit",
+          "label": "Master cone verification",
+          "questionType": "single_select",
+          "required": true,
+          "options": [
+            { "value": "tug_back_verified", "label": "WaveOne Gold GP master cone w/ tug-back verified", "noteText": "matched WaveOne Gold GP master cone w/ apical tug-back" },
+            { "value": "visit1_no_cone", "label": "N/A — Visit 1 pulpectomy", "noteText": "N/A (Visit 1)" }
+          ]
+        },
+        {
+          "id": "canal_notes",
+          "label": "Canal notes (optional)",
+          "questionType": "text",
+          "required": false,
+          "placeholder": "e.g., Glide path w/ #10 & #15 Dentsply K-files; joins ML apically"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "irrigation_protocol",
+      "section": "P — Irrigation, Obturation & Seal",
+      "label": "Irrigation protocol",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "naocl_edta", "label": "NaOCl (2.5–5.25%) + 17% EDTA", "noteText": "Copious NaOCl and 17% EDTA irrigation" },
+        { "value": "naocl_edta_chx", "label": "NaOCl + 17% EDTA + 2% CHX (saline flush)", "noteText": "Copious NaOCl, 17% EDTA, saline flush, and 2% CHX irrigation" },
+        { "value": "naocl_only", "label": "NaOCl irrigation only", "noteText": "Copious NaOCl irrigation" },
+        { "value": "saline_naocl", "label": "NaOCl + sterile saline", "noteText": "NaOCl and sterile saline irrigation" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "activation_method",
+      "section": "P — Irrigation, Obturation & Seal",
+      "label": "Irrigant activation & drying",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "ultrasonic_endoactivator", "label": "Sonic/ultrasonic activation + paper points", "noteText": "activated w/ sonic/ultrasonic agitation; canals dried w/ sterile paper points." },
+        { "value": "manual_dynamic", "label": "Manual dynamic agitation + paper points", "noteText": "agitated dynamically; canals dried w/ sterile paper points." },
+        { "value": "syringe_side_vented", "label": "Side-vented needle irrigation + paper points", "noteText": "delivered via side-vented needle; canals dried w/ sterile paper points." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "intracanal_medicament",
+      "section": "P — Irrigation, Obturation & Seal",
+      "label": "Intracanal medicament (Visit 1)",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "pulpectomy_init" },
+      "options": [
+        { "value": "caoh_paste", "label": "Calcium hydroxide (Ca(OH)2) paste", "noteText": "Calcium hydroxide intracanal medicament placed; sterile sponge/cotton pellet over orifices." },
+        { "value": "ledermix_odontopaste", "label": "Antibiotic-steroid paste", "noteText": "Intracanal antibiotic/steroid paste placed; sterile sponge over orifices." },
+        { "value": "dry_cotton", "label": "Sterile cotton pellet only", "noteText": "Sterile dry cotton pellet placed in pulp chamber." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "obturation_technique",
+      "section": "P — Irrigation, Obturation & Seal",
+      "label": "Obturation technique",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": {
+        "field": "visit_stage",
+        "op": "in",
+        "value": ["single_visit_complete", "rct_completion", "retreatment"]
+      },
+      "options": [
+        {
+          "value": "wog_cone_dentsply_backfill",
+          "label": "WaveOne Gold GP master cone + Dentsply heated backfill",
+          "noteText": "WaveOne Gold gutta-percha master cone downpack w/ Dentsply heated gutta-percha backfill (warm vertical compaction)"
+        },
+        {
+          "value": "single_cone_wog",
+          "label": "WaveOne Gold GP single-cone",
+          "noteText": "Matched WaveOne Gold gutta-percha single-cone obturation"
+        },
+        {
+          "value": "lateral_condensation",
+          "label": "Cold lateral condensation (gutta-percha)",
+          "noteText": "Cold lateral condensation w/ gutta-percha"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "sealer_type",
+      "section": "P — Irrigation, Obturation & Seal",
+      "label": "Endodontic sealer",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": {
+        "field": "visit_stage",
+        "op": "in",
+        "value": ["single_visit_complete", "rct_completion", "retreatment"]
+      },
+      "options": [
+        { "value": "kerr_sealapex", "label": "Kerr Sealapex (Ca(OH)2 polymeric sealer)", "noteText": "Kerr Sealapex calcium hydroxide polymeric sealer" },
+        { "value": "bioceramic", "label": "Bioceramic sealer", "noteText": "bioceramic sealer" },
+        { "value": "epoxy_resin", "label": "Epoxy resin sealer (AH Plus)", "noteText": "epoxy resin sealer (AH Plus)" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "coronal_seal",
+      "section": "P — Irrigation, Obturation & Seal",
+      "label": "Coronal seal / restoration today",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "temp_cavit_irm", "label": "Orifice barrier/sponge + Cavit / IRM temporary; occlusion checked", "noteText": "Orifice barrier/sponge placed and temporized w/ Cavit/IRM; occlusion checked and relieved." },
+        { "value": "permanent_core", "label": "Bonded composite orifice seal & core buildup placed", "noteText": "Chamber cleaned w/ alcohol; bonded composite orifice barrier and core buildup placed; occlusion verified." },
+        { "value": "post_space_temp", "label": "Post space prepared + Cavit/IRM temporary", "noteText": "Gutta-percha seared for post space and temporized w/ Cavit/IRM; occlusion checked." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "radiographs_taken",
+      "section": "P — Verification & Post-Op",
+      "label": "Endodontic radiographs exposed & reviewed",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "pre_wl_mc_final",
+          "label": "Pre-op, WL, Master Cone & Final PA",
+          "noteText": "Pre-op, working length, WaveOne Gold GP master cone, and final post-op PA radiographs exposed and reviewed (dense obturation to working length without voids/extrusion)."
+        },
+        {
+          "value": "wl_and_final",
+          "label": "WL & Final PA",
+          "noteText": "Working length and final post-op PA radiographs exposed and reviewed (dense obturation to working length)."
+        },
+        {
+          "value": "mc_and_final",
+          "label": "Master Cone & Final PA (Visit 2)",
+          "noteText": "WaveOne Gold GP master cone and final post-op PA radiographs exposed and reviewed (dense obturation to working length)."
+        },
+        {
+          "value": "wl_only_pulpectomy",
+          "label": "Pre-op & WL / Medicament PA (Visit 1)",
+          "noteText": "Pre-op and working length / medicament PA radiographs exposed and reviewed."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "procedure_verification",
+      "section": "P — Verification & Post-Op",
+      "label": "Procedure verification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "intraoral_and_radiographic", "label": "Verified intra-orally and radiographically", "noteText": "Verified tooth, canal obturation/seal, and occlusion intra-orally and radiographically." },
+        { "value": "not_recorded", "label": "Omit verification line", "noteText": "" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rx_given",
+      "section": "P — Verification & Post-Op",
+      "label": "Prescriptions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none_otc", "label": "None — OTC ibuprofen / acetaminophen PRN", "noteText": "No Rx provided; OTC analgesics recommended PRN." },
+        { "value": "analgesics_rx", "label": "Analgesics prescribed (specify)", "noteText": "Analgesic Rx:" },
+        { "value": "antibiotic_rx", "label": "Antibiotic +/- analgesic prescribed (specify)", "noteText": "Rx provided:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rx_details",
+      "section": "P — Verification & Post-Op",
+      "label": "Prescription details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Ibuprofen 600mg q6h PRN (#20); Amoxicillin 500mg TID x 7d (#21)",
+      "visibleWhen": { "field": "rx_given", "op": "in", "value": ["analgesics_rx", "antibiotic_rx"] }
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Verification & Post-Op",
+      "label": "Post-op instructions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_rct",
+          "label": "Standard RCT post-op + crown protection warning",
+          "noteText": "Numbness precautions given; advised of expected mild-to-moderate biting tenderness for 3–7 days, to avoid chewing hard/crunchy foods on tooth until definitive crown/restoration is placed to prevent fracture, and to call clinic for severe pain, swelling, or fever."
+        },
+        {
+          "value": "pulpectomy_interim",
+          "label": "Visit 1 pulpectomy interim instructions",
+          "noteText": "Numbness precautions given; advised to avoid chewing on temporary restoration, expect mild tenderness for a few days, and return promptly for RCT completion as temporary filling is not a permanent seal."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Verification & Post-Op",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "crown_buildup", "label": "Core buildup & crown prep (2–4 weeks)", "noteText": "Core buildup and crown preparation ASAP (within 2–4 weeks)." },
+        { "value": "rct_completion", "label": "RCT obturation completion (2–4 weeks)", "noteText": "Return for RCT obturation completion in 2–4 weeks." },
+        { "value": "permanent_rest", "label": "Definitive direct restoration", "noteText": "Definitive direct restoration." },
+        { "value": "endo_followup", "label": "6–12 month radiographic healing follow-up", "noteText": "6–12 month radiographic healing follow-up." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Verification & Post-Op",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated procedure well"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "CC: {{indication}} Tooth {{tooth_fdi}}.", "requireFields": ["indication", "tooth_fdi"] },
+              { "text": "HPI / Symptoms: {{symptom_notes}}", "requireFields": ["symptom_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Tooth {{tooth_fdi}} Tests: {{percussion}}; {{palpation}}; {{cold_test}}.", "requireFields": ["tooth_fdi", "percussion", "palpation", "cold_test"] },
+              { "text": "Isolation: {{isolation}}.", "requireFields": ["isolation"] },
+              { "text": "Clinical / Access: {{caries_access_findings | join:\"; \"}}.", "requireFields": ["caries_access_findings"] },
+              { "text": "Access Notes: {{access_notes}}", "requireFields": ["access_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Tooth {{tooth_fdi}}: {{pulpal_dx}}; {{periapical_dx}}.", "requireFields": ["tooth_fdi", "pulpal_dx", "periapical_dx"] },
+              { "text": "Prognosis: {{prognosis}}", "requireFields": ["prognosis"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              {
+                "text": "Anesthesia: {{anesthesia_used}}",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Anesthesia: {{topical_anesthetic}} {{la_agent}} — {{la_carpules}} carpule(s) via {{la_technique | join:\", \"}}.",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+                "requireFields": ["topical_anesthetic", "la_agent", "la_carpules", "la_technique"]
+              },
+              { "text": "Procedure — Tooth {{tooth_fdi}}: {{visit_stage}}", "requireFields": ["tooth_fdi", "visit_stage"] },
+              {
+                "text": "Retreatment: {{retreatment_notes}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "retreatment" },
+                "requireFields": ["retreatment_notes"]
+              },
+              { "text": "Working Length: {{wl_determination}}.", "requireFields": ["wl_determination"] },
+              { "text": "Instrumentation: {{instrumentation_protocol}}", "requireFields": ["instrumentation_protocol"] }
+            ]
+          },
+          {
+            "kind": "repeat",
+            "repeatOn": "canals",
+            "lines": [
+              {
+                "text": "- Canal {{canal_name}}: WL {{working_length_mm}} mm (Ref: {{reference_point}}) | Shaped: {{master_apical_file}} | Cone: {{master_cone_fit}}",
+                "visibleWhen": { "field": "master_cone_fit", "op": "notEquals", "value": "visit1_no_cone" },
+                "requireFields": ["canal_name", "reference_point", "master_apical_file", "master_cone_fit"]
+              },
+              {
+                "text": "- Canal {{canal_name}}: WL {{working_length_mm}} mm (Ref: {{reference_point}}) | Shaped: {{master_apical_file}}",
+                "visibleWhen": { "field": "master_cone_fit", "op": "equals", "value": "visit1_no_cone" },
+                "requireFields": ["canal_name", "reference_point", "master_apical_file"]
+              },
+              {
+                "text": "  Note ({{canal_name}}): {{canal_notes}}",
+                "requireFields": ["canal_name", "canal_notes"]
+              }
+            ]
+          },
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Irrigation: {{irrigation_protocol}}; {{activation_method}}", "requireFields": ["irrigation_protocol", "activation_method"] },
+              {
+                "text": "Intracanal Medicament: {{intracanal_medicament}}",
+                "visibleWhen": { "field": "visit_stage", "op": "equals", "value": "pulpectomy_init" },
+                "requireFields": ["intracanal_medicament"]
+              },
+              {
+                "text": "Obturation: {{obturation_technique}} w/ {{sealer_type}}.",
+                "visibleWhen": {
+                  "field": "visit_stage",
+                  "op": "in",
+                  "value": ["single_visit_complete", "rct_completion", "retreatment"]
+                },
+                "requireFields": ["obturation_technique", "sealer_type"]
+              },
+              { "text": "Coronal Seal: {{coronal_seal}}", "requireFields": ["coronal_seal"] },
+              { "text": "Radiographs: {{radiographs_taken}}", "requireFields": ["radiographs_taken"] },
+              {
+                "text": "Verification: {{procedure_verification}}",
+                "visibleWhen": { "field": "procedure_verification", "op": "notEquals", "value": "not_recorded" },
+                "requireFields": ["procedure_verification"]
+              },
+              {
+                "text": "Rx: {{rx_given}}",
+                "visibleWhen": { "field": "rx_given", "op": "equals", "value": "none_otc" }
+              },
+              {
+                "text": "Rx: {{rx_given}} {{rx_details}}",
+                "visibleWhen": { "field": "rx_given", "op": "in", "value": ["analgesics_rx", "antibiotic_rx"] },
+                "requireFields": ["rx_details"]
+              },
+              { "text": "Post-Op: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "implant-followup",
+  "templateVersion": "1.0.0",
+  "name": "Implant Follow-Up / Uncovery / Maintenance",
+  "shortCode": "IMF",
+  "description": "SOAP note for implant post-op & suture removal (1–2 wk), osseointegration check / Stage 2 uncovery / crown scan (3–4 mo), or routine implant maintenance.",
+  "presets": {
+    "standard": {
+      "label": "Standard Post-Op / Suture Removal",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "followup_type": "suture_postop",
+        "patient_symptoms": "asymptomatic_healing_well",
+        "soft_tissue_healing": "wnl_no_infection",
+        "sutures_removed": "removed_all",
+        "anesthesia_used": "none",
+        "radiographs": "none_not_indicated",
+        "scan_records": "none",
+        "implant_assessment": "healing_well",
+        "rba_prosthetic": "standard_crown_rba",
+        "rba_peri_implantitis": "standard_peri_rba",
+        "post_op": "standard_suture_removal",
+        "next_visit": "integration_3_4mo"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Completed post-op amoxicillin course; NKDA",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "implant_site_fdi",
+      "section": "S — Subjective",
+      "label": "Implant site(s) (FDI)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Site 36 or Sites 14, 16"
+    },
+    {
+      "kind": "field",
+      "id": "followup_type",
+      "section": "S — Subjective",
+      "label": "Implant follow-up visit type",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "suture_postop",
+          "label": "1–2 Week Post-Op Check / Suture Removal",
+          "noteText": "Patient presents for post-operative implant healing check and suture removal."
+        },
+        {
+          "value": "integration_uncovery_scan",
+          "label": "3–4 Month Integration Check / Uncovery / Crown Scan",
+          "noteText": "Patient presents for implant osseointegration evaluation, Stage 2 uncovery, and/or restorative scan."
+        },
+        {
+          "value": "annual_maintenance",
+          "label": "Routine Implant Maintenance / Recall",
+          "noteText": "Patient presents for routine peri-implant evaluation and maintenance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "patient_symptoms",
+      "section": "S — Subjective",
+      "label": "Patient symptoms / comfort",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "asymptomatic_healing_well", "label": "Asymptomatic — healing / functioning comfortably", "noteText": "Patient reports minimal/no discomfort, no swelling, and no altered sensation." },
+        { "value": "mild_soreness_resolving", "label": "Mild soreness (resolving)", "noteText": "Patient reports mild, progressively resolving post-op soreness; no fever or paresthesia." },
+        { "value": "concern_reported", "label": "Pain, swelling, loose abutment, or paresthesia (specify)", "noteText": "Patient reports concern:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "symptom_details",
+      "section": "S — Subjective",
+      "label": "Symptom / concern details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Healing abutment felt loose yesterday; no pain or swelling",
+      "visibleWhen": { "field": "patient_symptoms", "op": "equals", "value": "concern_reported" }
+    },
+    {
+      "kind": "field",
+      "id": "soft_tissue_healing",
+      "section": "O — Objective",
+      "label": "Peri-implant soft tissue exam",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "wnl_no_infection",
+          "label": "Healthy / healing WNL — no erythema, exudate, or dehiscence",
+          "noteText": "Peri-implant mucosa healthy/healing cleanly with no erythema, edema, suppuration, or wound dehiscence."
+        },
+        {
+          "value": "mild_plaque_erythema",
+          "label": "Mild plaque / localized mucosal erythema (no suppuration)",
+          "noteText": "Mild plaque accumulation and localized mucosal erythema around healing abutment/crown; no suppuration."
+        },
+        {
+          "value": "infection_dehiscence_bop",
+          "label": "Mucosal inflammation / BOP / exudate / exposure (specify)",
+          "noteText": "Peri-implant soft tissue findings:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "soft_tissue_details",
+      "section": "O — Objective",
+      "label": "Soft tissue / probing findings",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 6mm facial probing depth w/ BOP and localized exudate",
+      "visibleWhen": { "field": "soft_tissue_healing", "op": "equals", "value": "infection_dehiscence_bop" }
+    },
+    {
+      "kind": "field",
+      "id": "sutures_removed",
+      "section": "O / P — Post-Op Suture Care",
+      "label": "Sutures",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "followup_type", "op": "equals", "value": "suture_postop" },
+      "options": [
+        { "value": "removed_all", "label": "All sutures removed; site irrigated", "noteText": "Remaining sutures removed intact; site gently irrigated w/ 0.12% CHX / saline." },
+        { "value": "resorbable_dissolved", "label": "Resorbable sutures dissolved / intact", "noteText": "Resorbable sutures dissolved/healing cleanly; area gently cleaned." },
+        { "value": "none_present", "label": "No sutures present", "noteText": "No sutures present." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "stability_check",
+      "section": "O — Integration & Restorative",
+      "label": "Implant stability & osseointegration check",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "followup_type", "op": "equals", "value": "integration_uncovery_scan" },
+      "options": [
+        {
+          "value": "integrated_solid",
+          "label": "Immotile, non-tender, metallic percussion; ISQ / reverse-torque verified",
+          "noteText": "Implant clinically immotile, non-tender to percussion/palpation, and passes reverse-torque / stability verification (osseointegrated)."
+        },
+        {
+          "value": "needs_more_time",
+          "label": "Borderline stability — extend healing time",
+          "noteText": "Borderline stability / mild sensitivity noted; extend osseointegration healing period."
+        },
+        {
+          "value": "failed_mobile",
+          "label": "Mobile / failed integration",
+          "noteText": "Clinical mobility / pain noted — failure of osseointegration."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "stage2_uncovery",
+      "section": "P — Integration & Restorative",
+      "label": "Stage 2 uncovery / healing abutment",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "followup_type", "op": "equals", "value": "integration_uncovery_scan" },
+      "options": [
+        { "value": "none_already_1stage", "label": "Already 1-stage (healing abutment in place)", "noteText": "Existing healing abutment removed, internal connection irrigated, and verified clean." },
+        { "value": "uncovery_performed", "label": "Stage 2 uncovery performed — healing abutment placed", "noteText": "Stage 2 uncovery performed: cover screw exposed, removed, internal hex irrigated, and healing abutment placed." },
+        { "value": "healing_abutment_retorqued", "label": "Healing abutment cleaned & retorqued", "noteText": "Healing abutment cleaned and hand-torqued." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "anesthesia_used",
+      "section": "P — Anesthesia (if needed)",
+      "label": "Local anesthetic administered?",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "No LA needed", "noteText": "None required." },
+        { "value": "yes", "label": "Yes — LA administered", "noteText": "Administered" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "la_details",
+      "section": "P — Anesthesia (if needed)",
+      "label": "Anesthesia details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Topical 20% Benzocaine; 0.5 carpule 4% Articaine 1:100k infiltration",
+      "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" }
+    },
+    {
+      "kind": "field",
+      "id": "radiographs",
+      "section": "O — Objective",
+      "label": "Radiographs",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none_not_indicated", "label": "None indicated today", "noteText": "No radiographs indicated today." },
+        { "value": "pa_bone_stable", "label": "PA exposed & reviewed — bone levels stable", "noteText": "Periapical radiograph exposed and reviewed: crestal bone levels stable to implant platform, no peri-implant radiolucency." },
+        { "value": "pa_scan_body_seated", "label": "PA exposed — scan body / healing abutment seated flush", "noteText": "Periapical radiograph exposed and reviewed: scan body/component seated completely flush with implant platform; crestal bone stable." },
+        { "value": "pa_bone_loss", "label": "PA exposed — marginal bone loss noted (specify)", "noteText": "Periapical radiograph exposed and reviewed:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "radiograph_details",
+      "section": "O — Objective",
+      "label": "Radiographic bone loss details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., ~2mm saucerization on mesial/distal threads",
+      "visibleWhen": { "field": "radiographs", "op": "equals", "value": "pa_bone_loss" }
+    },
+    {
+      "kind": "field",
+      "id": "scan_records",
+      "section": "P — Integration & Restorative",
+      "label": "Digital scan / impression for final crown",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "None today", "noteText": "" },
+        {
+          "value": "digital_scan_body",
+          "label": "3D digital scan w/ scan body + shade sent to lab",
+          "noteText": "Scan body seated and verified radiographically; 3D intra-oral scan (emergence profile, scan body, opposing arch, buccal bite) and shade recorded and sent to lab for definitive implant crown; healing abutment replaced."
+        },
+        {
+          "value": "open_closed_tray_pvs",
+          "label": "PVS implant impression + shade sent to lab",
+          "noteText": "Impression coping seated and verified radiographically; PVS final impression, opposing, and bite taken and sent to lab; healing abutment replaced."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "crown_shade_material",
+      "section": "P — Integration & Restorative",
+      "label": "Prescribed implant crown material & shade",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Screw-retained monolithic zirconia on Ti-base; Shade A2",
+      "visibleWhen": { "field": "scan_records", "op": "notEquals", "value": "none" }
+    },
+    {
+      "kind": "field",
+      "id": "implant_assessment",
+      "section": "A — Assessment",
+      "label": "Implant assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "healing_well", "label": "Soft tissue healing WNL; implant stable", "noteText": "Normal post-operative soft tissue healing; no signs of infection." },
+        { "value": "integrated_ready_restore", "label": "Osseointegrated — ready for prosthetic restoration", "noteText": "Implant osseointegrated and ready for definitive prosthetic restoration." },
+        { "value": "healthy_maintenance", "label": "Peri-implant health stable", "noteText": "Healthy peri-implant tissues and stable crestal bone." },
+        { "value": "peri_implant_concern", "label": "Peri-implant mucositis / peri-implantitis / complication", "noteText": "Peri-implant complication / mucositis / bone loss requiring intervention." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_prosthetic",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Implant Crown — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "scan_records", "op": "notEquals", "value": "none" },
+      "options": [
+        {
+          "value": "standard_crown_rba",
+          "label": "Implant crown RBA discussed & consent verified",
+          "noteText": "Screw-retained vs. cement-retained implant crown options, shade, and esthetics discussed. Benefits: restoration of chewing function and esthetics. Risks: porcelain chipping, abutment screw loosening, food impaction at emergence profile, and peri-implantitis if home hygiene/maintenance is neglected; verbal consent verified."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_peri_implantitis",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Peri-implant complication — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "implant_assessment", "op": "equals", "value": "peri_implant_concern" },
+      "options": [
+        {
+          "value": "standard_peri_rba",
+          "label": "Peri-implant treatment RBA discussed",
+          "noteText": "Non-surgical peri-implant debridement/antiseptic therapy vs. surgical intervention/implant removal vs. monitoring discussed. Benefits: arresting inflammation/bone loss. Risks: progressive bone loss, soft tissue recession, and potential implant failure."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Plan & Instructions",
+      "label": "Instructions & home care",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_suture_removal",
+          "label": "Post-op suture removal & gentle hygiene instructions",
+          "noteText": "Advised to begin gentle brushing around healing abutment/site, avoid heavy chewing on implant until osseointegration is confirmed, and call if swelling/pain/looseness occurs."
+        },
+        {
+          "value": "post_scan_healing",
+          "label": "Post-scan / uncovery instructions",
+          "noteText": "Advised to keep healing abutment clean w/ soft brush, expect minor gum tenderness for 24–48h if uncovered, and call promptly if healing abutment loosens before crown delivery."
+        },
+        {
+          "value": "maintenance_ohi",
+          "label": "Implant maintenance OHI reviewed",
+          "noteText": "Reviewed peri-implant hygiene (soft brush, water flosser, superfloss/interdental brushes) and importance of regular hygiene maintenance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Plan & Instructions",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "integration_3_4mo", "label": "3–4 months — Integration check & crown scan", "noteText": "Return in 3–4 months for osseointegration check and restorative scan." },
+        { "value": "crown_delivery_2_3wk", "label": "2–3 weeks — Definitive implant crown delivery", "noteText": "Return in 2–3 weeks for definitive implant crown delivery." },
+        { "value": "uncovery_heal_2wk", "label": "2 weeks — Tissue maturation check & scan", "noteText": "Return in 2 weeks after uncovery for soft tissue maturation check and final scan." },
+        { "value": "recall_hygiene", "label": "Routine recall / implant maintenance", "noteText": "Continue routine recall / implant hygiene maintenance." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Plan & Instructions",
+      "label": "Additional notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated appointment well"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "CC ({{implant_site_fdi}}): {{followup_type}}", "requireFields": ["implant_site_fdi", "followup_type"] },
+              {
+                "text": "Symptoms: {{patient_symptoms}}",
+                "visibleWhen": { "field": "patient_symptoms", "op": "notEquals", "value": "concern_reported" }
+              },
+              {
+                "text": "Symptoms: {{patient_symptoms}} {{symptom_details}}",
+                "visibleWhen": { "field": "patient_symptoms", "op": "equals", "value": "concern_reported" },
+                "requireFields": ["symptom_details"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Soft Tissue ({{implant_site_fdi}}): {{soft_tissue_healing}}",
+                "visibleWhen": { "field": "soft_tissue_healing", "op": "notEquals", "value": "infection_dehiscence_bop" },
+                "requireFields": ["implant_site_fdi", "soft_tissue_healing"]
+              },
+              {
+                "text": "Soft Tissue ({{implant_site_fdi}}): {{soft_tissue_healing}} {{soft_tissue_details}}",
+                "visibleWhen": { "field": "soft_tissue_healing", "op": "equals", "value": "infection_dehiscence_bop" },
+                "requireFields": ["implant_site_fdi", "soft_tissue_details"]
+              },
+              {
+                "text": "Stability: {{stability_check}}",
+                "visibleWhen": { "field": "followup_type", "op": "equals", "value": "integration_uncovery_scan" },
+                "requireFields": ["stability_check"]
+              },
+              {
+                "text": "Radiographs: {{radiographs}}",
+                "visibleWhen": { "field": "radiographs", "op": "notEquals", "value": "pa_bone_loss" },
+                "requireFields": ["radiographs"]
+              },
+              {
+                "text": "Radiographs: {{radiographs}} {{radiograph_details}}",
+                "visibleWhen": { "field": "radiographs", "op": "equals", "value": "pa_bone_loss" },
+                "requireFields": ["radiograph_details"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "{{implant_site_fdi}}: {{implant_assessment}}", "requireFields": ["implant_site_fdi", "implant_assessment"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Anesthesia: {{anesthesia_used}}",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "none" }
+              },
+              {
+                "text": "Anesthesia: {{la_details}}",
+                "visibleWhen": { "field": "anesthesia_used", "op": "equals", "value": "yes" },
+                "requireFields": ["la_details"]
+              },
+              {
+                "text": "Sutures: {{sutures_removed}}",
+                "visibleWhen": { "field": "followup_type", "op": "equals", "value": "suture_postop" },
+                "requireFields": ["sutures_removed"]
+              },
+              {
+                "text": "Uncovery / Abutment: {{stage2_uncovery}}",
+                "visibleWhen": { "field": "followup_type", "op": "equals", "value": "integration_uncovery_scan" },
+                "requireFields": ["stage2_uncovery"]
+              },
+              {
+                "text": "Restorative Scan: {{scan_records}} Rx: {{crown_shade_material}}.",
+                "visibleWhen": { "field": "scan_records", "op": "notEquals", "value": "none" },
+                "requireFields": ["scan_records", "crown_shade_material"]
+              },
+              {
+                "text": "RBA (Implant Crown): {{rba_prosthetic}}",
+                "visibleWhen": { "field": "scan_records", "op": "notEquals", "value": "none" },
+                "requireFields": ["rba_prosthetic"]
+              },
+              {
+                "text": "RBA (Peri-implant Care): {{rba_peri_implantitis}}",
+                "visibleWhen": { "field": "implant_assessment", "op": "equals", "value": "peri_implant_concern" },
+                "requireFields": ["rba_peri_implantitis"]
+              },
+              { "text": "Instructions: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,921 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "new-patient-exam",
+  "templateVersion": "1.4.0",
+  "name": "New Patient / Comprehensive Oral Exam",
+  "shortCode": "NPE",
+  "description": "Dentist-focused comprehensive new patient exam with occlusion (OB/OJ), interactive treatment sequencer, and plan-specific RBA flowchart.",
+  "presets": {
+    "standard": {
+      "label": "Standard New Patient Exam",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "reviewed_nkda",
+        "chief_complaint": "routine_establish",
+        "eoe": "wnl",
+        "ioe": "wnl",
+        "tmj_status": "wnl",
+        "occlusion_class": "class_i",
+        "overbite_pct": 20,
+        "overjet_mm": 2,
+        "perio_screening": "wnl_healthy",
+        "radiographs": "pan_4bw",
+        "diagnostic_records": "none",
+        "perio_dx": "periodontal_health",
+        "caries_risk": "low",
+        "soft_tissue_dx": "wnl",
+        "rba_restorative": "standard_rest_rba",
+        "rba_endo": "standard_endo_rba",
+        "rba_crowns": "standard_crown_rba",
+        "rba_implants": "standard_implant_rba",
+        "rba_dentures": "standard_denture_rba",
+        "rba_extractions": "standard_ext_rba",
+        "rba_perio": "standard_perio_rba",
+        "rba_occlusal_guard": "standard_ng_rba",
+        "rba_ortho": "standard_ortho_rba",
+        "rba_no_tx_risks": "reviewed",
+        "tx_discussed": "reviewed_agreed",
+        "next_visit": "schedule_tx"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history & allergies",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "reviewed_nkda",
+          "label": "Reviewed — NKDA / No contraindications",
+          "noteText": "New medical history form completed and reviewed; NKDA, no significant medical contraindications."
+        },
+        {
+          "value": "reviewed_significant",
+          "label": "Reviewed — Significant findings / allergies / meds",
+          "noteText": "New medical history form completed and reviewed; pertinent findings:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history / allergy / medication details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Allergy: Penicillin (rash); HTN controlled on Ramipril 5mg; ASA II",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "reviewed_significant" }
+    },
+    {
+      "kind": "field",
+      "id": "dental_hx",
+      "section": "S — Subjective",
+      "label": "Dental history / last visit (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Last dental exam 2 years ago; prior ortho as teen"
+    },
+    {
+      "kind": "field",
+      "id": "chief_complaint",
+      "section": "S — Subjective",
+      "label": "Chief complaint / reason for visit",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "routine_establish",
+          "label": "Establish care / Comprehensive oral exam",
+          "noteText": "Patient presents as a new patient for a comprehensive oral exam to establish care."
+        },
+        {
+          "value": "specific_concern",
+          "label": "Specific concern (specify)",
+          "noteText": "Patient presents as a new patient with specific concern:"
+        },
+        {
+          "value": "second_opinion",
+          "label": "Second opinion / Treatment consultation (specify)",
+          "noteText": "Patient presents for comprehensive evaluation and consultation regarding:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "cc_details",
+      "section": "S — Subjective",
+      "label": "Chief complaint details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Mild cold sensitivity lower right; interested in cosmetic bonding",
+      "visibleWhen": {
+        "field": "chief_complaint",
+        "op": "in",
+        "value": ["specific_concern", "second_opinion"]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "risk_factors",
+      "section": "S — Subjective",
+      "label": "Relevant habits / risk factors (optional)",
+      "questionType": "multi_select",
+      "required": false,
+      "options": [
+        { "value": "non_smoker", "label": "Non-smoker", "noteText": "non-smoker" },
+        { "value": "smoker_vape", "label": "Tobacco / vaping use", "noteText": "reports tobacco/vaping use" },
+        { "value": "bruxism_hx", "label": "Clenching / grinding history", "noteText": "reports clenching/grinding" },
+        { "value": "high_sugar", "label": "Frequent sugar / acidic drinks", "noteText": "frequent fermentable carbohydrate/acidic intake" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "eoe",
+      "section": "O — Objective",
+      "label": "Extra-oral exam (EOE)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "wnl",
+          "label": "WNL (Head, neck, lymph nodes, muscles)",
+          "noteText": "Head & neck, facial symmetry, lymph nodes, salivary glands, and muscles of mastication WNL; no lymphadenopathy or masses."
+        },
+        {
+          "value": "abnormal",
+          "label": "Abnormal findings (specify)",
+          "noteText": "Findings noted:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "eoe_details",
+      "section": "O — Objective",
+      "label": "EOE findings",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Mild tenderness in right masseter; palpable submandibular node",
+      "visibleWhen": { "field": "eoe", "op": "equals", "value": "abnormal" }
+    },
+    {
+      "kind": "field",
+      "id": "ioe",
+      "section": "O — Objective",
+      "label": "Intra-oral soft tissue / Oral cancer screening (IOE)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "wnl",
+          "label": "WNL — Oral cancer screening negative",
+          "noteText": "Oral cancer screening negative; lips, buccal mucosa, tongue, floor of mouth, hard/soft palate, and oropharynx WNL."
+        },
+        {
+          "value": "abnormal",
+          "label": "Findings noted (specify)",
+          "noteText": "Soft tissue findings:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "ioe_details",
+      "section": "O — Objective",
+      "label": "IOE soft tissue findings",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Bilateral linea alba; 3mm benign fibroma left buccal mucosa",
+      "visibleWhen": { "field": "ioe", "op": "equals", "value": "abnormal" }
+    },
+    {
+      "kind": "field",
+      "id": "tmj_status",
+      "section": "O — TMJ & Occlusion",
+      "label": "TMJ examination",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "wnl",
+          "label": "Asymptomatic — No clicking/crepitus, normal ROM",
+          "noteText": "Asymptomatic without clicking, crepitus, or tenderness; normal ROM and opening path."
+        },
+        {
+          "value": "findings",
+          "label": "TMJ findings noted (specify)",
+          "noteText": "Findings:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tmj_details",
+      "section": "O — TMJ & Occlusion",
+      "label": "TMJ finding details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Asymptomatic R TMJ click on opening; mild deviation to right",
+      "visibleWhen": { "field": "tmj_status", "op": "equals", "value": "findings" }
+    },
+    {
+      "kind": "field",
+      "id": "occlusion_class",
+      "section": "O — TMJ & Occlusion",
+      "label": "Angle molar / canine classification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "class_i", "label": "Class I", "noteText": "Class I" },
+        { "value": "class_ii_div1", "label": "Class II Div 1", "noteText": "Class II Div 1" },
+        { "value": "class_ii_div2", "label": "Class II Div 2", "noteText": "Class II Div 2" },
+        { "value": "class_iii", "label": "Class III", "noteText": "Class III" },
+        { "value": "asymmetric", "label": "Asymmetric (specify in notes)", "noteText": "Asymmetric molar/canine relationship" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "overbite_pct",
+      "section": "O — TMJ & Occlusion",
+      "label": "Overbite (%)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": -50,
+      "max": 100,
+      "step": 5,
+      "defaultValue": 20
+    },
+    {
+      "kind": "field",
+      "id": "overjet_mm",
+      "section": "O — TMJ & Occlusion",
+      "label": "Overjet (mm)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": -10,
+      "max": 15,
+      "step": 0.5,
+      "defaultValue": 2
+    },
+    {
+      "kind": "field",
+      "id": "occlusion_findings",
+      "section": "O — TMJ & Occlusion",
+      "label": "Additional occlusal findings (optional)",
+      "questionType": "multi_select",
+      "required": false,
+      "options": [
+        { "value": "crossbite_ant", "label": "Anterior crossbite", "noteText": "anterior crossbite" },
+        { "value": "crossbite_post", "label": "Posterior crossbite", "noteText": "posterior crossbite" },
+        { "value": "open_bite", "label": "Anterior open bite", "noteText": "anterior open bite" },
+        { "value": "crowding", "label": "Crowding", "noteText": "crowding" },
+        { "value": "spacing", "label": "Spacing", "noteText": "spacing" },
+        { "value": "midline_shift", "label": "Midline discrepancy", "noteText": "midline discrepancy" },
+        { "value": "bruxism_wear", "label": "Occlusal wear / fremitus", "noteText": "occlusal wear/fremitus" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "occlusion_notes",
+      "section": "O — TMJ & Occlusion",
+      "label": "Occlusion notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., R Class II / L Class I; crossbite at 12/42"
+    },
+    {
+      "kind": "field",
+      "id": "perio_screening",
+      "section": "O — Objective",
+      "label": "Periodontal & gingival evaluation",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "wnl_healthy",
+          "label": "Gingiva & alveolar bone WNL — no significant pocketing/mobility",
+          "noteText": "Gingiva pink and firm; periodontal screening WNL with no significant deep pocketing, mobility, or radiographic bone loss."
+        },
+        {
+          "value": "gingival_inflammation",
+          "label": "Gingival inflammation / localized BOP noted",
+          "noteText": "Generalized/localized marginal gingival erythema and BOP noted; alveolar bone levels WNL."
+        },
+        {
+          "value": "perio_pocketing_bone_loss",
+          "label": "Deep pocketing / mobility / bone loss noted (specify)",
+          "noteText": "Periodontal findings noted:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "perio_details",
+      "section": "O — Objective",
+      "label": "Periodontal details (FDI)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Localized 5–6mm pockets posterior molars w/ moderate horizontal bone loss",
+      "visibleWhen": { "field": "perio_screening", "op": "equals", "value": "perio_pocketing_bone_loss" }
+    },
+    {
+      "kind": "field",
+      "id": "hard_tissue_findings",
+      "section": "O — Objective",
+      "label": "Hard tissue / dental charting summary",
+      "questionType": "multi_select",
+      "required": true,
+      "options": [
+        { "value": "charting_completed", "label": "Odontogram / existing restorations charted", "noteText": "existing restorations and dentition charted" },
+        { "value": "no_active_caries", "label": "No clinically detectable caries", "noteText": "no clinically detectable caries" },
+        { "value": "caries_noted", "label": "Caries noted", "noteText": "carious lesions noted" },
+        { "value": "defective_rest", "label": "Defective / fractured restorations", "noteText": "defective/fractured restorations noted" },
+        { "value": "missing_teeth", "label": "Missing teeth", "noteText": "missing teeth noted" },
+        { "value": "impacted_3rd", "label": "Impacted / erupting 3rd molars", "noteText": "impacted/erupting third molars" },
+        { "value": "wear_abfraction", "label": "Wear facets / NCCLs", "noteText": "occlusal wear facets / NCCLs" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "hard_tissue_details",
+      "section": "O — Objective",
+      "label": "Specific teeth / hard tissue notes (FDI, optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., 16 DO caries; 36 fractured MO amalgam; missing 26; 18/28/38/48 impacted"
+    },
+    {
+      "kind": "field",
+      "id": "radiographs",
+      "section": "O — Objective",
+      "label": "Radiographs",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "pan_4bw", "label": "Panoramic + 4 Bitewings", "noteText": "Panoramic and 4 bitewing radiographs exposed and reviewed:" },
+        { "value": "fmx", "label": "Full mouth series (FMX)", "noteText": "Full mouth radiographic series (FMX) exposed and reviewed:" },
+        { "value": "bw_selective_pa", "label": "4 Bitewings + selective PAs", "noteText": "4 bitewings and selective periapical radiographs exposed and reviewed:" },
+        { "value": "existing_reviewed", "label": "Existing / transferred radiographs reviewed", "noteText": "Existing/transferred radiographs reviewed:" },
+        { "value": "none_declined", "label": "Deferred / declined", "noteText": "Radiographs deferred/declined by patient." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "radiograph_findings",
+      "section": "O — Objective",
+      "label": "Radiographic findings",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Normal crestal bone levels; no PARLs; 16 D radiolucency into outer dentin",
+      "visibleWhen": { "field": "radiographs", "op": "notEquals", "value": "none_declined" }
+    },
+    {
+      "kind": "field",
+      "id": "diagnostic_records",
+      "section": "O — Objective",
+      "label": "Photos / Digital scan",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "None", "noteText": "" },
+        { "value": "photos", "label": "Intra-oral photos", "noteText": "Intra-oral clinical photographs captured and reviewed." },
+        { "value": "scan", "label": "3D digital scan", "noteText": "3D intra-oral digital scan captured and reviewed." },
+        { "value": "photos_and_scan", "label": "Intra-oral photos + 3D scan", "noteText": "Intra-oral clinical photographs and 3D digital scan captured and reviewed." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "perio_dx",
+      "section": "A — Assessment",
+      "label": "Periodontal diagnosis (AAP)",
+      "questionType": "searchable_select",
+      "required": true,
+      "options": [
+        { "value": "periodontal_health", "label": "Clinical periodontal health", "noteText": "Clinical periodontal health" },
+        { "value": "gingivitis_plaque", "label": "Plaque-induced gingivitis", "noteText": "Plaque-induced gingivitis" },
+        { "value": "stage1_grade_a", "label": "Periodontitis — Stage I, Grade A", "noteText": "Periodontitis (Stage I, Grade A)" },
+        { "value": "stage1_grade_b", "label": "Periodontitis — Stage I, Grade B", "noteText": "Periodontitis (Stage I, Grade B)" },
+        { "value": "stage2_grade_a", "label": "Periodontitis — Stage II, Grade A", "noteText": "Periodontitis (Stage II, Grade A)" },
+        { "value": "stage2_grade_b", "label": "Periodontitis — Stage II, Grade B", "noteText": "Periodontitis (Stage II, Grade B)" },
+        { "value": "stage3_grade_b", "label": "Periodontitis — Stage III, Grade B", "noteText": "Periodontitis (Stage III, Grade B)" },
+        { "value": "stage3_grade_c", "label": "Periodontitis — Stage III, Grade C", "noteText": "Periodontitis (Stage III, Grade C)" },
+        { "value": "stage4_grade_c", "label": "Periodontitis — Stage IV, Grade C", "noteText": "Periodontitis (Stage IV, Grade C)" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "caries_risk",
+      "section": "A — Assessment",
+      "label": "Caries risk assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "low", "label": "Low caries risk", "noteText": "Low caries risk" },
+        { "value": "moderate", "label": "Moderate caries risk", "noteText": "Moderate caries risk" },
+        { "value": "high", "label": "High caries risk", "noteText": "High caries risk" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "soft_tissue_dx",
+      "section": "A — Assessment",
+      "label": "Soft tissue / pathology assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "wnl", "label": "WNL / No pathology", "noteText": "Oral soft tissues WNL" },
+        { "value": "lesion_monitor", "label": "Benign finding — monitor", "noteText": "Benign/reactive soft tissue finding — monitor" },
+        { "value": "pathology_refer", "label": "Suspicious lesion — refer/biopsy", "noteText": "Suspicious oral lesion — biopsy/specialist referral indicated" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "assessment_summary",
+      "section": "A — Assessment",
+      "label": "Additional diagnoses / restorative & prosthetic summary (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Multiple carious lesions; non-restorable 18/28/48; missing 36"
+    },
+    {
+      "kind": "field",
+      "id": "planned_tx_categories",
+      "section": "P — Plan",
+      "label": "Recommended treatments",
+      "questionType": "multi_select",
+      "required": true,
+      "options": [
+        { "value": "no_active_tx", "label": "No active dental treatment needed today", "noteText": "No active restorative/surgical treatment indicated" },
+        { "value": "extractions_os", "label": "Extractions / Oral surgery", "noteText": "Extractions / Oral surgery" },
+        { "value": "perio_tx", "label": "Periodontal evaluation / therapy", "noteText": "Periodontal therapy / referral" },
+        { "value": "endo", "label": "Endodontic therapy", "noteText": "Endodontic therapy" },
+        { "value": "restorative", "label": "Direct restorations", "noteText": "Direct restorations" },
+        { "value": "crowns_prostho", "label": "Crowns / Bridges", "noteText": "Crowns / Bridges" },
+        { "value": "implants", "label": "Dental implant evaluation / tx", "noteText": "Dental implants" },
+        { "value": "dentures", "label": "Complete / Partial Dentures", "noteText": "Complete / Partial Dentures" },
+        { "value": "occlusal_guard", "label": "Occlusal nightguard", "noteText": "Occlusal nightguard" },
+        { "value": "ortho", "label": "Orthodontic / Invisalign therapy", "noteText": "Orthodontic / aligner therapy" },
+        { "value": "referral", "label": "Specialist referral", "noteText": "Specialist referral" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tx_sequence",
+      "section": "P — Treatment Sequence",
+      "label": "Organize treatment sequence & teeth (FDI)",
+      "questionType": "tx_sequence",
+      "sourceField": "planned_tx_categories",
+      "required": true,
+      "visibleWhen": {
+        "field": "planned_tx_categories",
+        "op": "containsAny",
+        "value": [
+          "extractions_os",
+          "perio_tx",
+          "endo",
+          "restorative",
+          "crowns_prostho",
+          "implants",
+          "dentures",
+          "occlusal_guard",
+          "ortho",
+          "referral"
+        ]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "referral_details",
+      "section": "P — Plan",
+      "label": "Referral details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Referred to OMFS for 18/28/38/48 third molar evaluation",
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["referral"] }
+    },
+    {
+      "kind": "field",
+      "id": "rba_restorative",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Direct Restorations — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["restorative"] },
+      "options": [
+        {
+          "value": "standard_rest_rba",
+          "label": "Standard restorative RBA discussed",
+          "noteText": "Direct restorations (composite/amalgam/GIC) vs. indirect onlay/crown vs. delaying/no treatment discussed. Benefits: caries removal, structural restoration, and prevention of pulpal progression. Risks: post-op thermal/biting sensitivity, restoration wear/staining/fracture, recurrent caries, and potential need for RCT or crown if caries extends near pulp."
+        },
+        {
+          "value": "deep_rest_rba",
+          "label": "Deep caries RBA discussed (guarded pulp)",
+          "noteText": "Direct restoration vs. indirect crown vs. RCT/extraction discussed with guarded pulpal prognosis due to deep caries. Risks include pulp exposure, irreversible pulpitis, and potential need for RCT."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_endo",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Endodontic Therapy — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["endo"] },
+      "options": [
+        {
+          "value": "standard_endo_rba",
+          "label": "Standard RCT RBA discussed",
+          "noteText": "Endodontic therapy vs. extraction (with/without replacement) vs. no treatment discussed. Benefits: elimination of pulpal/periapical infection and retention of natural tooth. Risks: post-op flare-up/pain, separated instrument, perforation, missed/calcified canal, persistent pathology requiring retreatment/apicoectomy/extraction, and need for timely definitive crown/cuspal coverage."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_crowns",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Crowns / Bridges — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["crowns_prostho"] },
+      "options": [
+        {
+          "value": "standard_crown_rba",
+          "label": "Standard crown/bridge RBA discussed",
+          "noteText": "Crown/bridge options vs. large direct filling vs. extraction/no treatment discussed. Benefits: cuspal reinforcement against catastrophic fracture, restored occlusal function, and esthetics. Risks: irreversible tooth preparation, post-op sensitivity or need for RCT, provisional loosening, porcelain chipping/debonding, and recurrent margin caries."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_implants",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Dental Implants — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["implants"] },
+      "options": [
+        {
+          "value": "standard_implant_rba",
+          "label": "Standard dental implant RBA discussed",
+          "noteText": "Dental implant vs. fixed bridge vs. removable partial denture vs. no replacement discussed. Benefits: alveolar bone preservation, non-involvement of adjacent teeth, and fixed function. Risks: surgical bleeding/swelling/infection, nerve paresthesia or sinus involvement, need for bone grafting, failure to osseointegrate, peri-implantitis, and prosthetic component wear/screw loosening."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_dentures",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Complete / Partial Dentures — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["dentures"] },
+      "options": [
+        {
+          "value": "standard_denture_rba",
+          "label": "Standard complete/partial denture RBA discussed",
+          "noteText": "Complete/partial denture vs. implant-retained overdenture/fixed prosthesis vs. no replacement discussed. Benefits: restored chewing function, phonetics, facial support, and esthetics. Risks: adaptation period (speech/salivation/gagging), sore spots requiring adjustments, bone resorption requiring future relines, acrylic/clasp fracture, and abutment stress."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_extractions",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Extractions / Oral Surgery — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["extractions_os"] },
+      "options": [
+        {
+          "value": "standard_ext_rba",
+          "label": "Standard extraction / OS RBA discussed",
+          "noteText": "Extraction vs. tooth-saving alternatives (if restorable) vs. no treatment discussed, along with replacement options (implant, bridge, partial denture, or leaving space). Benefits: removal of non-restorable/impacted/infected tooth. Risks: bleeding, swelling, pain, infection, dry socket, damage to adjacent teeth/restorations, retained root tip, sinus communication (upper), and transient/permanent nerve paresthesia (lower)."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_perio",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Periodontal Therapy — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["perio_tx"] },
+      "options": [
+        {
+          "value": "standard_perio_rba",
+          "label": "Standard periodontal therapy RBA discussed",
+          "noteText": "Periodontal therapy vs. surgical perio vs. no treatment discussed. Benefits: reduction of inflammation, pocket depth, bacterial load, and progression of bone/tooth loss. Risks: transient thermal sensitivity, gingival recession/exposed roots, soreness/bleeding, and need for ongoing periodontal maintenance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_occlusal_guard",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Occlusal Nightguard — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["occlusal_guard"] },
+      "options": [
+        {
+          "value": "standard_ng_rba",
+          "label": "Standard nightguard RBA discussed",
+          "noteText": "Occlusal nightguard vs. no appliance discussed. Benefits: protection against attrition, tooth/restoration fracture, and TMD/muscle overload. Risks: initial adaptation/salivation changes, mild morning bite stiffness, and wear/replacement over time; requires nightly wear and cleaning."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_ortho",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Orthodontic / Aligner Therapy — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["ortho"] },
+      "options": [
+        {
+          "value": "standard_ortho_rba",
+          "label": "Standard orthodontic/aligner RBA discussed",
+          "noteText": "Orthodontic/aligner therapy vs. restorative camouflage vs. no treatment discussed. Benefits: improved alignment, occlusion, cleansability, and esthetics. Risks: root resorption, enamel decalcification if hygiene inadequate, gingival recession, relapse without lifelong retention, and transient tooth soreness."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_no_tx_risks",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Risks of declining / delaying treatment",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": {
+        "field": "planned_tx_categories",
+        "op": "containsAny",
+        "value": ["restorative", "endo", "crowns_prostho", "implants", "dentures", "extractions_os", "perio_tx"]
+      },
+      "options": [
+        {
+          "value": "reviewed",
+          "label": "Risks of delaying/no treatment reviewed",
+          "noteText": "Risks of delaying or declining treatment (progressive caries/bone loss, pain, acute infection/abscess, tooth fracture, or tooth loss) reviewed with patient."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tx_discussed",
+      "section": "P — Consent & Next Visit",
+      "label": "Treatment plan agreement & estimates",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "reviewed_agreed",
+          "label": "Findings, RBA & estimates reviewed; patient agreed",
+          "noteText": "All clinical and radiographic findings, diagnoses, estimated fees, and above risks, benefits, and alternatives reviewed with patient; questions answered and plan agreed upon."
+        },
+        {
+          "value": "written_tx_plan_given",
+          "label": "Written treatment plan & estimates provided; patient to review",
+          "noteText": "Clinical/radiographic findings, written treatment plan, estimates, and above risks, benefits, and alternatives reviewed; patient to review and confirm scheduling."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Consent & Next Visit",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "schedule_tx", "label": "Schedule planned treatment", "noteText": "Schedule planned treatment." },
+        { "value": "consult_followup", "label": "Consult / treatment plan follow-up", "noteText": "Consult / treatment plan follow-up." },
+        { "value": "prn_periodic", "label": "Periodic exam / PRN", "noteText": "Periodic exam / PRN." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Consent & Next Visit",
+      "label": "Additional encounter notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient tolerated exam and radiographs well; prior records requested"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Med Hx: {{med_hx}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "reviewed_nkda" }
+              },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "reviewed_significant" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "Dental Hx: {{dental_hx}}", "requireFields": ["dental_hx"] },
+              {
+                "text": "CC: {{chief_complaint}}",
+                "visibleWhen": { "field": "chief_complaint", "op": "equals", "value": "routine_establish" },
+                "requireFields": ["chief_complaint"]
+              },
+              {
+                "text": "CC: {{chief_complaint}} {{cc_details}}",
+                "visibleWhen": { "field": "chief_complaint", "op": "in", "value": ["specific_concern", "second_opinion"] },
+                "requireFields": ["cc_details"]
+              },
+              { "text": "Risk Factors: {{risk_factors | join:\", \"}}.", "requireFields": ["risk_factors"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "EOE: {{eoe}}", "visibleWhen": { "field": "eoe", "op": "equals", "value": "wnl" } },
+              {
+                "text": "EOE: {{eoe}} {{eoe_details}}",
+                "visibleWhen": { "field": "eoe", "op": "equals", "value": "abnormal" },
+                "requireFields": ["eoe_details"]
+              },
+              { "text": "IOE: {{ioe}}", "visibleWhen": { "field": "ioe", "op": "equals", "value": "wnl" } },
+              {
+                "text": "IOE: {{ioe}} {{ioe_details}}",
+                "visibleWhen": { "field": "ioe", "op": "equals", "value": "abnormal" },
+                "requireFields": ["ioe_details"]
+              },
+              { "text": "TMJ: {{tmj_status}}", "visibleWhen": { "field": "tmj_status", "op": "equals", "value": "wnl" } },
+              {
+                "text": "TMJ: {{tmj_status}} {{tmj_details}}",
+                "visibleWhen": { "field": "tmj_status", "op": "equals", "value": "findings" },
+                "requireFields": ["tmj_details"]
+              },
+              {
+                "text": "Occlusion: {{occlusion_class}}; Overbite: {{overbite_pct}}%; Overjet: {{overjet_mm}} mm.",
+                "requireFields": ["occlusion_class"]
+              },
+              { "text": "Occlusal Findings: {{occlusion_findings | join:\", \"}}.", "requireFields": ["occlusion_findings"] },
+              { "text": "Occlusal Notes: {{occlusion_notes}}", "requireFields": ["occlusion_notes"] },
+              {
+                "text": "Perio Screening: {{perio_screening}}",
+                "visibleWhen": { "field": "perio_screening", "op": "notEquals", "value": "perio_pocketing_bone_loss" },
+                "requireFields": ["perio_screening"]
+              },
+              {
+                "text": "Perio Screening: {{perio_screening}} {{perio_details}}",
+                "visibleWhen": { "field": "perio_screening", "op": "equals", "value": "perio_pocketing_bone_loss" },
+                "requireFields": ["perio_details"]
+              },
+              { "text": "Hard Tissue: {{hard_tissue_findings | join:\"; \"}}.", "requireFields": ["hard_tissue_findings"] },
+              { "text": "Dental Findings: {{hard_tissue_details}}", "requireFields": ["hard_tissue_details"] },
+              {
+                "text": "Radiographs: {{radiographs}}",
+                "visibleWhen": { "field": "radiographs", "op": "equals", "value": "none_declined" }
+              },
+              {
+                "text": "Radiographs: {{radiographs}} {{radiograph_findings}}",
+                "visibleWhen": { "field": "radiographs", "op": "notEquals", "value": "none_declined" },
+                "requireFields": ["radiographs", "radiograph_findings"]
+              },
+              {
+                "text": "Records: {{diagnostic_records}}",
+                "visibleWhen": { "field": "diagnostic_records", "op": "notEquals", "value": "none" },
+                "requireFields": ["diagnostic_records"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Perio Dx: {{perio_dx}}.", "requireFields": ["perio_dx"] },
+              { "text": "Risk / Soft Tissue: {{caries_risk}}; {{soft_tissue_dx}}.", "requireFields": ["caries_risk", "soft_tissue_dx"] },
+              { "text": "Summary / Restorative Dx: {{assessment_summary}}", "requireFields": ["assessment_summary"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Tx Plan: {{planned_tx_categories | join:\"; \"}}.",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["no_active_tx"] },
+                "requireFields": ["planned_tx_categories"]
+              },
+              {
+                "text": "Tx Plan Sequence:\n{{tx_sequence}}",
+                "visibleWhen": {
+                  "field": "planned_tx_categories",
+                  "op": "containsAny",
+                  "value": [
+                    "extractions_os",
+                    "perio_tx",
+                    "endo",
+                    "restorative",
+                    "crowns_prostho",
+                    "implants",
+                    "dentures",
+                    "occlusal_guard",
+                    "ortho",
+                    "referral"
+                  ]
+                },
+                "requireFields": ["tx_sequence"]
+              },
+              {
+                "text": "Referral: {{referral_details}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["referral"] },
+                "requireFields": ["referral_details"]
+              },
+              {
+                "text": "RBA (Restorative): {{rba_restorative}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["restorative"] },
+                "requireFields": ["rba_restorative"]
+              },
+              {
+                "text": "RBA (Endodontics): {{rba_endo}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["endo"] },
+                "requireFields": ["rba_endo"]
+              },
+              {
+                "text": "RBA (Crowns / Bridges): {{rba_crowns}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["crowns_prostho"] },
+                "requireFields": ["rba_crowns"]
+              },
+              {
+                "text": "RBA (Implants): {{rba_implants}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["implants"] },
+                "requireFields": ["rba_implants"]
+              },
+              {
+                "text": "RBA (Dentures): {{rba_dentures}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["dentures"] },
+                "requireFields": ["rba_dentures"]
+              },
+              {
+                "text": "RBA (Extractions / OS): {{rba_extractions}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["extractions_os"] },
+                "requireFields": ["rba_extractions"]
+              },
+              {
+                "text": "RBA (Periodontal Tx): {{rba_perio}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["perio_tx"] },
+                "requireFields": ["rba_perio"]
+              },
+              {
+                "text": "RBA (Nightguard): {{rba_occlusal_guard}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["occlusal_guard"] },
+                "requireFields": ["rba_occlusal_guard"]
+              },
+              {
+                "text": "RBA (Orthodontics): {{rba_ortho}}",
+                "visibleWhen": { "field": "planned_tx_categories", "op": "containsAny", "value": ["ortho"] },
+                "requireFields": ["rba_ortho"]
+              },
+              {
+                "text": "RBA (Delay / No Tx): {{rba_no_tx_risks}}",
+                "visibleWhen": {
+                  "field": "planned_tx_categories",
+                  "op": "containsAny",
+                  "value": ["restorative", "endo", "crowns_prostho", "implants", "dentures", "extractions_os", "perio_tx"]
+                },
+                "requireFields": ["rba_no_tx_risks"]
+              },
+              { "text": "Discussion & Consent: {{tx_discussed}}", "requireFields": ["tx_discussed"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

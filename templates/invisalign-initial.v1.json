@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "invisalign-initial",
+  "templateVersion": "1.0.0",
+  "name": "Invisalign — Initial Consult / Records / Delivery",
+  "shortCode": "INI",
+  "description": "SOAP note for Invisalign initial consultation & records (iTero scan, photos, OB/OJ, RBA) or initial aligner delivery (attachments, IPR, Tray #1).",
+  "presets": {
+    "standard": {
+      "label": "Standard Initial Consult & Records",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "visit_phase": "consult_records",
+        "prior_ortho_hx": "none",
+        "ortho_clearance": "cleared_healthy",
+        "occlusion_class": "class_i",
+        "overbite_pct": 20,
+        "overjet_mm": 2,
+        "attachments_status": "bonded_template",
+        "ipr_performed": "none",
+        "starting_tray_fit": "passive_good_fit",
+        "case_complexity": "moderate",
+        "rba_invisalign": "standard_invisalign_rba",
+        "consent_obtained": "written_verbal_verified",
+        "wear_schedule": "7_days",
+        "plan_next_step": "clincheck_review",
+        "post_op": "consult_instructions"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "Reviewed — No changes / NKDA", "noteText": "Reviewed, no changes; NKDA." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., NKDA; no bisphosphonates or bone metabolism medications",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "visit_phase",
+      "section": "S — Subjective",
+      "label": "Invisalign initial visit phase",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "consult_records",
+          "label": "Initial Consult & Records (iTero Scan + Photos + Exam)",
+          "noteText": "Patient presents for Invisalign clear aligner consultation and orthodontic records."
+        },
+        {
+          "value": "initial_delivery",
+          "label": "Initial Aligner Delivery (Attachments / IPR / Tray #1)",
+          "noteText": "Patient presents for initial Invisalign aligner delivery, attachment bonding, and wear instructions."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "chief_concern",
+      "section": "S — Subjective",
+      "label": "Patient orthodontic goals / concerns",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        { "value": "crowding", "label": "Crowding", "noteText": "anterior/arch crowding" },
+        { "value": "spacing", "label": "Spacing / diastema", "noteText": "spacing/diastema" },
+        { "value": "deep_bite", "label": "Deep bite", "noteText": "deep overbite" },
+        { "value": "open_bite", "label": "Open bite", "noteText": "anterior open bite" },
+        { "value": "crossbite", "label": "Crossbite", "noteText": "crossbite" },
+        { "value": "relapse", "label": "Post-ortho relapse", "noteText": "orthodontic relapse" },
+        { "value": "esthetic_alignment", "label": "Overall smile alignment", "noteText": "esthetic alignment" },
+        { "value": "functional_bite", "label": "Bite / functional improvement", "noteText": "occlusal/functional improvement" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "prior_ortho_hx",
+      "section": "S — Subjective",
+      "label": "Prior orthodontic history",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        { "value": "none", "label": "No prior orthodontics", "noteText": "No history of prior orthodontic treatment." },
+        { "value": "braces_relapse", "label": "Prior braces — relapse / stopped retainer", "noteText": "History of prior fixed orthodontics with subsequent relapse." },
+        { "value": "aligners_prior", "label": "Prior clear aligner therapy", "noteText": "History of prior clear aligner therapy." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "cc_notes",
+      "section": "S — Subjective",
+      "label": "Additional subjective notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Motivated for aligners; wants upper/lower alignment prior to veneers"
+    },
+    {
+      "kind": "field",
+      "id": "ortho_clearance",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Restorative & periodontal clearance",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        {
+          "value": "cleared_healthy",
+          "label": "Dentition & periodontium healthy — Cleared for ortho",
+          "noteText": "Dentition and periodontium healthy; no active caries or uncontrolled periodontal disease; cleared for orthodontic tooth movement."
+        },
+        {
+          "value": "cleared_pending_tx",
+          "label": "Needs hygiene / restorative clearance prior to start",
+          "noteText": "Pre-orthodontic hygiene/restorative treatment required prior to aligner bonding."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "occlusion_class",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Angle molar / canine classification",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        { "value": "class_i", "label": "Class I", "noteText": "Class I" },
+        { "value": "class_ii_div1", "label": "Class II Div 1", "noteText": "Class II Div 1" },
+        { "value": "class_ii_div2", "label": "Class II Div 2", "noteText": "Class II Div 2" },
+        { "value": "class_iii", "label": "Class III", "noteText": "Class III" },
+        { "value": "asymmetric", "label": "Asymmetric (specify in notes)", "noteText": "Asymmetric molar/canine relationship" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "overbite_pct",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Overbite (%)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": -50,
+      "max": 100,
+      "step": 5,
+      "defaultValue": 20,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" }
+    },
+    {
+      "kind": "field",
+      "id": "overjet_mm",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Overjet (mm)",
+      "questionType": "number_stepper",
+      "required": true,
+      "min": -10,
+      "max": 15,
+      "step": 0.5,
+      "defaultValue": 2,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" }
+    },
+    {
+      "kind": "field",
+      "id": "malocclusion_findings",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Clinical orthodontic findings",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        { "value": "crowding_upper", "label": "Maxillary crowding", "noteText": "maxillary crowding" },
+        { "value": "crowding_lower", "label": "Mandibular crowding", "noteText": "mandibular crowding" },
+        { "value": "spacing", "label": "Generalized / localized spacing", "noteText": "spacing/diastema" },
+        { "value": "ant_crossbite", "label": "Anterior crossbite", "noteText": "anterior crossbite" },
+        { "value": "post_crossbite", "label": "Posterior crossbite", "noteText": "posterior crossbite" },
+        { "value": "deep_bite", "label": "Increased overbite / deep bite", "noteText": "increased overbite" },
+        { "value": "open_bite", "label": "Anterior open bite", "noteText": "anterior open bite" },
+        { "value": "midline_shift", "label": "Midline discrepancy", "noteText": "midline discrepancy" },
+        { "value": "narrow_arches", "label": "Narrow arches / buccal corridor", "noteText": "constricted arch form" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "malocclusion_notes",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Specific ortho / TMJ findings (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., TMJ asymptomatic; lower midline 2mm right; rotated 12, 22",
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" }
+    },
+    {
+      "kind": "field",
+      "id": "records_captured",
+      "section": "O — Objective (Consult & Records)",
+      "label": "Diagnostic orthodontic records captured",
+      "questionType": "multi_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        { "value": "itero_scan", "label": "iTero 3D intra-oral scan", "noteText": "iTero 3D intra-oral scan" },
+        { "value": "io_photos", "label": "Intra-oral ortho photos (5 views)", "noteText": "intra-oral ortho photos" },
+        { "value": "eo_photos", "label": "Extra-oral facial photos (3 views)", "noteText": "extra-oral facial photos" },
+        { "value": "pan_radiograph", "label": "Panoramic radiograph reviewed", "noteText": "panoramic radiograph reviewed (root/bone morphology WNL)" },
+        { "value": "ceph_radiograph", "label": "Cephalometric radiograph", "noteText": "cephalometric radiograph" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "attachments_status",
+      "section": "O / P — Initial Aligner Delivery",
+      "label": "Composite attachments placed",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+      "options": [
+        {
+          "value": "bonded_template",
+          "label": "Attachments bonded via Invisalign template",
+          "noteText": "Teeth isolated, etched (37% H3PO4), rinsed, dried, and bonded w/ universal adhesive; composite attachments placed using Invisalign attachment template, light-cured, and flash removed."
+        },
+        {
+          "value": "none_tray1_no_att",
+          "label": "None placed today (bonded at later stage)",
+          "noteText": "No attachments scheduled for Stage 1."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "attachments_teeth",
+      "section": "O / P — Initial Aligner Delivery",
+      "label": "Attachment teeth & composite shade (FDI)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 14, 13, 12, 22, 23, 24, 34, 33, 43, 44 (Shade A2)",
+      "visibleWhen": {
+        "and": [
+          { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+          { "field": "attachments_status", "op": "notEquals", "value": "none_tray1_no_att" }
+        ]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "ipr_performed",
+      "section": "O / P — Initial Aligner Delivery",
+      "label": "Interproximal reduction (IPR) today",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+      "options": [
+        { "value": "none", "label": "None scheduled today", "noteText": "No IPR performed today." },
+        { "value": "performed", "label": "IPR performed today (specify)", "noteText": "IPR performed:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "ipr_details",
+      "section": "O / P — Initial Aligner Delivery",
+      "label": "IPR sites & amounts (FDI, mm)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 42-41 (0.2mm), 41-31 (0.3mm), 31-32 (0.2mm) verified w/ IPR gauge; polished & topical fluoride applied",
+      "visibleWhen": {
+        "and": [
+          { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+          { "field": "ipr_performed", "op": "equals", "value": "performed" }
+        ]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "starting_tray_fit",
+      "section": "O / P — Initial Aligner Delivery",
+      "label": "Aligner #1 try-in & fit",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+      "options": [
+        { "value": "passive_good_fit", "label": "Good seating; no gingival impingement", "noteText": "Upper and lower Aligner #1 seated fully with good retention and no gingival impingement." },
+        { "value": "tight_chewies_given", "label": "Snug fit over attachments; Chewies demonstrated", "noteText": "Aligner #1 seated snugly over attachments; Chewie seating demonstrated and verified with patient." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "case_complexity",
+      "section": "A — Assessment",
+      "label": "Invisalign case classification",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "mild_express", "label": "Mild malocclusion (Invisalign Express / Lite)", "noteText": "Mild malocclusion — clear aligner candidate (Lite/Express)" },
+        { "value": "moderate", "label": "Moderate malocclusion (Invisalign Moderate / Comprehensive)", "noteText": "Moderate malocclusion — clear aligner candidate (Moderate/Comprehensive)" },
+        { "value": "comprehensive", "label": "Complex / Comprehensive malocclusion", "noteText": "Complex/comprehensive malocclusion — Invisalign Comprehensive" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "assessment_notes",
+      "section": "A — Assessment",
+      "label": "Assessment summary / ClinCheck notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., ~20 stages planned; mild lower IPR + arch expansion"
+    },
+    {
+      "kind": "field",
+      "id": "trays_dispensed",
+      "section": "P — Plan & RBA",
+      "label": "Aligners dispensed today",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Upper & Lower Aligners #1–4 of 22 + Chewies + case",
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" }
+    },
+    {
+      "kind": "field",
+      "id": "wear_schedule",
+      "section": "P — Plan & RBA",
+      "label": "Aligner change interval",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+      "options": [
+        { "value": "7_days", "label": "Every 7 days (20–22 hrs/day)", "noteText": "Change aligners every 7 days (wear 20–22 hrs/day)." },
+        { "value": "10_days", "label": "Every 10 days (20–22 hrs/day)", "noteText": "Change aligners every 10 days (wear 20–22 hrs/day)." },
+        { "value": "14_days", "label": "Every 14 days (20–22 hrs/day)", "noteText": "Change aligners every 14 days (wear 20–22 hrs/day)." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_invisalign",
+      "section": "P — Plan & RBA",
+      "label": "Invisalign — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+      "options": [
+        {
+          "value": "standard_invisalign_rba",
+          "label": "Standard Invisalign RBA discussed",
+          "noteText": "Invisalign clear aligners vs. fixed brackets/braces vs. restorative camouflage vs. no treatment discussed. Benefits: improved alignment, occlusal balance, cleansability, and esthetics. Risks: root resorption, enamel decalcification/caries if hygiene is inadequate, gingival recession/black triangles, tooth soreness, IPR sensitivity, attachment visibility/debonding, need for refinement aligners, orthodontic relapse without lifelong retention, and strict 20–22 hrs/day wear compliance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "consent_obtained",
+      "section": "P — Plan & RBA",
+      "label": "Informed consent",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "written_verbal_verified",
+          "label": "Written + verbal Invisalign consent obtained & verified",
+          "noteText": "Orthodontic findings, treatment expectations, fees, and risks, benefits, and alternatives reviewed; written and verbal informed consent obtained and verified."
+        },
+        {
+          "value": "verbal_verified",
+          "label": "Verbal consent verified (prior written consent on file)",
+          "noteText": "Treatment plan, compliance expectations, and risks/benefits reviewed; verbal consent verified with patient."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "plan_next_step",
+      "section": "P — Plan & RBA",
+      "label": "Next visit / Action plan",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "clincheck_review", "label": "ClinCheck setup review / approval", "noteText": "ClinCheck digital simulation to be prepared and reviewed prior to aligner fabrication." },
+        { "value": "order_aligners", "label": "ClinCheck approved — order aligners (deliver in 3–4 wks)", "noteText": "ClinCheck approved and aligners ordered; schedule initial delivery & bonding in ~3–4 weeks." },
+        { "value": "monthly_followup_4wk", "label": "Return in 4 weeks (monthly progress check)", "noteText": "Return in 4 weeks for Invisalign progress check, tracking verification, and next aligner set." },
+        { "value": "monthly_followup_6_8wk", "label": "Return in 6–8 weeks (progress check)", "noteText": "Return in 6–8 weeks for Invisalign progress check and next aligner set." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "post_op",
+      "section": "P — Plan & RBA",
+      "label": "Instructions given",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "consult_instructions",
+          "label": "Consult / compliance & pre-ortho instructions",
+          "noteText": "Reviewed 20–22 hrs/day wear commitment, expected timeline, and any pre-orthodontic hygiene/restorative requirements."
+        },
+        {
+          "value": "delivery_instructions",
+          "label": "Initial delivery wear, hygiene & Chewie instructions",
+          "noteText": "Reviewed 20–22 hrs/day wear, removing aligners for meals and anything other than cool water, Chewie seating x 10–15 min/day, aligner cleaning, brushing/flossing after meals, and keeping previous tray as backup; advised to call clinic if an attachment debonds or tray cracks."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Plan & RBA",
+      "label": "Additional notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient demonstrated insertion and removal independently"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "CC: {{visit_phase}}", "requireFields": ["visit_phase"] },
+              {
+                "text": "Ortho Goals: {{chief_concern | join:\", \"}}.",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["chief_concern"]
+              },
+              {
+                "text": "Ortho Hx: {{prior_ortho_hx}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["prior_ortho_hx"]
+              },
+              { "text": "Note: {{cc_notes}}", "requireFields": ["cc_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Clearance: {{ortho_clearance}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["ortho_clearance"]
+              },
+              {
+                "text": "Occlusion: {{occlusion_class}}; Overbite: {{overbite_pct}}%; Overjet: {{overjet_mm}} mm.",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["occlusion_class"]
+              },
+              {
+                "text": "Ortho Findings: {{malocclusion_findings | join:\", \"}}.",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["malocclusion_findings"]
+              },
+              {
+                "text": "Additional Findings: {{malocclusion_notes}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["malocclusion_notes"]
+              },
+              {
+                "text": "Records: {{records_captured | join:\", \"}}.",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["records_captured"]
+              },
+              {
+                "text": "Attachments: {{attachments_status}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                "requireFields": ["attachments_status"]
+              },
+              {
+                "text": "Bonded Teeth: {{attachments_teeth}}",
+                "visibleWhen": {
+                  "and": [
+                    { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                    { "field": "attachments_status", "op": "notEquals", "value": "none_tray1_no_att" }
+                  ]
+                },
+                "requireFields": ["attachments_teeth"]
+              },
+              {
+                "text": "IPR: {{ipr_performed}}",
+                "visibleWhen": {
+                  "and": [
+                    { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                    { "field": "ipr_performed", "op": "equals", "value": "none" }
+                  ]
+                }
+              },
+              {
+                "text": "IPR: {{ipr_performed}} {{ipr_details}}",
+                "visibleWhen": {
+                  "and": [
+                    { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                    { "field": "ipr_performed", "op": "equals", "value": "performed" }
+                  ]
+                },
+                "requireFields": ["ipr_details"]
+              },
+              {
+                "text": "Initial Fit: {{starting_tray_fit}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                "requireFields": ["starting_tray_fit"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Assessment: {{case_complexity}}.", "requireFields": ["case_complexity"] },
+              { "text": "Summary: {{assessment_notes}}", "requireFields": ["assessment_notes"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Aligners Dispensed: {{trays_dispensed}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                "requireFields": ["trays_dispensed"]
+              },
+              {
+                "text": "Wear Protocol: {{wear_schedule}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "initial_delivery" },
+                "requireFields": ["wear_schedule"]
+              },
+              {
+                "text": "RBA (Invisalign): {{rba_invisalign}}",
+                "visibleWhen": { "field": "visit_phase", "op": "equals", "value": "consult_records" },
+                "requireFields": ["rba_invisalign"]
+              },
+              { "text": "Consent: {{consent_obtained}}", "requireFields": ["consent_obtained"] },
+              { "text": "Instructions: {{post_op}}", "requireFields": ["post_op"] },
+              { "text": "NV: {{plan_next_step}}", "requireFields": ["plan_next_step"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

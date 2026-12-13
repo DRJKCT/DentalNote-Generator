@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "invisalign-followup",
+  "templateVersion": "1.0.0",
+  "name": "Invisalign — Monthly Follow-Up",
+  "shortCode": "INF",
+  "description": "SOAP note for routine 4–8 week Invisalign progress checks: compliance, tracking verification, attachment maintenance, IPR, tray advancement, refinement, and retention.",
+  "presets": {
+    "standard": {
+      "label": "Standard On-Track Progress Check",
+      "hotkey": "F2",
+      "encounterDefaults": {
+        "med_hx": "no_changes",
+        "compliance_wear": "excellent_20_22h",
+        "patient_concerns": "none_comfortable",
+        "tracking_fit": "tracking_well",
+        "attachments_check": "all_intact",
+        "oral_hygiene_gingiva": "good_healthy",
+        "ipr_performed": "none_indicated",
+        "refinement_scan": "none",
+        "progress_assessment": "on_track",
+        "wear_interval": "7_days",
+        "rba_refinement": "standard_refinement_rba",
+        "rba_retention": "standard_retention_rba",
+        "instructions": "standard_followup",
+        "next_visit": "4_weeks"
+      }
+    }
+  },
+  "steps": [
+    {
+      "kind": "field",
+      "id": "med_hx",
+      "section": "S — Subjective",
+      "label": "Medical history review",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "no_changes", "label": "No changes", "noteText": "Reviewed, no changes." },
+        { "value": "updated", "label": "Updated (specify)", "noteText": "Reviewed and updated:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "med_hx_details",
+      "section": "S — Subjective",
+      "label": "Medical history update details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., NKDA; no medication changes",
+      "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" }
+    },
+    {
+      "kind": "field",
+      "id": "current_tray",
+      "section": "S — Subjective",
+      "label": "Current aligner stage (U/L)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., #8 of 22 (U/L)"
+    },
+    {
+      "kind": "field",
+      "id": "compliance_wear",
+      "section": "S — Subjective",
+      "label": "Patient wear compliance",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "excellent_20_22h", "label": "Excellent (20–22 hrs/day)", "noteText": "Patient reports consistent wear of 20–22 hrs/day." },
+        { "value": "moderate_16_19h", "label": "Moderate (16–19 hrs/day)", "noteText": "Patient reports moderate wear of ~16–19 hrs/day." },
+        { "value": "poor_under_16h", "label": "Inconsistent (<16 hrs/day)", "noteText": "Patient reports inconsistent aligner wear (<16 hrs/day)." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "patient_concerns",
+      "section": "S — Subjective",
+      "label": "Patient concerns / comfort",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none_comfortable", "label": "Comfortable — no concerns", "noteText": "Aligners comfortable; no pain, sensitivity, or loose attachments reported." },
+        { "value": "mild_tightness_normal", "label": "Mild expected tightness on new trays", "noteText": "Reports expected mild pressure/tightness for 1–2 days with new trays; otherwise comfortable." },
+        { "value": "attachment_lost", "label": "Reports missing / loose attachment (specify)", "noteText": "Patient reports lost/loose attachment:" },
+        { "value": "sharp_edge_rubbing", "label": "Tray irritation / sharp edge (specify)", "noteText": "Patient reports localized tray irritation:" },
+        { "value": "poor_fit_concern", "label": "Reports tray not seating fully (specify)", "noteText": "Patient reports seating/fit issue:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "concern_details",
+      "section": "S — Subjective",
+      "label": "Concern details",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Attachment came off upper right canine 13 two days ago",
+      "visibleWhen": {
+        "field": "patient_concerns",
+        "op": "in",
+        "value": ["attachment_lost", "sharp_edge_rubbing", "poor_fit_concern"]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "tracking_fit",
+      "section": "O — Objective",
+      "label": "Aligner seating & ClinCheck tracking",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "tracking_well",
+          "label": "Tracking well — Full passive seat, no air gaps",
+          "noteText": "Current aligners seat fully with no incisal/occlusal air gaps; tooth movement tracking accurately per ClinCheck."
+        },
+        {
+          "value": "minor_lag",
+          "label": "Minor tracking lag / small halo (specify)",
+          "noteText": "Minor tracking lag / incisal air gap noted:"
+        },
+        {
+          "value": "not_tracking_rescan",
+          "label": "Significant lag — Not tracking (rescan indicated)",
+          "noteText": "Significant tracking discrepancy noted; aligners not seating fully:"
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "tracking_details",
+      "section": "O — Objective",
+      "label": "Tracking lag details (FDI)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 12 and 22 showing ~1mm incisal halo",
+      "visibleWhen": {
+        "field": "tracking_fit",
+        "op": "in",
+        "value": ["minor_lag", "not_tracking_rescan"]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "attachments_check",
+      "section": "O — Objective",
+      "label": "Attachments status",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "all_intact", "label": "All attachments present & intact", "noteText": "All bonded attachments verified present and intact." },
+        { "value": "debonded_rebonded", "label": "Debonded attachment(s) rebonded today (specify)", "noteText": "Debonded attachment(s) replaced/rebonded using template:" },
+        { "value": "debonded_not_needed", "label": "Debonded attachment — not needed / monitoring", "noteText": "Missing attachment noted; not affecting current movement:" },
+        { "value": "removed_stage_complete", "label": "Attachments removed & polished (stage complete)", "noteText": "All composite attachments removed w/ finishing bur and enamel polished smoothly." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "attachments_rebond_details",
+      "section": "O — Objective",
+      "label": "Attachment tooth / details (FDI)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 13 facial attachment etched, bonded, and cured w/ A2 composite",
+      "visibleWhen": {
+        "field": "attachments_check",
+        "op": "in",
+        "value": ["debonded_rebonded", "debonded_not_needed"]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "oral_hygiene_gingiva",
+      "section": "O — Objective",
+      "label": "Oral hygiene & gingival health",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "good_healthy", "label": "Good hygiene — Gingiva healthy, no decalcification", "noteText": "Oral hygiene good; gingiva healthy with no white-spot lesions or caries." },
+        { "value": "plaque_gingivitis_ohi", "label": "Mild plaque / gingivitis — OHI reinforced", "noteText": "Mild plaque accumulation and localized marginal erythema noted; OHI reinforced." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "ipr_performed",
+      "section": "O — Objective",
+      "label": "IPR performed today",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none_indicated", "label": "None indicated today", "noteText": "No IPR indicated at this stage." },
+        { "value": "performed_today", "label": "IPR performed today (specify)", "noteText": "IPR performed and verified w/ gauge:" }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "ipr_details",
+      "section": "O — Objective",
+      "label": "IPR sites & amounts (FDI, mm)",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., 32-31 (0.2mm), 31-41 (0.3mm), 41-42 (0.2mm); polished & fluoride applied",
+      "visibleWhen": { "field": "ipr_performed", "op": "equals", "value": "performed_today" }
+    },
+    {
+      "kind": "field",
+      "id": "refinement_scan",
+      "section": "O — Objective",
+      "label": "iTero scan / records today",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "none", "label": "None", "noteText": "" },
+        { "value": "itero_refinement", "label": "iTero refinement / mid-course scan captured", "noteText": "iTero 3D scan and ortho photos captured for Invisalign refinement aligners." },
+        { "value": "itero_retainer", "label": "iTero final scan for retainers", "noteText": "iTero 3D scan and final ortho photos captured for Vivera / Essix retainers." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "progress_assessment",
+      "section": "A — Assessment",
+      "label": "Progress assessment",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "on_track", "label": "On track — Progressing per ClinCheck", "noteText": "Orthodontic movement progressing on schedule per ClinCheck." },
+        { "value": "lagging_extend_chewies", "label": "Mild tracking lag — Extend wear & Chewies", "noteText": "Mild tracking lag noted; extended tray wear and targeted Chewie use indicated." },
+        { "value": "refinement_needed", "label": "Refinement / mid-course correction indicated", "noteText": "Additional refinement stages indicated to optimize final alignment/occlusion." },
+        { "value": "ready_for_retention", "label": "Alignment goals achieved — Ready for retention", "noteText": "Active alignment goals achieved; ready for retention phase." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "trays_dispensed",
+      "section": "P — Plan",
+      "label": "Next aligners dispensed",
+      "questionType": "text",
+      "required": true,
+      "placeholder": "e.g., Upper & Lower Aligners #9–12 of 22",
+      "visibleWhen": {
+        "field": "progress_assessment",
+        "op": "in",
+        "value": ["on_track", "lagging_extend_chewies"]
+      }
+    },
+    {
+      "kind": "field",
+      "id": "wear_interval",
+      "section": "P — Plan",
+      "label": "Wear schedule / tray advance interval",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "7_days", "label": "Advance every 7 days (20–22 hrs/day)", "noteText": "Advance aligners every 7 days (20–22 hrs/day)." },
+        { "value": "10_days", "label": "Advance every 10 days (20–22 hrs/day)", "noteText": "Advance aligners every 10 days (20–22 hrs/day)." },
+        { "value": "14_days", "label": "Advance every 14 days (20–22 hrs/day)", "noteText": "Advance aligners every 14 days (20–22 hrs/day)." },
+        { "value": "hold_current_tray", "label": "Hold current tray (passive until refinement)", "noteText": "Wear current aligner as holding tray until refinement aligners arrive." },
+        { "value": "retainer_wear", "label": "Retainer wear protocol", "noteText": "Transition to retention protocol upon retainer delivery." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_refinement",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Refinement — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "progress_assessment", "op": "equals", "value": "refinement_needed" },
+      "options": [
+        {
+          "value": "standard_refinement_rba",
+          "label": "Standard refinement RBA discussed",
+          "noteText": "Refinement aligners vs. accepting current tooth position discussed. Benefits: optimizing final alignment and bite contacts. Risks: extended treatment duration, potential attachment updates or minor IPR, and ongoing 20–22 hrs/day wear compliance."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "rba_retention",
+      "section": "P — Risks, Benefits & Alternatives",
+      "label": "Retention — Risks, benefits & alternatives",
+      "questionType": "single_select",
+      "required": true,
+      "visibleWhen": { "field": "progress_assessment", "op": "equals", "value": "ready_for_retention" },
+      "options": [
+        {
+          "value": "standard_retention_rba",
+          "label": "Standard retention RBA discussed",
+          "noteText": "Removable clear retainers (Vivera/Essix) vs. bonded lingual wire vs. combination discussed. Benefits: long-term stability of achieved alignment. Risks: orthodontic relapse if retainers are not worn consistently lifelong, retainer wear/fracture requiring future replacement, and plaque accumulation around bonded wires if hygiene is inadequate."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "instructions",
+      "section": "P — Plan",
+      "label": "Patient instructions",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        {
+          "value": "standard_followup",
+          "label": "Standard follow-up wear, hygiene & Chewie instructions",
+          "noteText": "Reinforced 20–22 hrs/day wear, daily Chewies x 10–15 min, brushing/flossing after meals, and keeping previous aligner as backup; advised to call if attachment debonds or tray stops seating."
+        },
+        {
+          "value": "lag_chewies_extend",
+          "label": "Extended wear + targeted Chewie seating instructions",
+          "noteText": "Reinforced strict 22 hrs/day wear and targeted Chewie biting on lagging teeth prior to advancing to next aligner."
+        },
+        {
+          "value": "refinement_hold",
+          "label": "Passive holding tray instructions pending refinement",
+          "noteText": "Advised to wear current aligner consistently as a passive holding tray until refinement aligners arrive."
+        },
+        {
+          "value": "retention_instructions",
+          "label": "Retainer transition & lifelong retention instructions",
+          "noteText": "Reviewed retainer wear schedule, cleaning care, and importance of lifelong nightly retention."
+        }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "next_visit",
+      "section": "P — Plan",
+      "label": "Next visit (NV)",
+      "questionType": "single_select",
+      "required": true,
+      "options": [
+        { "value": "4_weeks", "label": "4 weeks — Progress check", "noteText": "4 weeks for Invisalign progress check." },
+        { "value": "6_weeks", "label": "6 weeks — Progress check", "noteText": "6 weeks for Invisalign progress check." },
+        { "value": "8_weeks", "label": "8 weeks — Progress check", "noteText": "8 weeks for Invisalign progress check." },
+        { "value": "refinement_delivery", "label": "3–4 weeks — Refinement delivery", "noteText": "3–4 weeks for refinement aligner delivery & attachment updates." },
+        { "value": "retainer_delivery", "label": "2–3 weeks — Retainer delivery", "noteText": "2–3 weeks for retainer delivery & final records." }
+      ]
+    },
+    {
+      "kind": "field",
+      "id": "additional_notes",
+      "section": "P — Plan",
+      "label": "Additional notes (optional)",
+      "questionType": "text",
+      "required": false,
+      "placeholder": "e.g., Patient happy with progress"
+    }
+  ],
+  "noteTemplate": {
+    "sections": [
+      {
+        "id": "subjective",
+        "title": "S:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Med Hx: {{med_hx}}", "visibleWhen": { "field": "med_hx", "op": "equals", "value": "no_changes" } },
+              {
+                "text": "Med Hx: {{med_hx}} {{med_hx_details}}",
+                "visibleWhen": { "field": "med_hx", "op": "equals", "value": "updated" },
+                "requireFields": ["med_hx_details"]
+              },
+              { "text": "Current Stage: Invisalign Aligner {{current_tray}}.", "requireFields": ["current_tray"] },
+              { "text": "Compliance: {{compliance_wear}}", "requireFields": ["compliance_wear"] },
+              {
+                "text": "Concerns: {{patient_concerns}}",
+                "visibleWhen": { "field": "patient_concerns", "op": "in", "value": ["none_comfortable", "mild_tightness_normal"] }
+              },
+              {
+                "text": "Concerns: {{patient_concerns}} {{concern_details}}",
+                "visibleWhen": { "field": "patient_concerns", "op": "in", "value": ["attachment_lost", "sharp_edge_rubbing", "poor_fit_concern"] },
+                "requireFields": ["concern_details"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "objective",
+        "title": "O:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Tracking: {{tracking_fit}}",
+                "visibleWhen": { "field": "tracking_fit", "op": "equals", "value": "tracking_well" }
+              },
+              {
+                "text": "Tracking: {{tracking_fit}} {{tracking_details}}",
+                "visibleWhen": { "field": "tracking_fit", "op": "in", "value": ["minor_lag", "not_tracking_rescan"] },
+                "requireFields": ["tracking_details"]
+              },
+              {
+                "text": "Attachments: {{attachments_check}}",
+                "visibleWhen": { "field": "attachments_check", "op": "in", "value": ["all_intact", "removed_stage_complete"] }
+              },
+              {
+                "text": "Attachments: {{attachments_check}} {{attachments_rebond_details}}",
+                "visibleWhen": { "field": "attachments_check", "op": "in", "value": ["debonded_rebonded", "debonded_not_needed"] },
+                "requireFields": ["attachments_rebond_details"]
+              },
+              { "text": "Oral Hygiene / Gingiva: {{oral_hygiene_gingiva}}", "requireFields": ["oral_hygiene_gingiva"] },
+              {
+                "text": "IPR: {{ipr_performed}}",
+                "visibleWhen": { "field": "ipr_performed", "op": "equals", "value": "none_indicated" }
+              },
+              {
+                "text": "IPR: {{ipr_performed}} {{ipr_details}}",
+                "visibleWhen": { "field": "ipr_performed", "op": "equals", "value": "performed_today" },
+                "requireFields": ["ipr_details"]
+              },
+              {
+                "text": "Scan: {{refinement_scan}}",
+                "visibleWhen": { "field": "refinement_scan", "op": "notEquals", "value": "none" },
+                "requireFields": ["refinement_scan"]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assessment",
+        "title": "A:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              { "text": "Progress: {{progress_assessment}}", "requireFields": ["progress_assessment"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "title": "P:",
+        "blocks": [
+          {
+            "kind": "lines",
+            "lines": [
+              {
+                "text": "Aligners Dispensed: {{trays_dispensed}}",
+                "visibleWhen": { "field": "progress_assessment", "op": "in", "value": ["on_track", "lagging_extend_chewies"] },
+                "requireFields": ["trays_dispensed"]
+              },
+              { "text": "Schedule: {{wear_interval}}", "requireFields": ["wear_interval"] },
+              {
+                "text": "RBA (Refinement): {{rba_refinement}}",
+                "visibleWhen": { "field": "progress_assessment", "op": "equals", "value": "refinement_needed" },
+                "requireFields": ["rba_refinement"]
+              },
+              {
+                "text": "RBA (Retention): {{rba_retention}}",
+                "visibleWhen": { "field": "progress_assessment", "op": "equals", "value": "ready_for_retention" },
+                "requireFields": ["rba_retention"]
+              },
+              { "text": "Instructions: {{instructions}}", "requireFields": ["instructions"] },
+              { "text": "NV: {{next_visit}}", "requireFields": ["next_visit"] },
+              { "text": "Notes: {{additional_notes}}", "requireFields": ["additional_notes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
