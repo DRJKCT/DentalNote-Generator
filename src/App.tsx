@@ -18,14 +18,16 @@ import {
   syncAddOnFromPrimary,
 } from './core/composer';
 import { validateTemplate } from './core/validator';
+import { generateAbeldentCodes } from './core/abeldentCoder';
 import { AnswerValue, EncounterTemplate, WorkflowNode } from './core/types';
 import { AsclepiusBackdrop } from './components/AsclepiusBackdrop';
 import { TxSequenceEditor } from './components/TxSequenceEditor';
+import { QuickCodePanel } from './components/QuickCodePanel';
 
 import restoFallback from '../templates/direct-restoration.v1.json';
 import emergencyFallback from '../templates/emergency-exam.v1.json';
 
-type Screen = 'launcher' | 'workflow' | 'review';
+type Screen = 'launcher' | 'workflow' | 'review' | 'quickcode';
 type EncounterPart = 'primary' | 'addOn';
 
 interface UnifiedNavItem {
@@ -135,6 +137,7 @@ export function App() {
   const [editedNote, setEditedNote] = useState('');
   const [noteDirty, setNoteDirty] = useState(false);
   const [copiedFlash, setCopiedFlash] = useState(false);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const launcherInputRef = useRef<HTMLInputElement>(null);
   const questionInputRef = useRef<HTMLInputElement>(null);
@@ -294,6 +297,10 @@ export function App() {
   const generatedNote = useMemo(() => {
     if (!session) return '';
     return renderSessionSoapNote(session);
+  }, [session]);
+
+  const abeldentResult = useMemo(() => {
+    return generateAbeldentCodes(session);
   }, [session]);
 
   const missingRequired = useMemo(() => {
@@ -559,8 +566,30 @@ export function App() {
     setTimeout(() => setCopiedFlash(false), 2000);
   }
 
+  async function copySingleCode(code: string) {
+    await navigator.clipboard.writeText(code);
+    setCopiedCode(code);
+    setTimeout(() => setCopiedCode(null), 1200);
+  }
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'F1') {
+        e.preventDefault();
+        setScreen((prev) =>
+          prev === 'quickcode' ? (session ? 'workflow' : 'launcher') : 'quickcode'
+        );
+        return;
+      }
+
+      if (screen === 'quickcode') {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setScreen(session ? 'workflow' : 'launcher');
+        }
+        return;
+      }
+
       if (e.ctrlKey && e.key === 'Enter' && session) {
         e.preventDefault();
         if (screen !== 'review') setScreen('review');
@@ -760,16 +789,26 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
+  if (screen === 'quickcode') {
+    return <QuickCodePanel onClose={() => setScreen(session ? 'workflow' : 'launcher')} />;
+  }
+
   if (screen === 'launcher') {
     return (
       <div className="shell">
         <div className="card launcher launcher-glass">
           <AsclepiusBackdrop />
           <div className="launcher-content">
-            <h1>Select Encounter</h1>
+            <div className="preview-header" style={{ marginBottom: 6 }}>
+              <h1 style={{ margin: 0 }}>Select Encounter</h1>
+              <button className="primary-btn" onClick={() => setScreen('quickcode')}>
+                Quick Codes (F1)
+              </button>
+            </div>
             <p className="muted">
               Press <strong>1–9</strong> (or <strong>Shift+1–9</strong> with F2 Standard Protocol),{' '}
-              <strong>↑/↓ + Enter</strong>, or <strong>/</strong> to filter by name or group.
+              <strong>↑/↓ + Enter</strong>, <strong>/</strong> to filter, or <strong>F1</strong>{' '}
+              for Quick ABELdent Code Lookup.
             </p>
             {loadErrors.length > 0 && <div className="warn">{loadErrors.join(' | ')}</div>}
 
@@ -860,6 +899,7 @@ export function App() {
                   ))}
                 </select>
               )}
+            <button onClick={() => setScreen('quickcode')}>Quick Codes (F1)</button>
             <button onClick={() => setScreen('launcher')}>Encounters</button>
             <button onClick={() => setQuickJumpOpen((v) => !v)}>Jump (Ctrl+G)</button>
             <button onClick={() => setScreen(screen === 'review' ? 'workflow' : 'review')}>
@@ -1188,6 +1228,7 @@ export function App() {
         )}
 
         <footer className="shortcut-bar">
+          <span>F1 Quick Codes</span>
           <span>1–9 Select</span>
           <span>Enter Confirm</span>
           <span>Esc Back</span>
@@ -1200,6 +1241,49 @@ export function App() {
       </div>
 
       <aside className="right-pane">
+        {abeldentResult.items.length > 0 && (
+          <div className="abeldent-panel">
+            <div className="preview-header" style={{ marginBottom: 6 }}>
+              <strong>ABELdent Codes (Ontario)</strong>
+              {copiedCode && <span className="badge">Copied {copiedCode}</span>}
+            </div>
+            <div className="abeldent-list">
+              {abeldentResult.items.map((item, idx) => (
+                <div
+                  key={`${item.code}-${item.tooth ?? idx}-${idx}`}
+                  className={`abeldent-row ${item.confidence === 'verify' ? 'verify' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className="abeldent-code-btn"
+                    onClick={() => copySingleCode(item.code)}
+                    title="Click to copy 5-digit code"
+                  >
+                    {item.code}
+                  </button>
+                  <div className="abeldent-meta">
+                    <div className="abeldent-top">
+                      {item.tooth && <span className="abeldent-pill">#{item.tooth}</span>}
+                      {item.surfaces && <span className="abeldent-pill">{item.surfaces}</span>}
+                      {item.units && <span className="abeldent-pill">{item.units}</span>}
+                      {item.lab && <span className="abeldent-lab">+L</span>}
+                      <span className="abeldent-desc">{item.description}</span>
+                    </div>
+                    {item.note && <div className="abeldent-note">{item.note}</div>}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {abeldentResult.warnings.length > 0 && (
+              <div className="abeldent-warn">
+                {abeldentResult.warnings.map((w, i) => (
+                  <div key={i}>• {w}</div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="preview-header">
           <strong>Live SOAP Preview</strong>
           {copiedFlash && <span className="badge">Copied!</span>}
